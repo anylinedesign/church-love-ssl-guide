@@ -97,7 +97,6 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
 /* ---------- 상단 바 (아이보리) ---------- */
 #clssl-modal .clssl-top { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 8px 12px 8px 28px; background: var(--c-ivory); border-bottom: 1px solid var(--c-line-soft); z-index: 2; }
 #clssl-modal .clssl-top-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; font-size: 16px; font-weight: 600; letter-spacing: -.03em; color: var(--c-ink); line-height: 1.3; white-space: nowrap; }
-#clssl-modal .clssl-top-mark { font-family: var(--f-serif); font-size: 16px; font-weight: 500; font-style: italic; letter-spacing: .01em; color: var(--c-muted); }
 #clssl-modal .clssl-tools { display: flex; align-items: center; gap: 4px; flex: none; }
 #clssl-modal .clssl-cost-link { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 14px 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--c-ink); border: 1px solid var(--c-line); transition: background-color var(--dur) linear, border-color var(--dur) linear; white-space: nowrap; }
 #clssl-modal .clssl-cost-link svg { width: 16px; height: 16px; }
@@ -379,7 +378,6 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
   #clssl-modal { --pad: 22px; --gap-sec: 72px; padding: 0; align-items: stretch; font-size: 16px; }
   #clssl-modal .clssl-dialog { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; transform: translateY(24px); box-shadow: none; }
   #clssl-modal .clssl-top { min-height: 52px; padding: 6px 4px 6px 18px; }
-  #clssl-modal .clssl-top-mark { display: none; }
   #clssl-modal .clssl-top-title { font-size: 15.5px; }
   #clssl-modal .clssl-cost-link { min-height: 34px; padding: 0 10px 0 12px; font-size: 13.5px; }
   #clssl-modal .clssl-cost-more { display: none; }
@@ -462,6 +460,72 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
   #clssl-modal .clssl-n { font-size: 23px; }
   #clssl-modal .clssl-table--free { font-size: 13px; }
   #clssl-modal .clssl-table--cmp td { padding-left: 76px; }
+}
+
+/* ==========================================================================
+   v4: 교회사랑넷 로고 + 포인트 그린 (색은 중요한 곳에만)
+   - 그린 대비(실측 계산): #19976c 아이보리 위 3.4:1 → 면·아이콘·막대 전용
+     #14805b 아이보리 4.6:1 / 그레이지 4.1:1 → 큰 글씨(헤드라인 핵심어·큰 금액)
+     #117552 미스트 4.9:1 / 그레이지 4.6:1 → 작은 글씨
+   ========================================================================== */
+#clssl-modal {
+  --c-green: #19976c;
+  --c-green-ink: #14805b;
+  --c-green-text: #117552;
+  --c-green-tint: #e6f3ee;
+}
+/* 로고 */
+#clssl-modal .clssl-top-title { align-items: center; gap: 14px; }
+#clssl-modal .clssl-top-logo { width: 78px; height: auto; flex: none; }
+#clssl-modal .clssl-top-t { padding-left: 14px; border-left: 1px solid var(--c-line); line-height: 1.2; }
+#clssl-modal .clssl-hero-brand { letter-spacing: 0; padding-left: 0; display: flex; justify-content: center; }
+#clssl-modal .clssl-hero-brand img { width: 150px; height: auto; }
+#clssl-modal .clssl-plus--mark { border-color: rgba(26, 24, 20, .22); background: var(--c-paper); }
+#clssl-modal .clssl-plus--mark img { width: 26px; height: auto; margin-top: 2px; }
+#clssl-modal .clssl-bill-brand img { width: 92px; height: auto; display: block; }
+#clssl-modal .clssl-bill-head { align-items: center; }
+#clssl-modal .clssl-us-name { display: inline-flex; align-items: center; gap: 6px; }
+#clssl-modal .clssl-us-name img { width: 20px; height: auto; flex: none; }
+#clssl-modal .clssl-final-logo { display: flex; justify-content: center; margin-bottom: 10px; }
+#clssl-modal .clssl-final-logo img { width: 240px; height: auto; }
+#clssl-modal .clssl-final-mark { font-size: 20px; font-style: italic; font-weight: 500; letter-spacing: .04em; color: var(--c-muted); margin-bottom: 18px; }
+#clssl-modal .clssl-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px var(--pad) 44px; background: var(--c-ivory); border-top: 1px solid var(--c-line-soft); text-align: center; }
+#clssl-modal .clssl-foot img { width: 84px; height: auto; opacity: .85; }
+#clssl-modal .clssl-foot span { font-size: 12.5px; color: var(--c-muted); }
+
+/* 포인트 그린 */
+#clssl-modal .clssl-bar i { background: var(--c-green); }
+#clssl-modal .clssl-cost-link:hover, #clssl-modal .clssl-cost-link:focus-visible { background: var(--c-green-tint); border-color: var(--c-green); color: var(--c-green-text); }
+#clssl-modal .clssl-cost-link:focus-visible { outline-color: var(--c-green-ink); }
+#clssl-modal .clssl-g { font-style: normal; color: var(--c-green-ink); }
+#clssl-modal .clssl-amt, #clssl-modal b.clssl-amt, #clssl-modal strong.clssl-amt { color: var(--c-green-text); }
+#clssl-modal .clssl-bill-amt b.clssl-amt, #clssl-modal .clssl-table--cmp tr.is-us td b.clssl-amt { color: var(--c-green-ink); }
+#clssl-modal .clssl-now { background: var(--c-green-ink); }
+#clssl-modal .clssl-tl-row--1 .clssl-tl-track i { background: var(--c-green); }
+#clssl-modal .clssl-tl-row--1 .clssl-n { color: var(--c-green-ink); }
+#clssl-modal .clssl-key-ring .clssl-key-ring-n { fill: var(--c-green-ink); }
+#clssl-modal .clssl-key-ring .clssl-badge-o { stroke: var(--c-green); stroke-width: 1; }
+#clssl-modal .clssl-bill-eq { color: var(--c-green); }
+#clssl-modal .clssl-bill-ssl > span { color: var(--c-green-ink); }
+#clssl-modal .clssl-bill-ssl svg { color: var(--c-green); }
+#clssl-modal .clssl-table--cmp tr.is-us th, #clssl-modal .clssl-table--cmp tr.is-us td { background: var(--c-green-tint); }
+#clssl-modal .clssl-table--cmp tr.is-us th { box-shadow: inset 3px 0 0 var(--c-green); }
+#clssl-modal .clssl-check-i { border-color: var(--c-green); color: var(--c-green-ink); }
+
+@media (max-width: 600px) {
+  #clssl-modal .clssl-top-logo { width: 64px; }
+  #clssl-modal .clssl-top-title { gap: 10px; }
+  #clssl-modal .clssl-top-t { padding-left: 10px; }
+  #clssl-modal .clssl-hero-brand img { width: 128px; }
+  #clssl-modal .clssl-final-logo img { width: 200px; }
+  #clssl-modal .clssl-bill-brand img { width: 80px; }
+  #clssl-modal .clssl-table--cmp tr.is-us { background: var(--c-green-tint); border-top-color: var(--c-green-ink); box-shadow: inset 3px 0 0 var(--c-green); }
+  #clssl-modal .clssl-table--cmp tr.is-us th { box-shadow: none; background: transparent; }
+  #clssl-modal .clssl-table--cmp tr.is-us td { background: transparent; }
+}
+@media (max-width: 380px) {
+  #clssl-modal .clssl-top-logo { display: none; }
+  #clssl-modal .clssl-top-t { padding-left: 0; border-left: 0; }
 }
 
 /* ---------- 모션 최소화 ---------- */
