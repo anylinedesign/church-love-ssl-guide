@@ -1,0 +1,1566 @@
+@charset "utf-8";
+
+.design-select-container {
+	font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* =============================================
+   1. Intro Section (Hero)
+   canvas ref: top 40~498, width 1100px
+============================================= */
+.ds-intro {
+	position: relative;
+	width: 100%;
+	height: 498px;
+	margin: 0 auto;
+	overflow: hidden;
+}
+
+.ds-intro .intro-text-group {
+	position: relative;
+	top: 40px;
+	left: 30px;
+	display: flex;
+	flex-direction: column;
+	z-index: 2;
+}
+
+.ds-intro .intro-sub1 {
+	font-size: 36px;
+	font-weight: 300;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .intro-sub2 {
+	font-size: 36px;
+	font-weight: 400;
+	color: #00B093;
+	letter-spacing: -1px;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.ds-intro .intro-title {
+	font-size: 46px;
+	font-weight: 600;
+	color: #00B093;
+	letter-spacing: -1px;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.ds-intro .intro-desc {
+	margin-top: 24px;
+}
+
+.ds-intro .intro-desc p {
+	font-size: 18px;
+	font-weight: 400;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .intro-desc b {
+	font-weight: 600;
+}
+
+/* Price Box */
+.ds-intro .price-box {
+	margin-top: 38px;
+	width: 280px;
+	max-width: 100%;
+	height: 45px;
+	background-color: #3C3C3C;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ds-intro .price-box p {
+	font-size: 24px;
+	font-weight: 400;
+	color: #FFFFFF;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .price-box b {
+	font-weight: 700;
+}
+
+/* Device Decoration Layer */
+.ds-intro .devices-deco-layer {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 1100px;
+	height: 100%;
+}
+
+.ds-intro .devices-deco-layer .device-item {
+	position: absolute;
+}
+
+.ds-intro .devices-deco-layer .device-item img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* Laptop */
+.ds-intro .laptop-label {
+	top: 244px;
+	left: 608px;
+	width: 68px;
+	height: 56px;
+}
+
+.ds-intro .laptop-label p {
+	position: absolute;
+	top: 11px;
+	left: 1px;
+	width: 65px;
+	font-size: 16px;
+	font-weight: 500;
+	color: #FFFFFF;
+	text-align: center;
+	letter-spacing: 0;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .laptop-base {
+	top: 292px;
+	left: 560px;
+	width: 206px;
+	height: 134px;
+}
+
+.ds-intro .laptop-screen {
+	top: 297px;
+	left: 586px;
+	width: 154px;
+	height: 102px;
+}
+
+/* Desktop */
+.ds-intro .desktop-label {
+	top: 171px;
+	left: 829px;
+	width: 116px;
+	height: 56px;
+}
+
+.ds-intro .desktop-label p {
+	position: absolute;
+	top: 9px;
+	left: 0;
+	width: 116px;
+	font-size: 16px;
+	font-weight: 500;
+	color: #FFFFFF;
+	text-align: center;
+	letter-spacing: 0;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .desktop-base {
+	top: 220px;
+	left: 731px;
+	width: 230px;
+	height: 220px;
+}
+
+.ds-intro .desktop-screen {
+	top: 229px;
+	left: 739px;
+	width: 214px;
+	height: 121px;
+}
+
+/* Mobile */
+.ds-intro .mobile-label {
+	top: 315px;
+	left: 911px;
+	width: 68px;
+	height: 56px;
+}
+
+.ds-intro .mobile-label p {
+	position: absolute;
+	top: 10px;
+	left: 0;
+	width: 67px;
+	font-size: 16px;
+	font-weight: 500;
+	color: #FFFFFF;
+	text-align: center;
+	letter-spacing: 0;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .mobile-base {
+	top: 361px;
+	left: 931px;
+	width: 34px;
+	height: 72px;
+}
+
+.ds-intro .mobile-screen {
+	top: 370px;
+	left: 935px;
+	width: 29px;
+	height: 50px;
+}
+
+/* Tablet */
+.ds-intro .tablet-label {
+	top: 274px;
+	left: 1002px;
+	width: 68px;
+	height: 56px;
+}
+
+.ds-intro .tablet-label p {
+	position: absolute;
+	top: 9px;
+	left: 0;
+	width: 67px;
+	font-size: 16px;
+	font-weight: 500;
+	color: #FFFFFF;
+	text-align: center;
+	letter-spacing: 0;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.ds-intro .tablet-base {
+	top: 321px;
+	left: 984px;
+	width: 71px;
+	height: 113px;
+}
+
+.ds-intro .tablet-screen {
+	top: 331px;
+	left: 987px;
+	width: 65px;
+	height: 78px;
+}
+
+/* Bottom Banner */
+.ds-intro .intro-banner {
+	position: absolute;
+	top: 408px;
+	left: 30px;
+	width: 1040px;
+	height: 90px;
+}
+
+.ds-intro .intro-banner img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* =============================================
+   2. Pricing Table Section
+   canvas ref: top 473~1000, left 30, width 1040
+============================================= */
+.ds-pricing {
+	width: 100%;
+	margin: 0 auto 0;
+	box-sizing: border-box;
+}
+
+.ds-pricing .section-header {
+	height: 54px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 0;
+}
+
+.ds-pricing .bullet-dot {
+	width: 10px;
+	height: 10px;
+	flex-shrink: 0;
+	background-color: rgb(85, 86, 98);
+	border-radius: 2px;
+}
+
+.ds-pricing .section-title {
+	font-size: 24px;
+	font-weight: 500;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.pricing-table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid #BEBEBE;
+	text-align: center;
+}
+
+.pricing-table th {
+	background-color: #515151;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: bold;
+	text-align: center;
+	line-height: 1.5;
+	padding: 12px 10px 10px 12px;
+	border: 1px solid #BEBEBE;
+}
+
+.pricing-table td {
+	background-color: #FFFFFF;
+	font-size: 15px;
+	color: #333333;
+	font-weight: bold;
+	text-align: center;
+	line-height: 1.5;
+	padding: 12px 10px 10px 12px;
+	border: 1px solid #BEBEBE;
+	width: 20%;
+}
+
+.pricing-table td.td-left {
+	text-align: left;
+	font-weight: 400;
+}
+
+/* =============================================
+   3. Maintenance Section (유지보수 + 셀프관리 필수)
+   canvas ref: top 1001~1673, left 30, width 1040
+============================================= */
+.ds-maintenance {
+	width: 100%;
+	margin: 60px auto 0;
+	box-sizing: border-box;
+}
+
+.ds-maintenance .section-header {
+	height: 54px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 0;
+}
+
+.ds-maintenance .bullet-dot {
+	width: 10px;
+	height: 10px;
+	flex-shrink: 0;
+	background-color: rgb(85, 86, 98);
+	border-radius: 2px;
+}
+
+.ds-maintenance .section-title {
+	font-size: 24px;
+	font-weight: 500;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+/* Yellow Bar */
+.maint-bar {
+	background-color: #FFD767;
+	width: 100%;
+	height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.maint-bar p {
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	color: #333333;
+	margin: 0;
+}
+
+/* 셀프관리 Table */
+.self-manage-table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid #BEBEBE;
+}
+
+.self-manage-table th {
+	background-color: #535353;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: center;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	padding: 12px 10px;
+	border: 1px solid #BEBEBE;
+	width: 100px;
+	vertical-align: middle;
+}
+
+.self-manage-table td {
+	background-color: #FFFFFF;
+	font-size: 15px;
+	color: #333333;
+	font-weight: 400;
+	text-align: left;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	padding: 5px 10px 5px 20px;
+	border: 1px solid #BEBEBE;
+	vertical-align: middle;
+}
+
+.self-manage-table td.td-top {
+	vertical-align: top;
+	padding: 12px 10px 12px 20px;
+	letter-spacing: 0;
+}
+
+/* =============================================
+   4. 필요시 관리서비스 추가(선택)
+   canvas ref: top 1673~2700, left 30, width 1040
+============================================= */
+.ds-add-service {
+	width: 100%;
+	margin: 80px auto 0;
+	box-sizing: border-box;
+}
+
+/* Yellow Bar */
+.add-service-bar {
+	background-color: #FFD767;
+	width: 100%;
+	height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.add-service-bar p {
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	color: #333333;
+	margin: 0;
+}
+
+/* 관리서비스 Card Table */
+.manage-service-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 4px 0;
+	table-layout: fixed;
+}
+
+/* Row label header (leftmost col) */
+.manage-service-table .row-label-head {
+	background-color: #535353;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: center;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	padding: 12px 8px;
+	width: 70px;
+	vertical-align: middle;
+}
+
+/* Card column headers */
+.manage-service-table .col-head {
+	font-size: 15px;
+	font-weight: 600;
+	text-align: center;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	padding: 14px 8px 12px;
+	vertical-align: middle;
+}
+
+.manage-service-table .col-head .card-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: #FFFFFF;
+	margin: 0 0 4px;
+	line-height: 1.4;
+}
+
+.manage-service-table .col-head .card-sub {
+	font-size: 13px;
+	font-weight: 400;
+	color: #FFFFFF;
+	margin: 0;
+	line-height: 1.4;
+}
+
+/* Per-column header colors */
+.manage-service-table .col-head.col-1 {
+	background-color: #9DDAE8;
+}
+
+.manage-service-table .col-head.col-2 {
+	background-color: #B2E595;
+}
+
+.manage-service-table .col-head.col-3 {
+	background-color: #79D99A;
+}
+
+.manage-service-table .col-head.col-4 {
+	background-color: #5DD6CA;
+}
+
+.manage-service-table .col-head.col-5 {
+	background-color: #579EC9;
+}
+
+/* Body row label */
+.manage-service-table tbody .row-label {
+	background-color: #535353;
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 500;
+	text-align: center;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	padding: 10px 8px;
+	vertical-align: middle;
+}
+
+/* Body data cells base */
+.manage-service-table tbody td {
+	background-color: #FFFFFF;
+	font-size: 14px;
+	color: #333333;
+	font-weight: 400;
+	text-align: center;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	padding: 10px 8px;
+	vertical-align: middle;
+}
+
+/* Per-column side borders */
+.manage-service-table tbody .col-1 {
+	border-left: 3px solid #9DDAE8;
+	border-right: 3px solid #9DDAE8;
+}
+
+.manage-service-table tbody .col-2 {
+	border-left: 3px solid #B2E595;
+	border-right: 3px solid #B2E595;
+}
+
+.manage-service-table tbody .col-3 {
+	border-left: 3px solid #79D99A;
+	border-right: 3px solid #79D99A;
+}
+
+.manage-service-table tbody .col-4 {
+	border-left: 3px solid #5DD6CA;
+	border-right: 3px solid #5DD6CA;
+}
+
+.manage-service-table tbody .col-5 {
+	border-left: 3px solid #579EC9;
+	border-right: 3px solid #579EC9;
+}
+
+/* Top border on first body row */
+.manage-service-table tbody tr:first-child .col-1 {
+	border-top: 3px solid #9DDAE8;
+}
+
+.manage-service-table tbody tr:first-child .col-2 {
+	border-top: 3px solid #B2E595;
+}
+
+.manage-service-table tbody tr:first-child .col-3 {
+	border-top: 3px solid #79D99A;
+}
+
+.manage-service-table tbody tr:first-child .col-4 {
+	border-top: 3px solid #5DD6CA;
+}
+
+.manage-service-table tbody tr:first-child .col-5 {
+	border-top: 3px solid #579EC9;
+}
+
+/* Bottom border on last body row */
+.manage-service-table tbody tr:last-child .col-1 {
+	border-bottom: 3px solid #9DDAE8;
+}
+
+.manage-service-table tbody tr:last-child .col-2 {
+	border-bottom: 3px solid #B2E595;
+}
+
+.manage-service-table tbody tr:last-child .col-3 {
+	border-bottom: 3px solid #79D99A;
+}
+
+.manage-service-table tbody tr:last-child .col-4 {
+	border-bottom: 3px solid #5DD6CA;
+}
+
+.manage-service-table tbody tr:last-child .col-5 {
+	border-bottom: 3px solid #579EC9;
+}
+
+/* Service cell */
+.manage-service-table tbody .td-top {
+	vertical-align: top;
+	padding: 14px 10px;
+	text-align: center;
+}
+
+.manage-service-table .service-base {
+	font-size: 14px;
+	font-weight: 600;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.5;
+	margin: 0 0 6px;
+	text-align: center;
+}
+
+.manage-service-table .service-plus {
+	font-size: 24px;
+	font-weight: 900;
+	color: #333333;
+	line-height: 1.2;
+	margin: 6px 0;
+	text-align: center;
+}
+
+.manage-service-table .service-list {
+	font-size: 13px;
+	font-weight: 400;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.6;
+	margin: 0;
+	text-align: center;
+}
+
+/* =============================================
+	신규유지보수
+============================================= */
+
+/* ===== 유지보수 4플랜 표 (B·C·D 중복내용 병합) ===== */
+.maint2-wrap{
+	width:100%;
+	overflow-x:auto;
+	-webkit-overflow-scrolling:touch;
+}
+.maint2-grid{
+	display:grid;
+	grid-template-columns:repeat(4, 1fr);
+	min-width:1000px;
+	border-top:1px solid #e2e2e2;
+	border-left:1px solid #e2e2e2;
+	color:#000;
+	box-sizing:border-box;
+}
+.maint2-grid *{box-sizing:border-box;}
+.maint2-grid > div{
+	border-right:1px solid #e2e2e2;
+	border-bottom:1px solid #e2e2e2;
+}
+
+/* 헤더 */
+.m2-head{padding:24px 10px;text-align:center;font-size:20px;font-weight:bold;color:#000;}
+.m2-green{background:#92c83e;}
+.m2-mint{background:#7ddcc4;}
+.m2-blue{background:#8dc6ea;}
+.m2-lavender{background:#b092dd;}
+
+/* 가격 */
+.m2-price{background:#f7f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 10px;font-size:20px;font-weight:bold;color:#000;}
+.m2-price span{font-size:15px;font-weight:normal;color:#000;}
+.m2-price span b{font-size:20px;font-weight:bold;color:#000;}
+.m2-price-old{
+	display:block;
+	font-size:13px;
+	font-weight:400;
+	color:#999;
+	text-decoration:line-through;
+	margin-bottom:6px;
+}
+.m2-price-new{font-size:20px;font-weight:bold;color:#000;}
+.m2-price-new b{font-size:20px;font-weight:bold;color:#000;}
+
+/* 서비스 : A 단독 */
+.m2-svc-a{padding:22px 20px;background:#fff;font-size:15px;line-height:1.6;}
+
+/* 서비스 : B·C·D 병합 (기본제공 문구 + 추가제공 3열) */
+.m2-svc-shared{
+	grid-column:2 / 5;
+	padding:22px 20px;
+	background:#fff;
+	font-size:15px;
+	line-height:1.6;
+}
+.m2-shared-title{
+	text-align:center;
+	font-weight:bold;
+	color:#2e74b5;
+	margin:0 0 18px;
+	font-size:15px;
+}
+.m2-shared-cols{
+	display:grid;
+	grid-template-columns:repeat(3, 1fr);
+}
+.m2-shared-col{
+	padding:0 16px;
+	border-left:1px dashed #ddd;
+}
+.m2-shared-col:first-child{border-left:none;padding-left:0;}
+.m2-add-title{font-weight:bold;color:#000;margin:0 0 8px;}
+.m2-change{color:#666;margin:8px 0 0;font-size:12px;}
+
+/* 공통 안내줄 (4열 전체 병합) */
+.m2-note{
+	grid-column:1 / 5;
+	text-align:center;
+	background:#f7f7f9;
+	padding:14px 10px;
+	font-size:15px;
+	font-weight:bold;
+	color:#000;
+}
+
+/* 서버용량 */
+.m2-server{text-align:center;padding:16px 10px;font-size:15px;color:#000;}
+.m2-server-shared{
+	grid-column:2 / 5;
+	text-align:center;
+	padding:16px 10px;
+	font-size:15px;
+	color:#000;
+}
+
+/* 하단 상세 : A 단독 / B·C·D 병합 */
+.m2-detail{padding:22px 20px;background:#fff;font-size:15px;line-height:1.6;}
+.m2-detail-shared{
+	grid-column:2 / 5;
+	padding:22px 20px;
+	background:#fff;
+	font-size:15px;
+	line-height:1.6;
+}
+.m2-dtitle{font-weight:bold;color:#000;margin:0 0 10px;}
+.m2-detail-desc{color:#333;margin:0 0 12px;line-height:1.6;}
+
+/* 리스트 (기존 mnt-list 재사용) */
+.mnt-list{list-style:none;margin:0;padding:0;}
+.mnt-list li{position:relative;padding-left:12px;margin-bottom:3px;}
+.mnt-list.dot li::before{content:'·';position:absolute;left:0;top:0;}
+.mnt-list.dash li::before{content:'-';position:absolute;left:0;top:0;}
+
+/* ===== 모바일(≤800px) 카드 : A→B→C→D 순차 표시 ===== */
+.maint2-mobile{display:none;}
+.m3-card{
+	border:1px solid #e2e2e2;
+	border-radius:4px;
+	overflow:hidden;
+	margin-bottom:20px;
+}
+.m3-card:last-child{margin-bottom:0;}
+.m3-head{padding:18px 10px;text-align:center;font-size:17px;font-weight:bold;color:#000;}
+.m3-price{
+	background:#f7f7f7;
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	text-align:center;
+	padding:16px 10px;
+	font-size:17px;
+	font-weight:bold;
+	color:#000;
+	border-top:1px solid #e2e2e2;
+}
+.m3-price span{font-size:13px;font-weight:normal;color:#000;}
+.m3-price span b{font-size:17px;font-weight:bold;color:#000;}
+.m3-svc,.m3-detail{padding:16px 14px;background:#fff;font-size:13px;line-height:1.6;border-top:1px solid #e2e2e2;}
+.m3-note{
+	text-align:center;
+	background:#f7f7f9;
+	padding:12px 10px;
+	font-size:13px;
+	font-weight:bold;
+	color:#000;
+	border-top:1px solid #e2e2e2;
+}
+.m3-server{text-align:center;padding:14px 10px;font-size:13px;color:#000;border-top:1px solid #e2e2e2;}
+
+/* ===== 반응형 : 800px 이하에서 PC표 → 모바일 카드로 전환 ===== */
+@media screen and (max-width:1100px){
+	.maint2-grid{min-width:900px;}
+}
+@media screen and (max-width:800px){
+	.maint2-desktop{display:none;}
+	.maint2-mobile{display:block;}
+}
+
+
+/* =============================================
+   5. 필요시 추가비용 안내
+   canvas ref: top 2700~3060, left 30, width 906
+============================================= */
+.ds-extra-cost {
+	width: 100%;
+	margin: 80px auto 0;
+	box-sizing: border-box;
+}
+
+.extra-block {
+	margin-bottom: 30px;
+}
+
+.extra-block .extra-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0 0 4px;
+}
+
+.extra-block .extra-sub {
+	font-size: 18px;
+	font-weight: 400;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.4;
+	margin: 0 0 10px;
+}
+
+.extra-list-wrap {
+	display: flex;
+	align-items: stretch;
+	gap: 0;
+}
+
+.extra-list-wrap .list-bar {
+	flex-shrink: 0;
+	width: 13px;
+	background-color: rgb(199, 0, 0);
+}
+
+.extra-list {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0 14px;
+}
+
+.extra-list li {
+	font-size: 16px;
+	font-weight: 400;
+	color: #333333;
+	letter-spacing: -1px;
+	line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+	.ds-extra-cost {
+		padding: 0 20px;
+	}
+
+	.extra-list li {
+		font-size: 14px;
+	}
+}
+
+/* =============================================
+   Shared utility: bullet list line
+============================================= */
+.sb-table {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid #BEBEBE;
+	table-layout: fixed;
+}
+
+.sb-table th,
+.sb-table td {
+	border: 1px solid #BEBEBE;
+	padding: 12px 10px 10px 12px;
+	font-size: 15px;
+	line-height: 1.5;
+	letter-spacing: -1px;
+}
+
+.sb-table thead th {
+	background-color: #515151;
+	color: #FFFFFF;
+	font-weight: bold;
+	text-align: center;
+}
+
+.sb-table thead th:first-child {
+	width: 110px;
+}
+
+.sb-table .lbl {
+	background-color: #FFFFFF;
+	width: 110px;
+	color: #333333;
+	font-weight: bold;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.sb-table .val-bold {
+	color: #333333;
+	font-weight: 400;
+	text-align: center;
+}
+
+.sb-table .val-list {
+	text-align: left;
+	color: #333333;
+	padding: 12px 10px 10px 12px;
+	line-height: 1.5;
+	letter-spacing: -1.2px;
+	word-break: keep-all;
+}
+
+/* 3. Maintenance Section */
+.sb-maint {
+	position: relative;
+	width: 100%;
+	margin: 50px auto 0 auto;
+}
+
+.sb-maint .maint-title {
+	position: relative;
+	height: 54px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.sb-maint .maint-title .ico {
+	width: 10px;
+	height: 10px;
+	background-color: rgb(85, 86, 98);
+	border-radius: 2px;
+}
+
+.sb-maint .maint-title h2 {
+	font-size: 24px;
+	font-weight: 500;
+	color: #333333;
+	letter-spacing: -1px;
+	margin: -5px 0 0 0;
+}
+
+.sb-maint .maint-highlight {
+	width: 100%;
+	height: 60px;
+	background-color: #FFD767;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: -6px;
+}
+
+.sb-maint .maint-highlight p {
+	font-size: 26px;
+	font-weight: 600;
+	color: #333333;
+	letter-spacing: -1px;
+	margin: 0;
+}
+
+.maint-table-wrap {
+	margin-top: 10px;
+}
+
+.sb-table .lbl-dark {
+	background-color: #535353;
+	width: 110px;
+	color: #FFFFFF;
+	font-weight: bold;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.sb-table .val-text {
+	color: #333333;
+	font-weight: 400;
+	text-align: left;
+	padding-left: 20px;
+}
+
+.sb-table .val-list {
+	color: #333333;
+	font-weight: 400;
+	text-align: left;
+	padding: 12px 20px;
+	line-height: 1.5;
+	letter-spacing: -0.5px;
+}
+
+/* 4. Comparison Grid Section */
+
+.sb-compare {
+	position: relative;
+	width: 100%;
+	margin: 60px auto 0 auto;
+}
+
+.sb-compare .maint-highlight {
+	width: 100%;
+	height: 60px;
+	background-color: #FFD767;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 10px;
+}
+
+.sb-compare .maint-highlight p {
+	font-size: 26px;
+	font-weight: 600;
+	color: #333333;
+	letter-spacing: -1px;
+	margin: 0;
+}
+
+.compare-grid-wrap {
+	display: grid;
+	grid-template-columns: 101px repeat(5, 1fr);
+	width: 100%;
+	border-right: 1px solid #BEBEBE;
+	border-bottom: 1px solid #BEBEBE;
+}
+
+.compare-card {
+	display: flex;
+	flex-direction: column;
+	border-left: 1px solid #BEBEBE;
+	border-top: 1px solid #BEBEBE;
+}
+
+.compare-card .card-head {
+	height: 130px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.compare-card .card-head h3 {
+	font-size: 20px;
+	font-weight: 600;
+	margin-bottom: 5px;
+	line-height: 1.2;
+}
+
+.compare-card .card-head p {
+	font-size: 13px;
+	line-height: 1.2;
+}
+
+/* Column Colors */
+.compare-card.col-lbl .card-head {
+	background-color: #535353;
+	color: #FFFFFF;
+}
+
+.compare-card.col-cyan .card-head {
+	background-color: #9DDAE8;
+	color: #333333;
+}
+
+.compare-card.col-lightgreen .card-head {
+	background-color: #B2E595;
+	color: #333333;
+}
+
+.compare-card.col-green .card-head {
+	background-color: #79D99A;
+	color: #333333;
+}
+
+.compare-card.col-teal .card-head {
+	background-color: #5DD6CA;
+	color: #333333;
+}
+
+.compare-card.col-blue .card-head {
+	background-color: #579EC9;
+	color: #333333;
+}
+
+.compare-card .card-body .row {
+	border-top: 1px solid #BEBEBE;
+	margin-top: -1px;
+	padding: 12px 10px;
+	font-size: 15px;
+	color: #333333;
+	text-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	word-break: keep-all;
+}
+
+.compare-card.col-lbl .row {
+	background-color: #F8F8F8;
+	font-weight: 500;
+}
+
+.compare-card .card-body .row-svc {
+	min-height: 524px;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	text-align: left;
+	padding: 20px 10px;
+}
+
+.compare-card.col-lbl .row-svc {
+	align-items: center;
+	justify-content: center;
+}
+
+.compare-card .card-body .row-svc .svc-title {
+	font-weight: bold;
+	display: block;
+	margin-bottom: 10px;
+}
+
+.compare-card .card-body .row-svc .svc-plus {
+	color: #99B220;
+	font-weight: bold;
+	font-size: 24px;
+	display: block;
+	width: 100%;
+	text-align: center;
+	margin: 10px 0;
+}
+
+.compare-card .card-body .row-svc .list-svc {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.compare-card .card-body .row-svc .list-svc li {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 5px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.compare-card .card-body .row-svc .list-svc li::before {
+	content: '·';
+	flex-shrink: 0;
+	margin-right: 4px;
+}
+
+.compare-card .card-body .row-svc .list-svc .svc-note {
+	font-size: 12px;
+	color: #666666;
+	margin-top: 15px;
+	padding-left: 0;
+}
+
+.compare-card .card-body .row-svc .list-svc .svc-note::before {
+	content: '';
+}
+
+.compare-card .card-body .row-svc .list-svc .svc-special {
+	color: #D44242;
+	font-weight: bold;
+	margin-top: 15px;
+}
+
+/* 5. Additional Costs & Server Section */
+.sb-extra {
+	position: relative;
+	width: 100%;
+	margin: 60px auto 0;
+}
+
+.sb-extra .extra-item {
+	position: relative;
+	width: 100%;
+}
+
+.sb-extra .mt-60 {
+	margin-top: 60px;
+}
+
+.sb-extra .mt-40 {
+	margin-top: 40px;
+}
+
+.sb-extra .extra-title {
+	height: 54px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+}
+
+.sb-extra .extra-title .ico {
+	width: 10px;
+	height: 10px;
+	flex-shrink: 0;
+	display: block;
+	background-color: rgb(85, 86, 98);
+	border-radius: 2px;
+}
+
+.sb-extra .extra-title h2 {
+	font-size: 18px;
+	font-weight: 600;
+	color: #333333;
+	letter-spacing: -1px;
+	margin: 0;
+}
+
+.sb-extra .extra-desc {
+	font-size: 15px;
+	color: #666666;
+	margin: -5px 0 10px 0;
+	letter-spacing: -1px;
+	padding-left: 20px;
+}
+
+.sb-extra .table-sm .lbl {
+	width: 320px;
+	text-align: left;
+	padding-left: 20px;
+	background-color: #F8F8F8;
+	font-weight: bold;
+}
+
+.sb-extra .table-sm .val {
+	text-align: left;
+	padding-left: 20px;
+	color: #333333;
+}
+
+.sb-extra .table-sm .val .note {
+	font-size: 14px;
+	color: #D64242;
+	display: block;
+	margin-top: 5px;
+}
+
+/* 6. Action Buttons Section */
+
+.co-action-buttons {
+	position: relative;
+	width: 100%;
+	margin: 80px auto 100px auto;
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+}
+
+.co-action-buttons .action-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 200px;
+	height: 55px;
+	border-radius: 4px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #FFFFFF;
+	text-decoration: none;
+	transition: opacity 0.2s;
+}
+
+.co-action-buttons .btn-apply {
+	background-color: #2E90A8;
+}
+
+.co-action-buttons .btn-inquiry {
+	background-color: #00B093;
+}
+
+.co-action-buttons .btn-portfolio {
+	background-color: #3E3E3E;
+}
+
+.co-action-buttons .action-btn:hover {
+	opacity: 0.8;
+}
+
+
+.compare-card .card-body .row-svc .list-svc .svc-special::before {
+	content: '';
+}
+
+.compare-card .card-body .row-img {
+	min-height: 60px;
+}
+
+/* Responsive Grid */
+@media screen and (max-width: 1100px) {
+	.compare-grid-wrap {
+		overflow-x: auto;
+		grid-template-columns: 101px repeat(5, 200px);
+	}
+}
+
+.b-line {
+	display: flex;
+	align-items: flex-start;
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	line-height: inherit;
+	margin: 0;
+}
+
+.b-dot {
+	flex-shrink: 0;
+	margin-right: 4px;
+}
+
+.b-note {
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	line-height: inherit;
+	margin: 4px 0 0;
+}
+
+/* Mobile: Intro Section Responsive */
+@media screen and (max-width: 800px) {
+
+	/* Font size scaling */
+	.ds-intro .intro-sub1,
+	.ds-intro .intro-sub2 {
+		font-size: 24px;
+	}
+
+	.ds-intro .intro-title {
+		font-size: 32px;
+	}
+
+	.ds-intro .intro-desc p {
+		font-size: 15px;
+		word-break: keep-all;
+	}
+
+	.ds-intro .intro-desc p br {
+		display: none;
+	}
+
+	.ds-intro .price-box {
+		margin-top: 20px;
+		height: 40px;
+	}
+
+	.ds-intro .price-box p {
+		font-size: 18px;
+	}
+
+	.ds-pricing .section-title,
+	.ds-maintenance .section-title,
+	.sb-maint .maint-title h2,
+	.sb-extra .extra-title h2 {
+		font-size: 20px;
+	}
+
+	.maint-bar p,
+	.add-service-bar p,
+	.sb-maint .maint-highlight p,
+	.sb-compare .maint-highlight p {
+		font-size: 18px;
+	}
+
+	.maint-bar,
+	.add-service-bar,
+	.sb-maint .maint-highlight,
+	.sb-compare .maint-highlight {
+		height: 48px;
+	}
+
+	.pricing-table th,
+	.pricing-table td,
+	.self-manage-table th,
+	.self-manage-table td,
+	.manage-service-table .row-label-head,
+	.manage-service-table .col-head,
+	.manage-service-table tbody .row-label,
+	.sb-table th,
+	.sb-table td,
+	.sb-extra .table-sm .val {
+		font-size: 13px;
+	}
+
+	.manage-service-table tbody td {
+		font-size: 12px;
+	}
+
+	.manage-service-table .col-head .card-title {
+		font-size: 14px;
+	}
+
+	.manage-service-table .service-plus {
+		font-size: 18px;
+	}
+
+	.manage-service-table .service-base {
+		font-size: 13px;
+	}
+
+	.manage-service-table .service-list {
+		font-size: 12px;
+	}
+
+	.extra-block .extra-title,
+	.extra-block .extra-sub,
+	.sb-extra .extra-title h2 {
+		font-size: 16px;
+	}
+
+	.extra-list li {
+		font-size: 14px;
+	}
+
+	.sb-extra .extra-desc {
+		font-size: 14px;
+	}
+
+	.compare-card .card-head h3 {
+		font-size: 16px;
+	}
+
+	.compare-card .card-head p {
+		font-size: 12px;
+	}
+
+	.compare-card .card-body .row {
+		font-size: 13px;
+	}
+
+	.compare-card .card-body .row-svc .svc-plus {
+		font-size: 18px;
+	}
+
+	.compare-card .card-body .row-svc .list-svc li {
+		font-size: 12px;
+	}
+
+	.co-action-buttons .action-btn {
+		font-size: 16px;
+		height: 50px;
+	}
+
+	.co-action-buttons {
+		gap: 5px;
+	}
+
+	/* Cell Padding & Widths for Tables */
+	.sb-extra .table-sm .lbl {
+		width: 130px;
+		padding-left: 10px;
+	}
+
+	.sb-extra .table-sm .val {
+		padding-left: 10px;
+	}
+
+	.self-manage-table td,
+	.self-manage-table td.td-top {
+		padding-left: 10px;
+	}
+
+	/* Layout adjustments */
+	.ds-intro {
+		height: auto;
+		overflow: visible;
+		box-sizing: border-box;
+	}
+
+	.ds-intro .intro-text-group {
+		position: static;
+		padding: 20px 20px 0;
+	}
+
+	.ds-intro .intro-sub1,
+	.ds-intro .intro-sub2,
+	.ds-intro .intro-title,
+	.ds-intro .intro-desc,
+	.ds-intro .price-box {
+		position: static;
+		top: auto;
+		left: auto;
+	}
+
+	.ds-intro .devices-deco-layer {
+		display: none;
+	}
+
+	.ds-intro .intro-banner {
+		position: relative;
+		width: 100%;
+		top: auto;
+		left: auto;
+	}
+
+	.ds-pricing,
+	.ds-maintenance,
+	.ds-add-service,
+	.ds-extra-cost {
+		box-sizing: border-box;
+	}
+
+	.ds-pricing,
+	.ds-maintenance {
+		overflow-x: auto;
+	}
+
+	.ds-pricing .pricing-table,
+	.ds-maintenance .self-manage-table {
+		display: block;
+		overflow-x: auto;
+	}
+
+	.sb-extra .extra-table-wrap {
+		overflow-x: auto;
+	}
+}

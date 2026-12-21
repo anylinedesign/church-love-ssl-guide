@@ -1,0 +1,2307 @@
+<script type="text/javascript" src="/core/anySecure/anySecureScript.php"></script><!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>교회사랑넷 - 교회 홈페이지 제작 1위 | 26년 1만여 개 교회 구축</title>
+	<meta name="description" content="교회사랑넷은 26년간 1만여 개 교회 홈페이지를 구축한 국내외 1위 교회 홈페이지 전문 제작기업입니다. ">
+	<meta name="keywords" content="교회홈페이지, 교회홈페이지제작, 교회사랑넷, 교회 홈페이지 만들기, 교회 홈페이지 견적, 반응형 교회홈페이지, 교회 웹사이트">
+	<meta name="robots" content="index, follow">
+	<meta name="author" content="교회사랑넷 (애니라인 주식회사)">
+	<link rel="canonical" href="https://www.church-love.net/">
+	<!-- Favicon -->
+	<link rel="icon" href="./favicon.ico" type="image/x-icon">
+	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+	<link rel="apple-touch-icon" href="./images/main/applecon.png">
+	<!-- Open Graph -->
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="교회사랑넷 - 교회 홈페이지 제작 1위 기업">
+	<meta property="og:description" content="26년간 1만여 개 교회 홈페이지 구축. AI하이브리드제작 0원부터. 국내외 NO.1 교회 홈페이지 전문 제작기업.">
+	<meta property="og:url" content="https://www.church-love.net/">
+	<meta property="og:site_name" content="교회사랑넷">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:image" content="https://www.church-love.net/images/main/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="교회사랑넷 - 교회 홈페이지 제작 1위 기업">
+	<meta name="twitter:description" content="26년간 1만여 개 교회 홈페이지 구축. AI하이브리드제작 0원부터. 국내외 NO.1 교회 홈페이지 전문 제작기업.">
+	<meta name="twitter:image" content="https://www.church-love.net/images/main/og-image.png">
+	<link href="./css/main/default.css" type="text/css" rel="stylesheet">
+	<link href="./css/main/main_261130.css" type="text/css" rel="stylesheet">
+	<link rel="preload" href="./images/main/close.png" as="image">
+	<script src="/core/script/default.js?ver=260910175322" ></script>
+<script src="/core/script/jquery/jquery.js?ver=260910175325" ></script>
+<script src="/core/script/popup/popupDisplay.js?ver=260910175326" ></script>	<script language="javascript" src="./js/main/main.js"></script>
+	<script>
+		anySecure = new anySecure();
+		anySecure.passKey = '';
+		anySecure.init();
+
+		function submitCheck() {
+			var form = document.counselForm;
+
+			if (!form.checkbox.checked) {
+				alert('개인정보보호정책 대한 안내를 동의해 주세요.');
+			} else if (trim(form.name.value) == "") {
+				alert('성명을 입력하세요');
+				form.name.focus();
+			} else if (trim(form.phone1.value) == "" || trim(form.phone2.value) == "" || trim(form.phone3.value) == "") {
+				alert('연락처를 입력하세요');
+				form.phone1.focus();
+			} else if (trim(form.email.value) == "") {
+				alert('이메일을 입력하세요');
+				form.email.focus();
+			} else {
+				new cryptSubmit(form, form.cryptKey, true); // 글등록
+			}
+		}
+
+		function emergencySubmitCheck() {
+
+			var form = document.emergencyForm;
+			if (trim(form.churchName.value) == "") {
+				alert('교회명 입력하세요');
+				form.churchName.focus();
+			} else if (trim(form.domain.value) == "") {
+				alert('홈페이지 주소를 입력하세요');
+				form.domain.focus();
+			} else if (trim(form.name.value) == "") {
+				alert('담당자명을 입력하세요');
+				form.name.focus();
+			} else if (trim(form.phone1.value) == "") {
+				alert('담당자 연락처를 입력하세요');
+				form.phone1.focus();
+			} else if (trim(form.phone2.value) == "") {
+				alert('담당자 연락처를 입력하세요');
+				form.phone2.focus();
+			} else if (trim(form.phone3.value) == "") {
+				alert('담당자 연락처를 입력하세요');
+				form.phone3.focus();
+			} else {
+				new cryptSubmit(form, form.cryptKey, true); // 글등록
+			}
+		}
+
+
+		/* -------------------------------------------
+			즐겨찾기 (모든 브라우저 호환)
+		--------------------------------------------*/
+		function favorite() {
+			var bookmarkURL = window.location.href;
+			var bookmarkTitle = document.title;
+			var triggerDefault = false;
+
+			if (window.sidebar && window.sidebar.addPanel) {
+				// Firefox version &lt; 23
+				window.sidebar.addPanel(bookmarkTitle, bookmarkURL, '');
+			} else if ((window.sidebar && (navigator.userAgent.toLowerCase().indexOf('firefox') < -1)) || (window.opera && window.print)) {
+				// Firefox version &gt;= 23 and Opera Hotlist
+				var $this = $(this);
+				$this.attr('href', bookmarkURL);
+				$this.attr('title', bookmarkTitle);
+				$this.attr('rel', 'sidebar');
+				$this.off(e);
+				triggerDefault = true;
+			} else if (window.external && ('AddFavorite' in window.external)) {
+				// IE Favorite
+				window.external.AddFavorite(bookmarkURL, bookmarkTitle);
+			} else {
+				// WebKit - Safari/Chrome
+				alert((navigator.userAgent.toLowerCase().indexOf('mac') != -1 ? 'Cmd' : 'Ctrl') + '+D 를 이용해 이 페이지를 즐겨찾기에 추가할 수 있습니다.');
+			}
+			return triggerDefault;
+		}
+
+		// 창열기  
+		function openWin(winName) {
+			var blnCookie = getCookie(winName);
+			var obj = eval("window." + winName);
+			if (!blnCookie) {
+				obj.style.display = "inline-block";
+			}
+		}
+
+		// 창닫기  
+		function closeWin(winName, expiredays) {
+			setCookie(winName, "done", expiredays);
+			var obj = eval("window." + winName);
+			obj.style.display = "none";
+		}
+
+		function closeWinAt00(winName, expiredays) {
+			setCookieAt00(winName, "done", expiredays);
+			var obj = eval("window." + winName);
+			obj.style.display = "none";
+		}
+		// 쿠키 가져오기  
+		function getCookie(name) {
+			var nameOfCookie = name + "=";
+			var x = 0;
+			while (x <= document.cookie.length) {
+				var y = (x + nameOfCookie.length);
+				if (document.cookie.substring(x, y) == nameOfCookie) {
+					if ((endOfCookie = document.cookie.indexOf(";", y)) == -1)
+						endOfCookie = document.cookie.length;
+					return unescape(document.cookie.substring(y, endOfCookie));
+				}
+				x = document.cookie.indexOf(" ", x) + 1;
+				if (x == 0)
+					break;
+			}
+			return "";
+		}
+
+
+		// 24시간 기준 쿠키 설정하기  
+		// expiredays 후의 클릭한 시간까지 쿠키 설정  
+		function setCookie(name, value, expiredays) {
+			var todayDate = new Date();
+			todayDate.setDate(todayDate.getDate() + expiredays);
+			document.cookie = name + "=" + escape(value) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+		}
+
+		// 00:00 시 기준 쿠키 설정하기  
+		// expiredays 의 새벽  00:00:00 까지 쿠키 설정  
+		function setCookieAt00(name, value, expiredays) {
+			var todayDate = new Date();
+			todayDate = new Date(parseInt(todayDate.getTime() / 86400000) * 86400000 + 54000000);
+			if (todayDate > new Date()) {
+				expiredays = expiredays - 1;
+			}
+			todayDate.setDate(todayDate.getDate() + expiredays);
+			document.cookie = name + "=" + escape(value) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+		}
+
+		var CONSULT_STORAGE_KEY = "hideConsultPopupDate";
+
+		function getTodayString() {
+			var now = new Date();
+			var y = now.getFullYear();
+			var m = String(now.getMonth() + 1).padStart(2, "0");
+			var d = String(now.getDate()).padStart(2, "0");
+			return y + "-" + m + "-" + d;
+		}
+
+		// 구축상담 팝업 닫기 (saveToday가 true면 오늘 하루 다시 보지 않기 저장)
+		function closeModal(saveToday) {
+			var layer = document.getElementById("clbc-build-consult-layer");
+			if (saveToday !== false) {
+				localStorage.setItem(CONSULT_STORAGE_KEY, getTodayString());
+			}
+			if (layer) {
+				layer.style.display = "none";
+			}
+		}
+
+		// 전화번호 자동 하이픈 포맷 (010, 02, 지역번호, 15xx/16xx/18xx 지원)
+		function formatPhoneInput(input) {
+			var digits = input.value.replace(/[^0-9]/g, "");
+			var formatted = "";
+
+			if (digits.indexOf("02") === 0) {
+				digits = digits.slice(0, 10);
+				if (digits.length <= 2) {
+					formatted = digits;
+				} else if (digits.length <= 5) {
+					formatted = digits.slice(0, 2) + "-" + digits.slice(2);
+				} else if (digits.length <= 9) {
+					formatted = digits.slice(0, 2) + "-" + digits.slice(2, 5) + "-" + digits.slice(5);
+				} else {
+					formatted = digits.slice(0, 2) + "-" + digits.slice(2, 6) + "-" + digits.slice(6);
+				}
+			} else if (/^1[568]/.test(digits)) {
+				digits = digits.slice(0, 8);
+				if (digits.length <= 4) {
+					formatted = digits;
+				} else {
+					formatted = digits.slice(0, 4) + "-" + digits.slice(4);
+				}
+			} else {
+				digits = digits.slice(0, 11);
+				if (digits.length <= 3) {
+					formatted = digits;
+				} else if (digits.length <= 7) {
+					formatted = digits.slice(0, 3) + "-" + digits.slice(3);
+				} else if (digits.length <= 10) {
+					formatted = digits.slice(0, 3) + "-" + digits.slice(3, 6) + "-" + digits.slice(6);
+				} else {
+					formatted = digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
+				}
+			}
+
+			input.value = formatted;
+		}
+
+		// 전화번호 형식 유효성 검사
+		function isValidPhone(phone) {
+			return /^(01[016789]-\d{3,4}-\d{4}|02-\d{3,4}-\d{4}|0[3-9][0-9]-\d{3,4}-\d{4}|1[568]\d{2}-\d{4})$/.test(phone);
+		}
+
+		// 구축상담 신청
+		function consultRes() {
+			var form = document.consultForm;
+			formatPhoneInput(form.phone);
+			var phone = form.phone.value.trim();
+
+			if (phone === "") {
+				alert("연락처를 입력하세요.");
+				form.phone.focus();
+				return false;
+			}
+
+			if (!isValidPhone(phone)) {
+				alert("올바른 전화번호 형식으로 입력하세요.\n예) 010-1234-5678");
+				form.phone.focus();
+				return false;
+			}
+
+			form.submit(); // 글등록
+			closeModal(true); // 레이어 닫고 오늘 다시 뜨지 않게 저장
+			return true;
+		}
+	</script>
+</head>
+
+<body>
+	<div class="ch-love">
+		<!-- 모바일 상단 뉴스티커 -->
+		<div class="mo_topTicker">
+			<ul class="ticker_list">
+				<li>국내.외 NO.1 최고의 교회홈페이지 1위 제작기업 교회사랑넷</li>
+				<li>26년간 1만여 개 홈페이지 구축 및 운영중</li>
+				<li>경상 585개ㅣ전라 580개ㅣ제주 60개ㅣ해외 551개</li>
+				<li aria-hidden="true">국내.외 NO.1 최고의 교회홈페이지 1위 제작기업 교회사랑넷</li>
+			</ul>
+		</div>
+
+		<!-- 열고닫는 탑영역+슬라이드 배너 -->
+		<div class="ch_topBanner animation ani_topBanner">
+			<div class="areaFix">
+
+								<div class="leftArea">
+					<p class="leftTxt">국내·외 <span style="font-size:20px;">NO.1 최고의 교회홈페이지 1위</span> 제작기업 교회사랑넷</p>
+				</div>
+								<div class="rightArea">
+					<p class="prevbtn">
+						<a class="v-prev" href="#" aria-label="이전문구보기"></a>
+					</p>
+					<section>
+						<div class="vertical-center">
+							<div>
+								<p class="textSlide" style="width: 100%; display: inline-block;">
+									<span style="font-size:20px; color:#47dfa0;">26년간 1만여 개</span> 최고의 홈페이지 구축 및 운영중
+								</p>
+							</div>
+							<div>
+								<p class="textSlide" style="width: 100%; display: inline-block;">
+									<span class="rightTxt">서울 1877개<span class="line">ㅣ</span>경기 1935개<span
+											class="line">ㅣ</span>강원 293개<span class="line">ㅣ</span>충청 598개</span>
+								</p>
+							</div>
+							<div>
+								<p class="textSlide" style="width: 100%; display: inline-block;">
+									<span class="rightTxt">경상 585개<span class="line">ㅣ</span>전라 580개<span
+											class="line">ㅣ</span>제주 60개<span class="line">ㅣ</span>해외 551개</span>
+								</p>
+							</div>
+						</div>
+					</section>
+					<p class="nextbtn">
+						<a class="v-next" href="#" aria-label="다음문구보기"></a>
+					</p>
+					<script>
+						document.addEventListener("DOMContentLoaded", function() {
+							const track = document.querySelector(".vertical-center");
+							const prevBtn = document.querySelector(".v-prev");
+							const nextBtn = document.querySelector(".v-next");
+							let isAnimating = false;
+							let slideInterval;
+
+							function moveNext() {
+								if (isAnimating) return;
+								isAnimating = true;
+								track.style.transition = "transform 0.4s ease-in-out";
+								track.style.transform = "translateY(-45px)";
+
+								setTimeout(() => {
+									track.style.transition = "none";
+									track.appendChild(track.firstElementChild);
+									track.style.transform = "translateY(0)";
+									isAnimating = false;
+								}, 400);
+							}
+
+							function movePrev() {
+								if (isAnimating) return;
+								isAnimating = true;
+								track.style.transition = "none";
+								track.insertBefore(track.lastElementChild, track.firstElementChild);
+								track.style.transform = "translateY(-45px)";
+
+								// force repaint
+								track.offsetHeight;
+
+								track.style.transition = "transform 0.4s ease-in-out";
+								track.style.transform = "translateY(0)";
+
+								setTimeout(() => {
+									isAnimating = false;
+								}, 400);
+							}
+
+							function startAutoPlay() {
+								stopAutoPlay();
+								slideInterval = setInterval(moveNext, 3000);
+							}
+
+							function stopAutoPlay() {
+								clearInterval(slideInterval);
+							}
+
+							nextBtn.addEventListener("click", function(e) {
+								e.preventDefault();
+								moveNext();
+								startAutoPlay();
+							});
+
+							prevBtn.addEventListener("click", function(e) {
+								e.preventDefault();
+								movePrev();
+								startAutoPlay();
+							});
+
+							startAutoPlay();
+						});
+					</script>
+					<a class="closebtn" href="#" aria-label="탑영역배너 닫기"></a>
+				</div>
+			</div>
+		</div>
+		<div class="ch_topBannerOpen" style="display:none;">
+			<div class="areaFix">
+				<a class="openbtn" href="#" aria-label="탑영역배너 열기">
+					<span class="material-icons-round">expand_more</span>
+				</a>
+			</div>
+		</div>
+
+		<!-- 오픈형 퀵배너(우측 픽스) -->
+				<div class="ch_quickArea ani_quickArea" id="menu" style="display:;">
+			<div class="quickTop">
+				<div class="quickLeft">
+					<p class="year">2027</p>
+					<p class="text01">홈페이지<br>제작신청</p>
+					<a class="openBtn" aria-label="퀵배너 열기"></a>
+					<a class="closeBtn" aria-label="퀵배너 닫기"></a>
+				</div>
+				<div class="quickRight">
+					<a class="typei" href="/main/sub.html?pageCode=65">AI 하이브리드 제작</a>
+					<a class="typei" href="/main/sub.html?pageCode=6">디자인선택형 홈페이지</a>
+					<a class="typei" href="/main/sub.html?pageCode=7">디자인편집형 홈페이지</a>
+					<a class="typei" href="/main/sub.html?pageCode=8">주문제작형 홈페이지</a>
+					<!--
+					<a href="#">주문제작형 구축신청</a>
+					-->
+					<a class="apply" href="/main/sub.html?pageCode=29">구축신청하기</a>
+				</div>
+			</div>
+			<div class="quickBottom">
+				<a class="tel1" href="tel:16619106">1661.9106</a>
+				<p class="tel2">AM 9:30~PM 17:00<br>토,일,공휴일 휴무</p>
+				<div class="btnBox">
+					<a class="btn1" href="/main/sub.html?pageCode=11">구축문의</a>
+					<a class="btn2" href="/main/sub.html?pageCode=41">계좌</a>
+				</div>
+				<p class="service">원격지원서비스</p>
+				<div class="serviceBox">
+					<a class="btn3" href="http://helpu.kr/anyline1" target="_blank">01</a>
+					<a class="btn4" href="http://helpu.kr/anyline2" target="_blank">02</a>
+					<a class="btn5" href="http://helpu.kr/anyline3" target="_blank">03</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- 모바일 하단 고정 버튼 (1000px 이하) -->
+				<div class="mobile-bottom-bar">
+			<a href="/main/sub.html?pageCode=29" class="mobile-bottom-btn btn-apply">구축신청하기</a>
+			<a href="/main/sub.html?pageCode=11" class="mobile-bottom-btn btn-consult">구축상담하기</a>
+		</div>
+		<!-- 헤더 -->
+		<div class="ch_topArea animation ani_topArea">
+			<div class="areaFix">
+				<a class="toplogo" href="./index.html" aria-label="처음으로"></a>
+								<div class="menuArea">
+					<div>
+										<div>
+						<a href="/main/sub.html?mstrCode=1" target="_self">교회사랑넷</a>
+						<div>
+														<a href="/main/sub.html?pageCode=1" target="_self">인사말</a>
+														<a href="/main/sub.html?pageCode=2" target="_self">회사소개</a>
+														<a href="/main/sub.html?pageCode=3" target="_self">인증현황</a>
+														<a href="/main/sub.html?pageCode=43" target="_self">연혁</a>
+														<a href="/main/sub.html?pageCode=4" target="_self">오시는길</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=2" target="_self">홈페이지구축</a>
+						<div>
+														<a href="/main/sub.html?pageCode=65" target="_self">AI 하이브리드 제작</a>
+														<a href="/main/sub.html?pageCode=6" target="_self">디자인선택형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=7" target="_self">디자인편집형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=8" target="_self">주문제작형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=9" target="_self">교회사랑넷 홈페이지</a>
+														<a href="/main/sub.html?pageCode=10" target="_self">구축진행순서</a>
+														<a href="/main/sub.html?pageCode=11" target="_self">구축문의</a>
+														<a href="/main/sub.html?pageCode=29" target="_self">구축신청</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=10" target="_self">블로그·플레이스</a>
+						<div>
+														<a href="/main/sub.html?pageCode=64" target="_self">블로그·플레이스</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=3" target="_self">주요기능</a>
+						<div>
+														<a href="/main/sub.html?pageCode=13" target="_self">CMS 관리시스템</a>
+														<a href="/main/sub.html?pageCode=14" target="_self">CCS 유지보수</a>
+														<a href="/main/sub.html?pageCode=15" target="_self">교적관리시스템</a>
+														<a href="/main/sub.html?pageCode=16" target="_self">온라인 스마트폰 요람</a>
+														<a href="/main/sub.html?pageCode=17" target="_self">인터넷 설교방송</a>
+														<a href="/main/sub.html?pageCode=18" target="_self">SMS 문자발송</a>
+														<a href="/main/sub.html?pageCode=19" target="_self">모바일 어플</a>
+														<a href="/main/sub.html?pageCode=21" target="_self">성경읽기/쓰기</a>
+														<a href="/main/sub.html?pageCode=22" target="_self">웹진</a>
+														<a href="/main/sub.html?pageCode=23" target="_self">전자앨범</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=4" target="_self">유지보수</a>
+						<div>
+														<a href="/main/sub.html?pageCode=24" target="_self">CCS 유지보수</a>
+														<a href="/main/sub.html?pageCode=25" target="_self">보안관리</a>
+														<a href="/main/sub.html?pageCode=26" target="_self">백업관리</a>
+														<a href="/main/sub.html?pageCode=27" target="_self">서버관리</a>
+														<a href="/main/sub.html?pageCode=28" target="_self">개인정보 보호</a>
+														<a href="/main/sub.html?pageCode=62" target="_self">유지보수처리현황</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=5" target="_self">신청하기</a>
+						<div>
+														<a href="/main/sub.html?pageCode=29" target="_self">홈페이지구축신청</a>
+														<a href="/main/sub.html?pageCode=30" target="_self">해외홈페이지신청</a>
+														<a href="/main/sub.html?pageCode=31" target="_self">견적신청</a>
+														<a href="/main/sub.html?pageCode=32" target="_self">구축신청현황</a>
+														<a href="/main/sub.html?pageCode=63" target="_self">견적서발송현황</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=6" target="_self">포트폴리오</a>
+						<div>
+														<a href="/main/sub.html?pageCode=33" target="_self">디자인선택형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=34" target="_self">디자인편집형/주문형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=35" target="_self">해외홈페이지</a>
+													</div>
+					</div>
+										<div>
+						<a href="/main/sub.html?mstrCode=7" target="_self">고객센터</a>
+						<div>
+														<a href="/main/sub.html?pageCode=36" target="_self">상담현황</a>
+														<a href="/main/sub.html?pageCode=37" target="_self">공지사항</a>
+														<a href="/main/sub.html?pageCode=38" target="_self">업체선택 TIP</a>
+														<a href="/main/sub.html?pageCode=39" target="_self">온라인상담</a>
+														<a href="/main/sub.html?pageCode=40" target="_self">현금영수증신청</a>
+														<a href="/main/sub.html?pageCode=41" target="_self">입금계좌안내</a>
+														<a href="https://helpu.kr/anyline1/" target="_blank">원격지원서비스</a>
+													</div>
+					</div>
+										</div>
+					<a href="#" class="sitemap"><span class="material-icons-round">menu</span><span class="sitemap-text">전체메뉴</span></a>
+				</div>								<a href="#" onclick="favorite();" class="favorite">즐겨찾기</a>
+				<!--
+				<p class="serviceBtn">원격지원서비스</p>
+				<a href="http://helpu.kr/anyline1" target="_blank" class="service01">01</a>
+				<a href="http://helpu.kr/anyline2" target="_blank" class="service02">02</a>
+				<a href="http://helpu.kr/anyline3" target="_blank" class="service03">03</a>
+				-->
+				<a class="naverblog" href="https://blog.naver.com/churchlovenet" aria-label="교회사랑넷 공식블로그 바로가기"
+					target="_blank"></a>
+				<a class="kakao" href="http://pf.kakao.com/_TUkyxj" aria-label="교회사랑넷 카카오채널 바로가기" target="_blank"></a>
+				<a class="facebook" href="https://www.facebook.com/churchlovenet" aria-label="교회사랑넷 페이스북 바로가기"
+					target="_blank"></a>
+				<a class="insta" href="https://www.instagram.com/churchlovenet/" aria-label="교회사랑넷 인스타그램 바로가기"
+					target="_blank"></a>
+				<a href="https://skin-ch.anyline.co.kr/" class="skin-ch" target="_blank">로그인</a>			</div>
+			<div class="allMenu" style="display: none;">
+				<div class="mobile-header">
+					<h2>전체메뉴</h2>
+					<p class="close">
+						<strong>
+							<span class="material-icons-round">close</span><span class="close-text">닫기</span>
+						</strong>
+					</p>
+				</div>
+								<div class="mobile-utils" style="display: none;">
+					<a href="#" onclick="favorite();" class="favorite">즐겨찾기</a>
+					<p class="serviceBtn">원격지원서비스</p>
+					<a href="http://helpu.kr/anyline1" target="_blank" class="service01">01</a>
+					<a href="http://helpu.kr/anyline2" target="_blank" class="service02">02</a>
+					<a href="http://helpu.kr/anyline3" target="_blank" class="service03">03</a>
+					<a class="naverblog" href="https://blog.naver.com/churchlovenet" aria-label="교회사랑넷 공식블로그 바로가기" target="_blank"></a>
+					<a class="kakao" href="http://pf.kakao.com/_TUkyxj" aria-label="교회사랑넷 카카오채널 바로가기" target="_blank"></a>
+					<a class="facebook" href="https://www.facebook.com/churchlovenet" aria-label="교회사랑넷 페이스북 바로가기" 	target="_blank"></a>
+					<a class="insta" href="https://www.instagram.com/churchlovenet/" aria-label="교회사랑넷 인스타그램 바로가기" target="_blank"></a>
+					<a href="https://skin-ch.anyline.co.kr/" class="skin-ch" target="_blank">로그인</a>
+				</div>								<div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=1" target="_self">교회사랑넷</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=1" target="_self">인사말</a>
+														<a href="/main/sub.html?pageCode=2" target="_self">회사소개</a>
+														<a href="/main/sub.html?pageCode=3" target="_self">인증현황</a>
+														<a href="/main/sub.html?pageCode=43" target="_self">연혁</a>
+														<a href="/main/sub.html?pageCode=4" target="_self">오시는길</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=2" target="_self">홈페이지구축</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=65" target="_self">AI 하이브리드 제작</a>
+														<a href="/main/sub.html?pageCode=6" target="_self">디자인선택형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=7" target="_self">디자인편집형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=8" target="_self">주문제작형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=9" target="_self">교회사랑넷 홈페이지</a>
+														<a href="/main/sub.html?pageCode=10" target="_self">구축진행순서</a>
+														<a href="/main/sub.html?pageCode=11" target="_self">구축문의</a>
+														<a href="/main/sub.html?pageCode=29" target="_self">구축신청</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=10" target="_self">블로그·플레이스</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=64" target="_self">블로그·플레이스</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=3" target="_self">주요기능</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=13" target="_self">CMS 관리시스템</a>
+														<a href="/main/sub.html?pageCode=14" target="_self">CCS 유지보수</a>
+														<a href="/main/sub.html?pageCode=15" target="_self">교적관리시스템</a>
+														<a href="/main/sub.html?pageCode=16" target="_self">온라인 스마트폰 요람</a>
+														<a href="/main/sub.html?pageCode=17" target="_self">인터넷 설교방송</a>
+														<a href="/main/sub.html?pageCode=18" target="_self">SMS 문자발송</a>
+														<a href="/main/sub.html?pageCode=19" target="_self">모바일 어플</a>
+														<a href="/main/sub.html?pageCode=21" target="_self">성경읽기/쓰기</a>
+														<a href="/main/sub.html?pageCode=22" target="_self">웹진</a>
+														<a href="/main/sub.html?pageCode=23" target="_self">전자앨범</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=4" target="_self">유지보수</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=24" target="_self">CCS 유지보수</a>
+														<a href="/main/sub.html?pageCode=25" target="_self">보안관리</a>
+														<a href="/main/sub.html?pageCode=26" target="_self">백업관리</a>
+														<a href="/main/sub.html?pageCode=27" target="_self">서버관리</a>
+														<a href="/main/sub.html?pageCode=28" target="_self">개인정보 보호</a>
+														<a href="/main/sub.html?pageCode=62" target="_self">유지보수처리현황</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=5" target="_self">신청하기</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=29" target="_self">홈페이지구축신청</a>
+														<a href="/main/sub.html?pageCode=30" target="_self">해외홈페이지신청</a>
+														<a href="/main/sub.html?pageCode=31" target="_self">견적신청</a>
+														<a href="/main/sub.html?pageCode=32" target="_self">구축신청현황</a>
+														<a href="/main/sub.html?pageCode=63" target="_self">견적서발송현황</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=6" target="_self">포트폴리오</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=33" target="_self">디자인선택형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=34" target="_self">디자인편집형/주문형 홈페이지</a>
+														<a href="/main/sub.html?pageCode=35" target="_self">해외홈페이지</a>
+													</div>
+					</div>
+										<div>
+						<h1><a href="/main/sub.html?mstrCode=7" target="_self">고객센터</a></h1>
+						<div>
+														<a href="/main/sub.html?pageCode=36" target="_self">상담현황</a>
+														<a href="/main/sub.html?pageCode=37" target="_self">공지사항</a>
+														<a href="/main/sub.html?pageCode=38" target="_self">업체선택 TIP</a>
+														<a href="/main/sub.html?pageCode=39" target="_self">온라인상담</a>
+														<a href="/main/sub.html?pageCode=40" target="_self">현금영수증신청</a>
+														<a href="/main/sub.html?pageCode=41" target="_self">입금계좌안내</a>
+														<a href="https://helpu.kr/anyline1/" target="_blank">원격지원서비스</a>
+													</div>
+					</div>
+					
+				</div>			</div>
+		</div>
+
+		<!-- 비쥬얼 영역 -->
+		<div id="hero" class="ch_section01">
+			<section class="cd-hero js-cd-hero js-cd-autoplay">
+				<ul class="cd-hero__slider">
+					<li class="cd-hero__slide js-cd-slide">
+						<div class="slide01">
+							<h2 class="ch_title01 anivs_el">
+								수많은 교회<span class="title02">에서 <b>인정</b>한</span> 최고의 교회홈페이지 디자인!
+							</h2>
+							<p class="ch_text anivs_el anivs_delay2">
+								최신 트렌드에 맞는 퀄리티 높은 디자인!<br>최신 기술이 적용된 반응형 홈페이지!<br>차별화된 디자인의 교회홈페이지 제작!
+							</p>
+							<div class="ch_img01 anivs_el anivs_delay3"></div>
+						</div>
+					</li>
+					<li class="cd-hero__slide js-cd-slide cd-hero__slide--selected">
+						<div class="slide02">
+							<div class="leftBox">
+								<p class="ch_engTit anivs_el">Perfectly customized</p>
+								<h2 class="ch_title anivs_el anivs_delay1">
+									<span style="font-weight:800;">PC·모바일</span>에 <span
+										style="font-weight:800;">완벽</span>하게<br>반응하는 <span
+										style="font-weight:800;">반응형</span> 홈페이지!
+								</h2>
+								<p class="ch_text anivs_el anivs_delay2">
+									PC, 노트북, 태블릿, 스마트폰 화면 사이즈에<br>완벽하게 반응하는 교회홈페이지!<br><br>스마트폰에 최적화되고 <span
+										style="font-weight:800;">교회 자체관리도 편리한 반응형</span>이 대세!
+								</p>
+							</div>
+							<div class="ch_img01 anivs_el anivs_delay2"></div>
+							<div class="ch_img02 anivs_el anivs_delay3"></div>
+						</div>
+					</li>
+					<li class="cd-hero__slide js-cd-slide">
+						<div class="slide03">
+							<p class="ch_engTit anivs_el">Technical know-how</p>
+							<h2 class="ch_title anivs_el anivs_delay1">
+								<span class="small">교회 홈페이지 제작</span><br><span class="pointt2">26년</span><br>노하우
+							</h2>
+							<p class="icon01"></p>
+							<p class="ch_text anivs_el anivs_delay2">
+								교회홈페이지 <span class="point1">제작 26년</span>의 <span class="point2">안정적인 교회 전문기업!</span><br>
+								<span class="point1">1만여 개</span> <span class="point2">홈페이지 제작</span> 경험과 노하우!
+							</p>
+						</div>
+					</li>
+					<li class="cd-hero__slide js-cd-slide">
+						<div class="slide04">
+							<div class="ch_img01 anivs_el anivs_delay1"></div>
+							<div class="rightBox">
+								<p class="ch_engTit anivs_el">Broadcasting module</p>
+								<h2 class="ch_title anivs_el anivs_delay1">
+									설교영상 <br>
+									<span style="color:#ff3a3e;"><b>유튜브연결</b></span><b> 모듈</b>제공!<br>
+									영상서버 불필요!
+								</h2>
+								<p class="ch_text anivs_el anivs_delay2">
+									<span style="font-weight:800;">유튜브 영상 주소만 입력하면 <br>홈페이지에서 바로 유튜브 설교</span>를 볼 수
+									있어서<br> 비용을 들여 영상서버를 구축할 필요가 없습니다!
+								</p>
+							</div>
+						</div>
+					</li>
+					<li class="cd-hero__slide js-cd-slide">
+						<div class="slide05">
+							<div class="leftBox">
+								<p class="ch_engTit anivs_el">NO.1 Total Solution</p>
+								<h2 class="ch_title anivs_el anivs_delay1">
+									<span style="font-weight:800;">26년 노하우</span>와<br>
+									<span style="font-weight:800;">최고의 기술력</span>으로 검증된<br>
+									<span style="font-weight:800;">NO.1</span> 교회 인터넷사역 토털솔루션!
+								</h2>
+								<p class="ch_text01 anivs_el anivs_delay2">
+									<span class="checkTT">홈페이지 솔루션 특허 취득!</span>
+								</p>
+								<p class="ch_text02 anivs_el anivs_delay3">
+									<span class="checkTT">교회홈페이지 부분 최초 국가품질인증 획득!</span>
+								</p>
+								<p class="ch_text03 anivs_el anivs_delay4">
+									<span class="checkTT">교회홈페이지 16개 부문 프로그램 개발등록!</span>
+								</p>
+							</div>
+						</div>
+					</li>
+				</ul>
+				<div class="cd-hero__nav js-cd-nav">
+					<nav>
+						<span class="cd-hero__marker js-cd-marker"></span>
+						<ul>
+							<li class="cd-selected">
+								<a href="#0"><span class="nav-full">NO.1 교회 디자인</span><span
+										class="nav-short">NO.1</span></a>
+							</li>
+							<li>
+								<a href="#0"><span class="nav-full">모바일 최적화 반응형</span><span
+										class="nav-short">반응형</span></a>
+							</li>
+							<li>
+								<a href="#0"><span class="nav-full">26년 노하우와 기술력</span><span
+										class="nav-short">26년기술</span></a>
+							</li>
+							<li>
+								<a href="#0"><span class="nav-full">유튜브연동 방송지원</span><span
+										class="nav-short">유튜브연동</span></a>
+							</li>
+							<li>
+								<a href="#0"><span class="nav-full">최고의 교회 솔루션</span><span
+										class="nav-short">최고솔루션</span></a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</section>
+			<script src="./js/main/visual.js" defer></script>
+		</div>
+
+		<!-- 제작정보 -->
+		<div class="section02">
+			<div class="ch_box animation ani_box">
+				<div class="areaFix">
+					<a href="/main/sub.html?pageCode=65">
+						<div class="greenBox">
+							<p class="eventBox">출시기념 이벤트!</p>
+							<p class="boxtext01">AI 하이브리드 제작<span></span></p>
+							<p class="boxtext02">AI와 디자이너의 협업으로<br>빠르게 완성하는<br>합리적인 홈페이지</p>
+							<p class="boxtext03"><span class="bNum" style="font-size:40px;"><i style="text-decoration: line-through; opacity: 0.7; font-size:22px;">11만원</i><br>무료</span></p>
+						</div>
+					</a>
+					<a href="/main/sub.html?pageCode=6">
+						<div class="mintBox">
+							<p class="hitBox">HIT</p>
+							<p class="boxtext01">디자인선택형<span>Homepage</span></p>
+							<p class="boxtext02">교회에서 가장 많이 선택하는<br> 착한가격, 최고품질의 <br>홈페이지</p>
+							<p class="boxtext03"><span class="bNum">19<span class="sNum2">만</span><br><span
+										class="sNum3">8천원</span></span></p>
+						</div>
+					</a>
+					<a href="/main/sub.html?pageCode=7">
+						<div class="blueBox">
+							<p class="hotBox">HOT</p>
+							<p class="boxtext01">디자인편집형<span>Homepage</span></p>
+							<p class="boxtext02">디자인 선택형 홈페이지를<br>부분적으로 편집/튜닝하여<br>제작하는 홈페이지</p>
+							<p class="boxtext03"><span class="bNum">110<br><span class="sNum">만원</span></span></p>
+						</div>
+					</a>
+					<a href="/main/sub.html?pageCode=8">
+						<div class="grayBox">
+							<p class="boxtext01">주문제작형<span>Homepage</span></p>
+							<p class="boxtext02">디자인 선택형 홈페이지를<br>부분적으로 튜닝해서<br>맞춰드리는 맞춤 홈페이지</p>
+							<p class="boxtext03"><span class="noNum">별도<br>협의</span></p>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- 구축현황 게시판~반응형 소개까지 -->
+		<div class="section03">
+			<div class="ch_box01 animation">
+								<div class="estimate">
+					<div class="topBox">
+						<div class="titleBox">
+							<p class="title01">견적발송현황</p>
+							<p class="title02">Estimate</p>
+						</div>
+						<a class="more" href="/main/sub.html?pageCode=63"></a>
+					</div>
+					<div class="listBox">
+						<ul class="ul">
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">울***교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-21</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">필그*소망교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-21</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">남양*은성교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-21</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">희망*복음교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-18</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">은*교회(**) 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-18</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">신도*중앙교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-17</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">전***교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-17</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">신**교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-17</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">대한**************노회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-16</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">갈*교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-16</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">세*교회 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-16</p>
+								</li>
+															<li>
+									<!--
+								<p class="num">10,248</p>
+								-->
+									<p class="subject" style="width:330px;">교회*****.0 견적서 발송</p>
+									<p class="date" style="text-align:right;">2026-12-16</p>
+								</li>
+													</ul>
+					</div>
+				</div>
+				<div class="closebox" style="display:none;">
+					<div class="mentBox">
+						<p class="ment01">전화상담 시간이<br><span class="pointt">종료</span>되었습니다</p>
+						<p class="ment02">연락처를 남겨주세요!<br>업무시간에 신속하게 연락드리겠습니다</p>
+					</div>
+					<div class="infoBox">
+						<div class="btnBox">
+							<a href="/main/sub.html?pageCode=31" class="btn1">상담 연락처 남기기</a>
+							<a href="javascript:openLayerModal( '/html/popup/pop_emergency.html');" class="btn2">긴급장애신고접수</a>
+						</div>
+						<p class="ment03">전화상담업무시간<br><span class="ment04">평일 AM 9시30분~PM 17시00분까지 (주말, 공휴일 휴무)</span>
+						</p>
+					</div>
+				</div>
+
+				<div class="contractBox">
+					<div class="contract">
+						<div class="topBox">
+							<div class="titleBox">
+								<p class="title01">구축신청현황</p>
+								<p class="title02">Contract</p>
+							</div>
+							<a class="more" href="/main/sub.html?pageCode=32"></a>
+						</div>
+						<div class="listBox">
+							<ul class="ul">
+																	<li>
+										<p class="where">서울</p>
+										<p class="what"> 신도림중앙교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-21</p>
+									</li>
+																	<li>
+										<p class="where">경기 용인</p>
+										<p class="what"> 주비전교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-18</p>
+									</li>
+																	<li>
+										<p class="where">서울</p>
+										<p class="what"> 신도림중앙교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-17</p>
+									</li>
+																	<li>
+										<p class="where">강원특별자치도</p>
+										<p class="what"> 효신교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-17</p>
+									</li>
+																	<li>
+										<p class="where">경기 용인</p>
+										<p class="what"> 수지소망교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-16</p>
+									</li>
+																	<li>
+										<p class="where">경기 용인</p>
+										<p class="what"> 수지소망교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-16</p>
+									</li>
+																	<li>
+										<p class="where">서울</p>
+										<p class="what"> 잠실벧엘교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-16</p>
+									</li>
+																	<li>
+										<p class="where">서울</p>
+										<p class="what"> 세광교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-16</p>
+									</li>
+																	<li>
+										<p class="where">충북 진천</p>
+										<p class="what"> 광혜원장로교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-15</p>
+									</li>
+																	<li>
+										<p class="where">경남 사천</p>
+										<p class="what"> 삼천포제일교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-15</p>
+									</li>
+																	<li>
+										<p class="where">경북 영주</p>
+										<p class="what"> 영동교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-14</p>
+									</li>
+																	<li>
+										<p class="where">충남 예산</p>
+										<p class="what"> 예산제일교회 홈페이지 구축신청!! </p>
+										<p class="when">2026-12-11</p>
+									</li>
+															</ul>
+						</div>
+					</div>
+					<div class="ccs">
+						<div class="topBox">
+							<div class="titleBox">
+								<p class="title01">유지보수 신청 처리현황</p>
+								<p class="title02">CCS</p>
+							</div>
+							<a class="more" href="/main/sub.html?pageCode=62"></a>
+						</div>
+						<div class="listBox">
+							<ul class="ul">
+																		<li class="ccsl">[청**교회] 홈페이지 메인페이지 \'포토겔러리\' 최신 사진 출력 건</li>
+																			<li class="reply">
+											<p class="answer"> RE : [작업완료] 문의하신 내용에 작업이 완료되었습니다^^</p>
+										</li>
+																		<li class="ccsl">[덴버**장로교회] 관리자 로그인 문의</li>
+																			<li class="reply">
+											<p class="answer"> RE : [답변완료] 문의하신 내용에 답변이 완료되었습니다^^</p>
+										</li>
+																		<li class="ccsl">[은*교회] 디자인복구요청</li>
+																			<li class="reply">
+											<p class="answer"> RE : [작업완료] 문의하신 내용에 작업이 완료되었습니다^^</p>
+										</li>
+																		<li class="ccsl">[두바이**교회] 검색어 등록방법문의</li>
+																			<li class="reply">
+											<p class="answer"> RE : [답변완료] 문의하신 내용에 답변이 완료되었습니다^^  </p>
+										</li>
+																		<li class="ccsl">[누**교회] 사역게시판 작업문의</li>
+																			<li class="reply">
+											<p class="answer"> RE : [답변완료] 문의하신 내용에 답변이 완료되었습니다^^</p>
+										</li>
+																		<li class="ccsl">[대전*회] 서브메뉴 추가</li>
+																			<li class="reply">
+											<p class="answer"> RE : [작업완료] 문의하신 내용에 작업이 완료되었습니다^^ </p>
+										</li>
+															</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 기술력 -->
+		<div class="section03_1">
+			<div class="ch_box02 ani_box02">
+				<div class="areaFix">
+					<!--라벨-->
+					<div class="ch_label animation">
+						<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span></p>
+						<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+						<p class="ch_label03">타입별 홈페이지 안내</p>
+					</div>
+					<div class="titleBox">
+						<h1 class="ch_title01 ani_title01">최고의 <span style="font-weight:800">기술력과 디자인이 결합</span>된 <span
+								style="color:#1e996f; font-weight:800;">교회 홈페이지!</span></h1>
+						<h1 class="ch_title02 ani_title02">트랜드에 맞는 퀄리티 높은 디자인은 물론, 최신 기술이 적용된 적응형 홈페이지로 차별화된 교회홈페이지를
+							제작합니다.</h1>
+					</div>
+
+					<div class="pcImgBox">
+						<div class="ch_pcImg01 ani_pcImg01"></div>
+						<div class="ch_pcImg02 ani_pcImg02"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 제작타입 -->
+		<div class="section04 animation">
+			<div class="areaFix">
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span></p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">타입별 홈페이지 안내</p>
+				</div>
+
+				<div class="titleBox">
+					<h1 class="ch_title1 animation">차별화된 디자인과 기술력으로</h1>
+					<h1 class="ch_title2 animation">교회 홈페이지의 기준을<br class="br_under_800"> 만들어가는 <span
+							style="font-weight:800">교회사랑넷!</span></h1>
+				</div>
+			</div>
+			<div class="typeBox">
+				<div class="ch_type01 animation">
+					<div class="ch_infoBox animation">
+						<div class="title">
+							<p class="ch_title01 animation">
+								<span class="won">무료!!</span>
+								<span class="material-symbols-outlined">arrow_forward_ios</span>
+								<span style="font-weight:800;">AI 하이브리드 제작
+							</p>
+						</div>
+						<div class="ch_leftinfoBox animation">
+							<div class="infoBox">
+								<p class="info"><span class="infott">홈페이지</span><span class="infocon">PC <span
+											class="plus01">+</span> 태블릿 <span class="plus01">+</span> 모바일</span></p>
+								<p class="info"><span class="infott">제작방식</span><span class="infocon">AI+디자이너 콜라보 제작</span>
+								</p>
+								<p class="info"><span class="infott">제작비</span><span class="infocon"><i style="text-decoration: line-through;">0원/1회</i>&nbsp;&nbsp;<strong style="color:#ff8a00;">무료</strong></span>
+								</p>
+								<p class="info"><span class="infott">이용요금</span><span class="infocon">29,700원/월</span>
+								</p>
+								<p class="info"><span class="infott">웹서버</span><span class="infocon">10GB 기본제공</span>
+								</p>
+								<p class="info"><span class="infott">동영상(설교)</span><span class="infocon">유튜브 무료연결</span>
+								</p>
+								<p class="info"><span class="infott">CMS 사용교육</span><span class="infocon">1회</span></p>
+								<div class="btnBox">
+									<a class="moreInfo" href="/main/sub.html?pageCode=65">자세히<br />알아보기</br /><img src="images/main/more3.png" alt="" ></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="rightimgBox">
+						<div class="ch_desktop01 animation"></div>
+						<div class="ch_tablet01 animation"></div>
+						<div class="ch_mobile01 animation"></div>
+						<div class="ch_point01 animation">카페, 블로그처럼<br>간단하게 직접!</div>
+						<div class="ch_point02 animation">쉽고 편리한 수정으로<br>교회 자체 관리!</div>
+					</div>
+				</div>
+
+				<div class="ch_type02 animation">
+					<div class="leftimgBox">
+						<div class="ch_desktop02 animation"></div>
+						<div class="ch_tablet02 animation"></div>
+						<div class="ch_mobile02 animation"></div>
+						<div class="ch_point03 animation">구축률1위! 가장 많이<br>선택되는 홈페이지</div>
+						<div class="ch_point04 animation">자체수정이<br>가능한 홈페이지</div>
+					</div>
+					<div class="ch_infoBox">
+						<div class="title">
+							<p class="ch_title02 animation">
+								<span class="won">198,000원</span>
+								<span class="material-symbols-outlined">arrow_forward_ios</span>
+								<span style="font-weight:800;">디자인선택형</span>
+								홈페이지
+							</p>
+						</div>
+						<div class="ch_rightinfoBox animation">
+							<div class="infoBox">
+								<p class="info">
+									<span class="infott">홈페이지</span>
+									<span class="infocon">PC
+										<span class="plus02">+</span> 태블릿
+										<span class="plus02">+</span> 모바일
+									</span>
+								</p>
+								<p class="info">
+									<span class="infott">제작방식</span>
+									<span class="infocon">디자인화면 5p</span>
+								</p>
+								<p class="info">
+									<span class="infott">제작비</span>
+									<span class="infocon">198,000원/1회</span>
+								</p>
+								<p class="info">
+									<span class="infott">이용요금</span>
+									<span class="infocon"><s style="color: #999">29,700원/월 </s>　할인 22,000원/월</span>
+								</p>
+								<p class="info">
+									<span class="infott">웹서버</span>
+									<span class="infocon">10GB 기본제공</span>
+								</p>
+								<p class="info">
+									<span class="infott">동영상(설교)</span>
+									<span class="infocon">유튜브 무료연결</span>
+								</p>
+								<p class="info">
+									<span class="infott">CMS 사용교육</span>
+									<span class="infocon">1회</span>
+								</p>
+								<div class="btnBox">
+									<a class="moreInfo" href="/main/sub.html?pageCode=6">자세히 알아보기<img src="images/main/more2.png" alt=""></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="ch_type03 animation">
+					<div class="ch_infoBox">
+						<div class="title">
+							<p class="ch_title03 animation">
+								<span class="won">110만원</span>
+								<span class="material-symbols-outlined">arrow_forward_ios</span>
+								<span style="font-weight:800;">디자인편집형</span>
+								홈페이지
+							</p>
+						</div>
+						<div class="ch_leftinfoBox animation">
+							<div class="infoBox">
+								<p class="info"><span class="infott">홈페이지</span><span class="infocon">PC <span class="plus03">+</span> 태블릿 <span class="plus03">+</span> 모바일</span></p>
+								<p class="info"><span class="infott">제작방식</span><span class="infocon">디자인화면 20p</span>
+								</p>
+								<p class="info"><span class="infott">제작비</span><span class="infocon">1,100,000원/1회</span></p>
+								<p class="info"><span class="infott">이용요금</span><span class="infocon"><s style="color: #999">29,700원/월 </s>　할인 22,000원/월</span></p>
+								<p class="info"><span class="infott">웹서버</span><span class="infocon">10GB 기본제공</span>
+								</p>
+								<p class="info"><span class="infott">동영상(설교)</span><span class="infocon">유튜브 무료연결</span>
+								</p>
+								<p class="info"><span class="infott">CMS 사용교육</span><span class="infocon">1회</span></p>
+								<div class="btnBox">
+									<a class="moreInfo" href="/main/sub.html?pageCode=7">자세히 알아보기<img src="images/main/more2.png" alt=""></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="rightimgBox">
+						<div class="ch_desktop03 animation"></div>
+						<div class="ch_tablet03 animation"></div>
+						<div class="ch_mobile03 animation"></div>
+						<div class="ch_point05 animation">디자인선택형을<br>튜닝/편집한 업그레이드<br>홈페이지</div>
+						<div class="ch_point06 animation">쉽고 편리한 수정으로<br>교회 자체관리!</div>
+					</div>
+				</div>
+				<div class="ch_type04 animation">
+					<div class="leftimgBox">
+						<div class="ch_desktop04 animation"></div>
+						<div class="ch_tablet04 animation"></div>
+						<div class="ch_mobile04 animation"></div>
+						<div class="ch_point07 animation">교회의 요청에 맞게<br>제작하는 주문제작형</div>
+						<div class="ch_point08 animation">교회에 맞는<br>관리서비스 제공</div>
+					</div>
+					<div class="ch_infoBox">
+						<div class="title">
+							<p class="ch_title04 animation">
+								<span class="won">별도협의</span>
+								<span class="material-symbols-outlined">arrow_forward_ios</span>
+								<span style="font-weight:800;">주문제작형</span>
+								홈페이지
+							</p>
+						</div>
+						<div class="ch_rightinfoBox animation">
+							<div class="infoBox">
+								<p class="info"><span class="infott">홈페이지</span><span class="infocon">PC <span class="plus04">+</span> 태블릿 <span class="plus04">+</span> 모바일</span></p>
+								<p class="info"><span class="infott">제작방식</span><span class="infocon">메인디자인 및 컨텐츠디자인
+										20p</span></p>
+								<p class="info"><span class="infott">제작비</span><span class="infocon">별도협의</span>
+								</p>
+								<p class="info"><span class="infott">이용요금</span><span class="infocon">별도협의</span></p>
+								<p class="info"><span class="infott">웹서버</span><span class="infocon">10GB 기본제공</span>
+								</p>
+								<p class="info"><span class="infott">동영상(설교)</span><span class="infocon">유튜브 무료연결</span>
+								</p>
+								<p class="info"><span class="infott">CMS 사용교육</span><span class="infocon">1회</span></p>
+								<div class="btnBox">
+									<a class="moreInfo" href="/main/sub.html?pageCode=8">자세히 알아보기<img src="images/main/more2.png" alt=""></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 무상제공 서비스 -->
+		<div class="ch_section05 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span></p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">타입별 홈페이지 안내</p>
+				</div>
+				<h1 class="ch_title01 animation">교회사랑넷 홈페이지라면&nbsp;&nbsp;<span class="boxfont">100% 무상제공</span><!--&nbsp;&nbsp;<span style="font-weight:800;">무상제공 서비스</span>--></h1>
+				<div class="ch_serviceicon animation">
+					<p class="icon01"><img src="images/main/icon01.png" alt="">적응형홈페이지<br>(pc+태블릿+모바일)</p>
+					<p class="icon02"><img src="images/main/icon02.png" alt="">다양한<br>메인디자인 제공</p>
+					<p class="icon03"><img src="images/main/icon03.png" alt="">다양한<br>콘텐츠디자인 제공</p>
+					<p class="icon04"><img src="images/main/icon04.png" alt="">절기별/행사별<br>팝업디자인 제공</p>
+					<p class="icon05"><img src="images/main/icon05.png" alt="">다양한 모듈<br>(달력, 연혁, 섬기는이)</p>
+					<p class="icon06"><img src="images/main/icon06.png" alt="">자유로운 메뉴<br>추가/수정</p>
+					<p class="icon07"><img src="images/main/icon07.png" alt="">자유로운<br>게시판 추가</p>
+					<p class="icon08"><img src="images/main/icon08.png" alt="">메인디자인<br>자체변경</p>
+					<p class="icon09"><img src="images/main/icon09.png" alt="">메인디자인<br>수정 및 편집</p>
+					<p class="icon10"><img src="images/main/icon10.png" alt="">콘텐츠디자인 교체<br>수정 및 편집</p>
+					<p class="icon11"><img src="images/main/icon11.png" alt="">팝업 디자인<br>수정 및 편집</p>
+					<p class="icon12"><img src="images/main/icon12.png" alt="">회원가입 및<br>그룹/레벨 관리</p>
+					<p class="icon13"><img src="images/main/icon13.png" alt="">게시물<br>SNS 공유</p>
+					<p class="icon14"><img src="images/main/icon14.png" alt="">관리자 추가 및<br>관리권한 부여</p>
+					<p class="icon15"><img src="images/main/icon15.png" alt="">SMS<br>문자메시지 발송</p>
+					<p class="icon16"><img src="images/main/icon16.png" alt="">메일발송<br>기능</p>
+					<p class="icon17"><img src="images/main/icon17.png" alt="">접속자<br>통계분석</p>
+					<p class="icon18"><img src="images/main/icon18.png" alt="">매년 절기/행사<br>팝업 신규업데이트</p>
+					<p class="icon19"><img src="images/main/icon19.png" alt="">스마트폰 메인<br>임의변경 가능</p>
+					<p class="icon20"><img src="images/main/icon20.png" alt="">신규디자인<br>무료추가</p>
+					<p class="icon21"><img src="images/main/icon21.png" alt="">빅데이터 분석후<br>기능 무료업그레이드</p>
+					<p class="icon22"><img src="images/main/icon22.png" alt="">쉬운<br>애니메이션 기능</p>
+					<p class="icon23"><img src="images/main/icon23.png" alt="">최강의<br>관리자 시스템</p>
+					<p class="icon24"><img src="images/main/icon24.png" alt="">매년 서브디자인<br>신규업데이트</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- cms 관리시스템 -->
+		<div class="ch_section06 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span></p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">막강한 관리시스템</p>
+				</div>
+				<div class="titleBox">
+					<h1 class="ch_title01 animation"><span>누구나 쉽게</span> 홈페이지를 관리할 수 있는</h1>
+					<h1 class="ch_title02 animation"><span>막강한</span> 관리 시스템 제공! </h1>
+					<p class="ch_text03 animation">디자이너가 아니어도, 홈페이지에 대한 지식이 없어도!</p>
+					<p class="ch_text04 animation">교회에서 누구나 쉽게 관리가 가능한 셀프관리시스템 적용!</p>
+				</div>
+				<div class="imgBox">
+					<div class="ch_cmsimg01 animation"></div>
+					<div class="ch_cmsimg02 animation"></div>
+					<div class="ch_cmsimg03 animation"></div>
+					<div class="ch_cmsment01 animation"></div>
+					<div class="ch_cmsment02 animation"></div>
+					<div class="ch_cmsment03 animation"></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 유튜브 -->
+		<div class="ch_section07 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span></p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">유튜브 연동 설교영상</p>
+				</div>
+				<div class="youtubeTitleBox">
+					<img class="ch_youtubeImg1 animation" src="images/main/youtube1.png" alt="유튜브">
+					<div class="textWrap">
+						<h1 class="ch_title01 animation"><span>유튜브</span> 연동</h1>
+						<h1 class="ch_title02 animation">인터넷방송 전용게시판 무료제공!</h1>
+					</div>
+				</div>
+				<img class="ch_youtubeImg2 animation" src="images/main/youtube2.png" alt="유튜브 뷰어 레이아웃">
+				<p class="ch_text01 animation">
+					<span class="subText">유튜브 사이트로 단순한 링크가 아닌</span><br>
+					<span class="highlight">인터넷 설교방송 전용게시판</span>에서 <span class="highlight red">유튜브 설교영상을 바로 시청!</span>
+				</p>
+			</div>
+		</div>
+
+		<!-- 앱구축 -->
+		<div class="ch_section08 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span>
+					</p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">앱 구축 및 실시간 알림</p>
+				</div>
+				<div class="appTitleBox animation">
+					<div class="storeBadges">
+						<p class="ch_google"></p>
+						<p class="ch_apple"></p>
+					</div>
+					<h1 class="ch_title01">우리교회 앱 구축이 가능해요!</h1>
+				</div>
+				<div class="ch_appimg animation">
+					<div class="mockupBox">
+						<img src="images/main/appimg.png" alt="앱 화면 목업" class="appMockupImg animation">
+						<p class="ch_text01 animation"><span class="ch_ment01 animation"></span><span class="ment02">교회홈페이지에<br> 새글이 등록됐어요!</span></p>
+					</div>
+					<div class="appIconBox animation">
+						<p class="ch_appicon01">새에덴교회</p>
+						<p class="ch_appicon02">왕십리교회</p>
+						<p class="ch_appicon03">상당교회</p>
+						<p class="ch_appicon04">사랑의섬김교회</p>
+						<p class="ch_appicon05">수원목양교회</p>
+						<p class="ch_appicon06">신광두레교회</p>
+						<p class="ch_appicon07">새과천교회</p>
+						<p class="ch_appicon08">성동교회</p>
+					</div>
+					<div class="bottomInfoBox">
+						<div class="ch_download animation">
+							<p class="google"><img src="images/main/playstore.png" alt="Play스토어">Play스토어에서 다운로드 <span class="ok">OK!</span></p>
+							<p class="apple"><img src="images/main/appstore.png" alt="App스토어">App스토어에서 다운로드 <span class="ok">OK!</span></p>
+						</div>
+						<div class="textGroup">
+							<p class="ch_text02 animation">쉽고 빠른 접속!</p>
+							<p class="ch_text03 animation">실시간 알림 푸시 메시지로 홈페이지 접속 증가!</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 폼 생성기 -->
+		<div class="ch_section09 animation">
+			<div class="ch_mentbg2 animation">
+				<div class="areaFix">
+					<!--라벨-->
+					<div class="ch_label animation">
+						<p class="ch_label01">최고의 교회홈페이지<br><span style="font-size:22px; font-weight:800;">제작기업 NO.1</span></p>
+						<p class="ch_label02">국내 및 해외 1만여 개<br><span style="font-size:19px; font-weight:800;">홈페이지 구축/운영</span></p>
+						<p class="ch_label03">온라인 신청폼 제작지원</p>
+					</div>
+					<div class="ch_section09_titleBox">
+						<h1 class="ch_title01 animation">종이신청서는 이제 <span style="color:#45bd15;">그만!</span></h1>
+						<h1 class="ch_title02 animation">교회에서 필요한 온라인 신청폼 제작지원!</h1>
+						<div class="ch_title03 animation">
+							<p class="ment01">1. PC/모바일 신청</p>
+							<p class="ment02">2. 종이/프린터 비용 절감!</p>
+							<p class="ment03">3. 신청서 엑셀 다운</p>
+							<p class="ment04">4. 신청서 프린트 기능</p>
+							<p class="ment05">5. 신청 확인 자동문자 발송</p>
+							<p class="ment06">6. 신청서 온라인 보관 및 언제든 열람 가능</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 그외 기능 슬라이드 -->
+		<div class="ch_section10 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span>
+					</p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지 구축/운영</span></p>
+					<p class="ch_label03">교회사랑넷 유용한 기능</p>
+				</div>
+			</div>
+			<div class="ch_section10_titleBox">
+				<h1 class="ch_title01 animation">교회 홈페이지 활성화를 위한</h1>
+				<h1 class="ch_title02 animation">교회사랑넷만의 유용한 기능</h1>
+			</div>
+			<section class="carousel slider">
+				<div class="ch_carousel01 animation"><img src="images/main/carousel01.png" alt="슬라이드 1"></div>
+				<div class="ch_carousel02 animation"><img src="images/main/carousel02.png" alt="슬라이드 2"></div>
+				<div class="ch_carousel03 animation"><img src="images/main/carousel03.png" alt="슬라이드 3"></div>
+				<div class="ch_carousel04 animation"><img src="images/main/carousel04.png" alt="슬라이드 4"></div>
+				<div class="ch_carousel05 animation"><img src="images/main/carousel05.png" alt="슬라이드 5"></div>
+				<div class="ch_carousel06 animation"><img src="images/main/carousel06.png" alt="슬라이드 6"></div>
+				<div class="ch_carousel07 animation"><img src="images/main/carousel07.png" alt="슬라이드 7"></div>
+			</section>
+		</div>
+
+		<!-- 포트폴리오 -->
+		<div class="ch_section11 animation">
+			<div class="portfolio1" id="dB_NOTICE">
+				<div class="portfolioTabWrap1">
+					<div class="portfolioTab">
+						<a class="domestic1" href="/main/sub.html?pageCode=33">국내교회 대표 포트폴리오</a>
+						<a class="global1">해외교회 대표 포트폴리오</a>
+					</div>
+				</div>
+				<div class="domesticpf">
+					<div class="areaFix">
+						<div class="ch_pf_con animation">
+															<a href="http://91bangju.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_91bangju.jpg">
+									<p class="pf_name">방주교회</p>
+								</a>
+															<a href="http://sangdang.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_sangdang2.jpg">
+									<p class="pf_name">상당교회</p>
+								</a>
+															<a href="http://jesusonly.co.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_jesusonly3.jpg">
+									<p class="pf_name">서울대치순복음교회</p>
+								</a>
+															<a href="http://choonghyunchurch.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_choonghyun2.jpg">
+									<p class="pf_name">충현교회</p>
+								</a>
+															<a href="http://suwonch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_suwonch3.jpg">
+									<p class="pf_name">수원제일교회</p>
+								</a>
+															<a href="http://yaksu.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2019/ch_yaksu2.jpg">
+									<p class="pf_name">과천약수교회</p>
+								</a>
+															<a href="http://u-am.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2023/ch_uamch2.jpg">
+									<p class="pf_name">우암교회</p>
+								</a>
+															<a href="http://gsmch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2023/ch_gsmch2.jpg">
+									<p class="pf_name">선한목자교회</p>
+								</a>
+															<a href="http://hyo7.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_hyo7.jpg">
+									<p class="pf_name">인천순복음교회</p>
+								</a>
+															<a href="http://doanpc.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_doanpc.jpg">
+									<p class="pf_name">대전도안교회</p>
+								</a>
+															<a href="http://wechurch.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_swoorich.jpg">
+									<p class="pf_name">우리교회</p>
+								</a>
+															<a href="http://mogyang.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_mogyangjeju.jpg">
+									<p class="pf_name">수원목양교회</p>
+								</a>
+															<a href="http://singalmethodistchurch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_singal.jpg">
+									<p class="pf_name">신갈감리교회</p>
+								</a>
+															<a href="http://suseoul.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_limtrue1.jpg">
+									<p class="pf_name">서서울교회</p>
+								</a>
+															<a href="http://dongdaejeon.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_j1083.jpg">
+									<p class="pf_name">동대전교회</p>
+								</a>
+															<a href="http://ijip.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_nwchurch2.jpg">
+									<p class="pf_name">낙원교회 (목포)</p>
+								</a>
+															<a href="http://ca9191.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_ca91912.jpg">
+									<p class="pf_name">청암교회(인천)</p>
+								</a>
+															<a href="http://ijch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_ijch2.jpg">
+									<p class="pf_name">인천중앙교회</p>
+								</a>
+															<a href="http://swkch.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_swkchre2.jpg">
+									<p class="pf_name">서원경교회</p>
+								</a>
+															<a href="http://grja.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_ljw930.jpg">
+									<p class="pf_name">구리중앙교회</p>
+								</a>
+															<a href="http://nsch.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_namsungch.jpg">
+									<p class="pf_name">남성교회</p>
+								</a>
+															<a href="http://bethanychurch.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_siregi1.jpg">
+									<p class="pf_name">베다니교회</p>
+								</a>
+															<a href="http://pohangcheil.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2019/ch_pohangch.jpg">
+									<p class="pf_name">포항제일교회</p>
+								</a>
+															<a href="http://wpc.or.kr" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2019/ch_ysr.jpg">
+									<p class="pf_name">왕십리교회</p>
+								</a>
+													</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="portfolio2" id="dB_NOTICE" style="display:none">
+				<div class="portfolioTabWrap2">
+					<div class="portfolioTab">
+						<a class="domestic2">국내교회 대표 포트폴리오</a>
+						<a class="global2" href="/main/sub.html?pageCode=35">해외교회 대표 포트폴리오</a>
+					</div>
+				</div>
+				<div class="globalpf">
+					<div class="areaFix">
+						<div class="ch_pf_con animation ani_pf_con">
+															<a href="http://kumcgw.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_kumcgw.jpg">
+									<p class="pf_name">와싱톤한인교회</p>
+								</a>
+															<a href="http://sdhope.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_hopediego.jpg">
+									<p class="pf_name">샌디에고소망교회</p>
+								</a>
+															<a href="http://lightofgrace.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_grace4.jpg">
+									<p class="pf_name">은혜의빛장로교회</p>
+								</a>
+															<a href="http://kr.cpu.edu" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_ptsa.jpg">
+									<p class="pf_name">미주장로회신학교</p>
+								</a>
+															<a href="http://parisjangro.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_parisjangro.jpg">
+									<p class="pf_name">파리장로교회</p>
+								</a>
+															<a href="http://cskbc.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2022/ch_cskbc.jpg">
+									<p class="pf_name">콜로라도스프링스한인침례교회</p>
+								</a>
+															<a href="http://cgpcmd.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_cgpcmd.jpg">
+									<p class="pf_name">갈보리복음교회</p>
+								</a>
+															<a href="http://bethanydallas.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_dallas2.jpg">
+									<p class="pf_name">달라스베다니장로교회</p>
+								</a>
+															<a href="http://kumckoinonia.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_kumckoinonia.jpg">
+									<p class="pf_name">와싱턴사귐의교회</p>
+								</a>
+															<a href="http://evergreenoutreach.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_eejsohn.jpg">
+									<p class="pf_name">에버그린장로교회</p>
+								</a>
+															<a href="http://keca.us" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_rushmfive.jpg">
+									<p class="pf_name">미주성결교회교단</p>
+								</a>
+															<a href="http://utbkbc.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_utbkbc.jpg">
+									<p class="pf_name">베다니침례교회</p>
+								</a>
+															<a href="http://sydneynewchurch.com.au" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_sidneych.jpg">
+									<p class="pf_name">시드니새교회</p>
+								</a>
+															<a href="http://newlifekpca.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_newlifekpca.jpg">
+									<p class="pf_name">새생명장로교회</p>
+								</a>
+															<a href="http://torrancechurch.net" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_torrance.jpg">
+									<p class="pf_name">주반석교회(구.토랜스연합감리교회)</p>
+								</a>
+															<a href="http://bkkchurch.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_bkkchurch.jpg">
+									<p class="pf_name">방콕한인교회(구 태국큰빛교회)</p>
+								</a>
+															<a href="http://1newcreation.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2021/ch_pastor.jpg">
+									<p class="pf_name">뉴크리에이션교회</p>
+								</a>
+															<a href="http://jesuslovechurch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_jesuslove2.jpg">
+									<p class="pf_name">예수사랑교회</p>
+								</a>
+															<a href="http://actchurch.org" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_actchurch2.jpg">
+									<p class="pf_name">캔버라한인교회</p>
+								</a>
+															<a href="http://juanae.com" class="pf_thumb" target="_blank"><img src="https://ch-img.anyline.co.kr/data/portfolio/2020/ch_juanae2.jpg">
+									<p class="pf_name">리치먼드주안에교회</p>
+								</a>
+													</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 특허및인증 -->
+		<div class="ch_section12 animation">
+			<div class="areaFix">
+				<!--라벨-->
+				<div class="ch_label animation" style="left:0px;">
+					<p class="ch_label01">최고의 교회홈페이지<br><span>제작기업 NO.1</span>
+					</p>
+					<p class="ch_label02">국내 및 해외 1만여 개<br><span>홈페이지
+							구축/운영</span></p>
+					<p class="ch_label03">26년 노하우와 기술력</p>
+				</div>
+				<div class="ch_section12_titleBox">
+					<h1 class="ch_title01 animation">교회홈페이지의 기준을 만들어갑니다!</h1>
+					<h1 class="ch_title02 animation">수많은 교회에서 이미 인정한<br class="br_under_500"> 최고의 교회홈페이지!</h1>
+					<h1 class="ch_title03 animation">교회홈페이지 제작<br class="br_under_500"> 26년의 노하우와 기술력!</h1>
+				</div>
+				<div class="ch_section12_markBoxWrap">
+					<div class="ch_markBox01 animation">
+						<p class="ch_mark01 animation"></p>
+						<p class="text01" style="margin-top:25px;">특허 취득 프로그램<br><span class="small">(특허청)</span></p>
+					</div>
+					<div class="ch_markBox02 animation">
+						<p class="ch_mark02 animation"></p>
+						<p class="text02">Good Software<br>품질인증 소프트웨어<br><span class="small">(한국정보통신 기술협회)</span></p>
+					</div>
+					<div class="ch_markBox03 animation">
+						<p class="ch_mark03 animation"></p>
+						<p class="text01">대한예수교장로회<br>정보화사업 IT 인증</p>
+					</div>
+					<div class="ch_markBox04 animation">
+						<p class="ch_mark04 animation"></p>
+						<p class="text01">충청북도 IT<br>선도기업 지정</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 상담신청 -->
+		<div class="ch_section13 animation">
+			<div class="areaFix">
+				<div class="ch_section13_contentWrap">
+					<div class="customer">
+						<div class="customer_inner">
+							<p class="ch_title animation">고객센터</p>
+							<a class="ch_tel1 animation" href="tel:16619106">Tel. 1661-9106</a>
+							<p class="ch_tel2 animation">직통 070-7525-7285<br>해외 +82-43-272-0903</p>
+							<p class="ch_hour ">AM09:30~PM17:00<br><span class="ch_holyday animation">(토요일, 일요일, 공휴일은
+									휴무입니다)</span>
+							</p>
+						</div>
+					</div>
+					<form name="counselForm" method="post" action="/user/module/estimate/process.php">
+						<input type="hidden" name="cryptKey">
+						<input type="hidden" name="returnPage" value="/main/index.html">
+						<div class="counseling">
+							<div class="counseling_inner">
+								<p class="ch_title">빠른상담신청</p>
+								<div class="ch_counselingform">
+									<div class="ch_formRow">
+										<div class="ch_formInput">
+											<p class="name"><span class="tt">성　명</span><input type="text" class="nameinput" name="name"> </p>
+											<p class="phone"><span class="tt">연락처</span>
+												<span class="phone_wrap">
+													<input type="text" class="phone" name="phone1" maxlength="4" onblur="intOnly(this);">
+													<input type="text" class="phone" name="phone2" maxlength="4" onblur="intOnly(this);">
+													<input type="text" class="phone" name="phone3" maxlength="4" onblur="intOnly(this);">
+												</span>
+											</p>
+											<p class="email"><span class="tt">이메일</span><input type="text" class="nameinput" name="email"></p>
+										</div>
+										<a class="ch_speedOK" href="javascript:submitCheck();">빠른상담 신청하기</a>
+									</div>
+									<p class="ch_privacy"><input type="checkbox" id="c1" name="checkbox"><label for="c1"><span></span>개인정보수집 및 이용동의 <a style="cursor:pointer;" onclick="event.stopPropagation(); event.preventDefault(); document.getElementById('privacyModal').style.display='flex';">[보기]</a></label>
+									</p>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- 푸터영역 -->
+				<div class="ch_footArea animation">
+			<div class="areaFix">
+				<div class="ch_bannerArea animation">
+					<p class="banner01"><img src="/images/main/banner01.png" alt="벤처기업 인증"></p>
+					<p class="banner02"><img src="/images/main/banner02.png" alt="경영혁신형 중소기업 인증"></p>
+					<p class="banner03"><img src="/images/main/banner03.png" alt="GS인증"></p>
+					<p class="banner04"><img src="/images/main/banner04.png" alt="ISO9001 인증"></p>
+					<p class="banner05"><img src="/images/main/banner05.png" alt="한국저작권위원회 프로그램 정식등록"></p>
+					<p class="banner06"><img src="/images/main/banner06.png" alt="한국소프트웨어진흥원 졸업사"></p>
+				</div>
+			</div>
+			<div class="footerArea">
+				<div class="areaFix">
+					<div class="finfo">
+						<a class="ch_flogo animation" href="https://skin-ch.anyline.co.kr/" target="_blank">
+							<img src="/images/main/logo.png" alt="교회사랑넷">
+						</a>
+						<p class="ch_copyright1 animation">(28378) 충북 청주시 흥덕구 2순환로 1270 라인빌딩 (가경동 1753번지)　<a
+								href="tel:16619106">TEL : 1661-9106</a>　FAX : 043-272-0912<br>
+							대표 : 이태윤　사업자번호 : 301-81-56575　통신판매업신고번호 : 제 2008-충북청주-0445호　E-mail :
+							coo@church-love.net<br>
+							입금계좌 : 신한은행 140-006-089794 (예금주 : 애니라인(주))</p>
+						<p class="ch_copyright2 animation">COPYRIGHT (C) CHURCH-LOVE.NET ALL RIGHTS RESERVED</p>
+					</div>
+					<div class="fbtn">
+						<a class="ch_privacy animation" 	href="javascript:openLayerModal('/html/popup/pop_personal.html');">개인정보처리방침</a>
+						<a class="ch_policy animation" href="javascript:openLayerModal('/html/popup/pop_personal2.html');">이용약관</a>
+											</div>
+				</div>
+			</div>
+		</div>
+		<a href="#" class="gotop" style="display: none;"></a>	</div>
+
+	<!-- 개인정보 동의 모달 -->
+		<div id="privacyModal" class="privacy-modal-overlay" style="display:none;">
+		<div class="privacy-modal">
+			<div class="privacy-modal-header">
+				<h3>개인정보 수집 및 이용동의</h3>
+				<button class="privacy-modal-close"
+					onclick="document.getElementById('privacyModal').style.display='none';">&times;</button>
+			</div>
+			<div class="privacy-modal-body">
+				<p>교회사랑넷은 서비스이용상담을 위해 개인을 대상으로 아래와 같이 개인정보를 수집하고 있습니다.</p>
+				<p><strong>1.</strong> 수집 개인정보 항목 : 성명, 연락처, 이메일 주소</p>
+				<p><strong>2.</strong> 개인정보의 수집 및 이용목적 : 상담신청 및 견적요청에 따른 본인 확인 및 원활한 의사소통 경로 확보.</p>
+				<p><strong>3.</strong> 개인정보의 이용기간 : 수집된 개인정보는 수집∙이용에 관한 동의일로부터 처리 종료일까지 위 이용목적을 위하여 보관∙이용됩니다.</p>
+				<p>그 밖의 사항은 개인정보처리방침을 준수합니다.</p>
+			</div>
+			<div class="privacy-modal-footer">
+				<button onclick="document.getElementById('privacyModal').style.display='none';">확인</button>
+			</div>
+		</div>
+	</div>
+	<!-- 레이어 모달 레이아웃 -->
+	<div id="layer_modal_wrap" class="layer_modal_wrap">
+		<div class="layer_modal_container">
+			<div class="layer_modal_header">
+				<a href="javascript:closeLayerModal();" class="layer_modal_close">×</a>
+			</div>
+			<div id="layer_modal_body" class="layer_modal_body">
+				<!-- 콘텐츠가 로드되는 영역 -->
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal Content Sources (For local testing without server) -->
+	<div id="modal_content_sources" style="display:none;">
+		<div id="modal_content_pop_personal">
+			<div class="personal_con">
+				<h2>개인정보취급방침</h2>
+				<p>애니라인(주)(이하 ‘회사’ 또는 '교회사랑넷'이라 함)는 다음의 목적을 위하여 개인정보를 처리하고 있으며, 다음의 목적 이외의 용도로는 이용하지 않습니다.<br />
+				정보통신서비스제공자가 준수하여야 하는 대한민국의 관계 법령 및 개인정보보호 규정, 가이드라인을 준수하고 있습니다.<br />
+			  “개인정보취급방침”이란 이용자의 소중한 개인정보를 보호함으로써 이용자가 안심하고 서비스를 이용할 수 있도록 회사가 준수해야 할 지침을 의미합니다.
+				</p>
+				<div class="con_links">
+					<a href="#con01">1. 개인정보의 수집 및 이용 목적</a>
+					<a href="#con02">2. 수집하는 개인정보의 항목 및 수집방법</a>
+					<a href="#con03">3. 개인정보의 공유 및 제공</a>
+					<a href="#con04">4. 개인정보의 취급위탁</a>
+					<a href="#con05">5. 개인정보의 보유 및 이용기간</a>
+					<a href="#con06">6. 개인정보 파기절차 및 방법</a>
+					<a href="#con07">7. 회원 및 법정대리인의 권리와 그 행사방법</a>
+					<a href="#con08">8. 개인정보 자동 수집 장치의 설치 / 운영 및 거부에 관한 사항</a>
+					<a href="#con09">9. 개인정보의 기술적 / 관리적 보호 대책</a>
+					<a href="#con10">10. 개인정보관리책임자 및 담당자의 연락처</a>
+					<a href="#con11">11. 고지의 의무</a>
+				</div>
+				<div id="con01" class="section">
+					<h3>1. 개인정보의 수집 및 이용 목적 </h3>
+					<p>
+						회사는 수집한 개인정보를 다음의 목적을 위해 활용합니다<br /><br />
+
+						가. 서비스 제공에 관한 계약 이행 및 서비스 제공에 따른 요금정산 <br />
+						서비스 및 컨텐츠 제공, 청구서 발송, 본인인증, 구매 및 요금 결제, 요금추심<br /><br />
+
+						나. 회원관리<br />
+						회원제 서비스 이용 및 제한적 본인 확인제에 따른 본인확인, 개인식별, 불량회원의 부정 이용방지와 비인가 사용방지, 가입의사 확인, 가입 및 가입횟수 제한, 만14세 미만 아동 개인정보 수집 시 법정 대리인 동의여부 확인, 추후 법정 대리인 본인확인, 분쟁 조정을 위한 기록보존, 불만처리 등 민원처리, 고지사항 전달 컨텐츠 제공, 청구서 발송, 본인인증, 구매 및 요금 결제, 요금추심 <br /><br />
+
+						다. 신규 서비스 개발 및 마케팅<br />
+						신규 서비스 개발 및 맞춤 서비스 제공, 통계학적 특성에 따른 서비스 제공 및 광고 게재, 서비스의 유효성 확인, 이벤트 및 광고성 정보 제공, 접속빈도 파악, 회원의 서비스이용에 대한 통계 (회원님의 개인정보는 광고를 의뢰한 개인이나 단체에는 제공되지 않습니다.)
+					</p>
+				</div>
+
+				<div id="con02" class="section">
+					<h3>2. 수집하는 개인정보의 항목 및 수집방법 </h3>
+					<p>
+						‘개인정보’란 생존하는 개인에 관한 정보로서 성명, 주민등록번호 등에 의하여 당해 개인을 식별할 수 있는 정보(당해 정보만으로는 특정 개인을 알아볼 수 없는 경우에도 다른 정보와 용이하게 결합하여 알아볼 수 있는 것을 포함)를 말합니다 <br /><br />
+
+						<strong>가. 수집하는 개인정보 항목</strong><br />
+						1. 회사는 회원가입, 서비스신청, 고객상담, 각종 서비스의 제공을 위해 아래와 같은 개인정보를 수집하고 있습니다. <br />
+						<span>- 회원가입 시</span><br />
+						&lt;내국인 회원가입 시&gt; : 이름, 아이디, 비밀번호, 이메일주소, 생년월일, 비밀번호찾기 질문답변
+						선택항목 : 주소, 전화번호, 핸드폰번호, 직업, 이메일수신여부, SMS수신여부, 직분. <br /><br />
+
+						&lt;한국어사용 외국인 회원가입 시&gt; : 이름, 아이디, 비밀번호, 이메일주소, 생년월일, 비밀번호찾기 질문답변
+						선택항목 : 주소, 전화번호, 핸드폰번호, 직업, 이메일수신여부, 직분. <br /><br />
+
+						<span>- 일부 서비스 신청 시 :</span> 주소, 사업자 관련 정보(상호, 사업자등록번호(고유번호), 대표자 이름, 사업장 주소/전화번호/팩스번호/이메일주소, 홈페이지 주소)<br /><br />
+
+						<span>- 환불 시 :</span> 계좌정보(거래은행명, 계좌번호, 거래자 성명)<br /><br />
+
+						2. 서비스 이용과정이나 사업 처리 과정 에서 아래와 같은 정보들이생성되어 수집될 수 있습니다. 이용자의 브라우저 종류 및 OS, 서비스 이용 기록, 접속 로그 IP 주소, 방문 일시, 불량 이용 기록, 결제기록, 쿠키<br /><br />
+
+						<strong>나.개인정보 수집방법</strong> <br />
+						회사는 다음과 같은 방법으로 개인정보를 수집합니다. 홈페이지, 팩스, 전화, 상담 게시판, 이메일, 이벤트 응모, 생성정보 수집 툴을 통한 수집
+					</p>
+				</div>
+
+				<div id="con03" class="section">
+					<h3>3. 개인정보의 공유 및 제공 </h3>
+					<p>
+						회사는 이용자들의 개인정보를 '2. 개인정보의 수집목적 및 이용목적'에서 고지한 범위내에서 사용하며, 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 원칙적으로 이용자의 개인정보를 외부에 공개하지 않습니다. 다만, 아래의 경우에는 예외로 합니다. <br /><br />
+
+						- 이용자들이 사전에 공개에 동의한 경우<br />
+						- 법령의 규정에 의거하거나, 적법한 절차에 의한 정부/수사기관의 요구가 있을 경우 <br />
+						- 이용목적에 부합하는 개인정보의 이용 및 제공 <br />
+						- 업무상 연락을 위하여 회원의 정보(성명, 주소, 전화번호)를 사용하는 경우 <br />
+						- 통계작성,홍보자료,학술연구 또는 시장조사를 위하여 필요한 경우로서 특정 고객임을 식별할 수 없는 형태로 제공되는 경우
+					</p>
+				</div>
+
+				<div id="con04" class="section">
+					<h3>4. 개인정보의 취급위탁 </h3>
+					회사는 서비스 향상을 위해서 이용자들의 개인정보를 외부전문업체에 위탁하여 처리할 수 있습니다. 개인정보의 처리를 위탁하는 경우에는 미리 그 사실을 이용자들에게 공지할 것입니다. 또한 위탁계약 등을 통하여 서비스제공자의 개인정보보호 관련 지시엄수, 개인정보에 관한 비밀유지, 제3자 제공의 금지 및 사고시의 책임부담 등을 명확히 규정하고 당해 계약내용을 서면 또는 전자적으로 보관하여 이용자의 권익을 보호하고 있습니다.
+				</div>
+
+				<div id="con05" class="section">
+					<h3>5. 개인정보의 보유 및 이용기간 </h3>
+					<p>
+						개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. <br />
+						단, 다음의 정보에 대해서는 아래의 이유로 명시한 기간 동안 보존합니다.<br /><br />
+
+						1. 회사 내부방침에 의한 정보보유 사유<br />
+						회원이 탈퇴한 경우에도 회사는 원활한 서비스의 제공 및 부정한 서비스의 이용을 방지하기 위하여 아래와 같이 회원정보를 보관합니다.<br /><br />
+
+						이름, 이메일 주소, 전화번호 <br />
+						- 보존이유 : 서비스 이용의 혼선방지, 분쟁해결 및 수사기관의 요청에 따른 협조 <br />
+						- 보존기간 : 회원탈퇴시 까지<br /><br />
+
+						부정/불량이용기록 (부정/불량이용자의 개인정보 포함)<br />
+						- 보존이유 : 서비스의 부정 및 불량 이용 방지 및 부정/불량이용자의 재가입 방지<br />
+						- 보존기간 : 3년<br /><br />
+
+						2. 관련 법령에 의한 정보보유 사유 <br />
+						상법, 전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령의 규정에 의하여 보존할 필요가 있는 경우 회사는 관계 법령에서 정한 일정한 기간 동안 회원정보를 보관합니다. 이 경우 회사는 보관하는 정보를 그 보관의 목적으로만 이용하며 보존기간은 아래와 같습니다. <br /><br />
+
+						계약 또는 청약철회 등에 관한 기록<br />
+						- 보존이유 : 전자상거래 등에서의 소비자보호에 관한 법률<br />
+						- 보존기간 : 5년 <br /><br />
+
+						대금결제 및 재화 등의 공급에 관한 기록<br />
+						- 보존이유 : 전자상거래 등에서의 소비자보호에 관한 법률<br />
+						- 보존기간 : 5년 <br /><br />
+
+						소비자의 불만 및 분쟁처리에 관한 기록 <br />
+						- 보존이유 : 전자상거래 등에서의 소비자보호에 관한 법률<br />
+						- 보존기간 : 3년 <br /><br />
+
+						로그기록 <br />
+						- 보존이유 : 통신비밀보호법 <br />
+						- 보존기간 : 3개월
+					</p>
+				</div>
+
+				<div id="con06" class="section">
+					<h3>6. 개인정보 파기절차 및 방법 </h3>
+					<p>
+						회사는 원칙적으로 개인정보 수집 및 이용목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 파기절차 및 방법은 다음과 같습니다.<br /><br />
+
+						1. 파기절차<br />
+						회원이 회원가입 등을 위해 입력한 정보는 목적이 달성된 후 별도의 DB로 옮겨져(종이의 경우 별도의 서류함) 내부 방침 및 기타 관련 법령에 의한 정보보호 사유에 따라(보유 및 이용기간 참조)일정 기간 저장된 후 파기됩니다. 동 개인정보는 법률에 의한 경우가 아니고서는 보유되는 이외의 다른 목적으로 이용되지 않습니다 <br /><br />
+
+						2. 파기방법<br />
+						① 종이에 출력된 개인정보는 분쇄기로 분쇄하거나 소각하여 파기합니다.<br />
+						② 전자적 파일형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.
+					</p>
+				</div>
+
+				<div id="con07" class="section">
+					<h3>7. 회원 및 법정대리인의 권리와 그 행사방법 </h3>
+					<p>
+						1. 회원 및 법정대리인은 언제든지 등록되어 있는 자신 또는 당해 만14세 미만 아동의 개인정보를 조회하거나 수정할 수 있으며 가입해지(동의철회)를 요청할 수도 있습니다. <br /><br />
+
+						2. 회원 혹은 만14세 미만 아동의 개인정보 조회, 수정을 위해서는 “회원정보수정”을 가입해지(동의철회)를 위해서는 “회원탈퇴”를 클릭하여 본인 확인절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다. 혹은 개인정보 관리책임자에게 서면, 전화, 이메일 또는 상담게시판으로 연락하시면 지체 없이 조치하겠습니다.<br /><br />
+
+						3. 회원 또는 법정대리인이 개인정보의 오류에 대한 정정을 요청하신 경우에는 정정을 완료하기 전까지 당해 개인정보를 이용 또는 제공하지 않습니다. 또한 잘못된 개인정보를 제3자에게 이미 제공한 경우에는 정정 처리결과를 제3자에게 지체 없이 통지하여 정정이 이루어지도록 하겠습니다. <br /><br />
+
+						4. 회사는 회원 또는 법정대리인의 요청에 의해 해지 또는 삭제된 개인정보를 "5. 개인정보의 보유 및 이용기간”에 명시된 바에 따라 처리하고 그 외의 용도로 열람 또는 이용할 수 없도록 처리하고 있습니다.
+					</p>
+				</div>
+
+				<div id="con08" class="section">
+					<h3>8. 개인정보 자동 수집 장치의 설치/운영 및 거부에 관한 사항 </h3>
+					<p>
+						회사는 회원에게 개별적으로 특화된 맞춤서비스를 제공하기 위해서 회원의 정보를 수시로 저장하고 찾아내는 ‘쿠키(cookie)’를 사용합니다. 쿠키는 당사의 웹사이트를 운영하는데 이용되는 서버가 사용자의 브라우저에 보내는 소량의 텍스트 파일로서 사용자의 컴퓨터 하드디스크에 저장되며, 사용자의 컴퓨터는 식별하지만 사용자를 개인적으로 식별하지는 않습니다. <br /><br />
+
+						1. 쿠키 등 사용목적 <br />
+						회사는 다음과 같은 목적을 위해 쿠키를 사용합니다.<br />
+						회원과 비회원의 접속빈도나 방문시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적 각종 이벤트 참여 정도 및 방문회수 파악 등을 통한 타겟 마케팅 및 개인맞춤서비스제공<br /><br />
+
+						2. 쿠키설정거부방법 <br />
+						회원은 쿠키 설치에 대한 선택권을 가지고 있습니다. 따라서, 회원은 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다. <br />
+						설정방법의 예 : (인터넷 익스플로러의 경우) <br />
+						웹브라우저 상단의 도구 &gt; 인터넷 옵션 &gt; 개인정보
+						그러나 회사 홈페이지에 접속하여 서비스를 이용하기 위해서는 쿠키를 허용하여야 하며, 이를 거부할 경우 로그인이 필요한 회사의 서비스의 이용이 어려울 수 있습니다.
+					</p>
+				</div>
+
+				<div id="con09" class="section">
+					<h3>9. 개인정보의 기술적/관리적 보호 대책 </h3>
+					<p>
+						회원의 개인정보는 기본적으로 회원의 아이디와 비밀번호에 의하여 보호되며, 회사는 회원의 개인정보를 취급함에 있어 개인정보가 유출, 변조 또는 훼손되지 않도록 안전성을 확보하기 위하여 다음과 같은 기술적/관리적 대책을 마련하고 있습니다.<br /><br />
+
+						1. 기술적 대책 <br />
+						① 회원 계정의 비밀번호는 암호화되어 저장되므로 본인만이 알 수 있습니다. 따라서 계정 로그인이 필요한 개인정보의 확인 및 수정은 해당 아이디와 비밀번호를 알고 있는 본인 만이 가능합니다. <br />
+						② 회사는 개인정보의 훼손에 대비하여 자료를 수시로 백업하고 있고, 백신 프로그램 및 악성코드 방어 소프트웨어을 이용하여 컴퓨터 바이러스에 의한 피해를 방지하고 있으며, 해당 소프트웨어는 매일 주기적으로 업데이트하고 있습니다. <br />
+						③ 회사는 결제 등의 경우에 있어 네트워크상에서 개인정보를 안전하게 전송할 수 있도록 보안장치를 채택하고 있습니다. <br />
+						④ 회사는 해킹 등에 의한 정보의 유출을 방지하기 위해 침입차단시스템(방화벽)을 이용하여 외부로부터의 무단 접근을 통제하고 있으며, 기타 시스템적인 보안성을 확보하기 위해 가능한 모든 기술적 장치를 갖추려 노력하고 있습니다.<br /><br />
+
+						2. 관리적 대책 <br />
+						① 회사는 회원 본인의 비밀번호 요청 등에 의해 개인정보를 다룰 때 가능한 최선의 방법으로 본인임을 확인하고 안전하게 정보가 처리될 수 있도록 최선을 다합니다.<br />
+						② 회사는 개인정보에 대한 접근권한을 개인정보관리책임자 등 개인정보관리업무를 수행하는 자, 기타 업무상 개인정보의 취급이 불가피한 자로 제한하며, 개인정보를 취급하는 직원에 대한 수시 교육을 통하여 개인정보처리방침의 준수를 항상 강조하고 있습니다. <br /><br />
+
+						위와 같은 회사의 노력 이외에 회원은 아이디와 비밀번호, 주민등록번호 등 개인정보가 인터넷 상에 노출되거나 타인에게 유출되지 않도록 주의하여야 합니다. 회원 본인의 부주의나 관리소홀로 아이디와 비밀번호 등 개인정보가 유출되었다면 이에 대해서 회사는 책임을 지지 않습니다.
+						따라서, 회원의 아이디와 비밀번호는 반드시 본인만 사용하시고, 비밀번호를 자주 바꿔주시는 것이 좋으며, 비밀번호는 영문자, 숫자를 혼합하여 타인이 유추하기 어려운 번호를 사용하는 것이 좋습니다.
+						또한 서비스의 이용을 마친 후에는 항상 로그아웃을 하여 주시고 웹 브라우저를 종료하는 것이 좋습니다. 특히, 다른 사람과 컴퓨터를 공유하거나, 공공장소에서 이용하는 경우에 개인정보의 보안을 위해서는 이와 같은 절차가 더욱 필요합니다.
+					</p>
+				</div>
+
+				<div id="con10" class="section">
+					<h3>10. 개인정보관리책임자 및 담당자의 연락처 </h3>
+					<p>
+						회사는 이용자가 좋은 정보를 안전하게 이용할 수 있도록 최선을 다하고 있습니다. 개인정보를 보호하는데 있어 이용자에게 고지한 사항들에 반하는 사고가 발생할 경우 개인정보관리책임자가 책임을 집니다.<br /><br />
+
+						개인정보보호 책임자<br />
+						성명  : 이태윤<br />
+						직책  : 대표이사<br />
+						연락처 : 1661-9106, ceo@anyline.co.kr<br /><br />
+
+						개인정보보호 취급자<br />
+						성명  : 김남현<br />
+						직책  : 부장<br />
+						연락처 : 1661-9106, nhkim@anyline.co.kr<br /><br />
+
+						정보주체는 개인정보 보호법 제35조에 따른 개인정보의 열람 청구를 아래의 부서에 할 수 있습니다. 회사는 정보주 체의 개인정보 열람청구가 신속하게 처리되도록 노력하겠습니다.<br /><br />
+
+						부서명: 고객지원팀<br />
+						담당자: 고객센터<br />
+						연락처: 전화: 1661-9106/ 이메일: jmkim@anyline.co.kr/ fax: 043-218-0907<br /><br />
+
+						이용자 개인정보와 관련한 아이디(ID)의 비밀번호에 대한 보안유지책임은 해당 이용자 자신에게 있습니다. 회사는 비밀번호에 대해 어떠한 방법으로도 이용자에게 직접적으로 질문하는 경우는 없으므로 타인에게 비밀번호가 유출되지 않도록 각별히 주의하시기 바랍니다.
+						특히 공공장소에서 온라인상에서 접속해 있을 경우에는 더욱 유의하셔야 합니다. <br /><br />
+
+						기타 개인정보침해에 대한 신고나 상담이 필요하신 경우에는 아래 기관에 문의하시기 바랍니다.<br />
+						개인정보 침해신고센터 (http://www.cyberprivacy.or.kr, 전화 1336)<br />
+						개인정보 분쟁조정위원회 (http://www.kopico.or.kr, 전화 1336) <br />
+						정보보호마크 인증위원회 (http://www.privacymark.or.kr, 전화 02-580-0533)<br />
+						대검찰청 인터넷범죄수사센터 (http://www.spo.go.kr, 전화 02-3480-3600)<br />
+						경찰청 사이버테러대응센터 (http://www.ctrc.go.kr, 전화 02-392-0330)<br />
+						경찰청 (http://www.police.go.kr)
+					</p>
+				</div>
+
+				<div id="con11" class="section">
+					<h3>11. 고지의 의미 </h3>
+					<p>
+						현 개인정보처리방침의 내용 추가, 삭제 및 수정이 있을시에는 개정되는 개인정보처리방침을 최소 7일전부터 홈페이지의 '공지사항'을 통해 고지할 것입니다.
+					</p>
+				</div>
+
+				<div class="section">
+					<h3>[부칙] </h3>
+					<p>
+						1. 공고일자 : 2012년 07월 01일 <br />
+						2. 시행일자 : 2012년 07월 01일
+					</p>
+				</div>
+
+			</div>
+		</div>
+		<div id="modal_content_pop_personal2">
+			<div class="personal_con">
+				<h2>이용약관</h2>
+				<div class="section">
+					<h3>제1조 (계약의 목적)</h3>
+						<p>
+						본 계약은 "홈페이지를 구축하려는 교회"(이하 "발주처”라고 함)가 홈페이지구축을 위하여 웹 전문회사인 "애니라인㈜"(이하 "계약상대자"라고 함)에게 홈페이지구축에 필요한 상호간의 권리와 의무를 규정하는데 그 목적이 있다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제2조 (용어의 정의)</h3>
+						<p>
+						(1) '교회사랑넷'은 "계약상대자"가 웹사이트 구축 및 운영관리를 위해 개발한  홈페이지 서비스를 말한다.<br/>
+						(2) '웹 호스팅'은 "발주처“의 홈페이지를 "계약상대자"의 웹서버에 셋팅하여 인터넷 서비스를 할 수 있도록 웹서버를 임대해 주는 서비스를 말한다.<br/>
+						(3) '운영관리비'는 홈페이지를 운영하기 위해 소요되는 제반경비(웹 호스팅비, 교회사랑넷 시스템 사용료, 유지보수비용 등)를 모두 포함하여 말한다
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제3조 (용역의 종류 및 범위)</h3>
+						<p>
+						(1) “계약상대자”가 “발주처”에게 제공하는 용역의 종류는 홈페이지구축 및 운영관리에 한한다.<br/>
+						(2) “계약상대자”가 “발주처”에게 제공하는 용역의 범위는 아래 사항과 같다.<br/>
+						• 홈페이지 디자인 및 홈페이지 구축<br/>
+						• 웹 프로그램 셋팅(웹 프로그램은 “계약상대자”가 제공하는 프로그램을 기준으로 셋팅)
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제4조 (용역기간)</h3>
+						<p>
+						(1) 용역기간 : 홈페이지 구축에 필요한 자료수집 완료 후 협의<br/>
+						(2) “발주처”가 제공한 홈페이지의 자료(사진 및 텍스트 내용)가 충분하지 않을  경우 “계약상대자”는 홈페이지 구축일정을 연기할 수 있다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제5조 (약정적용 기준)</h3>
+						<p>
+						(1) 홈페이지의 구축은 운영관리 계약을 2년 동안 유지하는 것을 조건으로 구축한다.<br/>
+						(2) 약정기간 종료 후 운영관리 계약의 연장은 상호간에 다른 이견이 없을 경우, 자동으로 기간을 1년씩 연장한다.<br/>
+						단 쌍방 묵시적 갱신 상태에서 계약을 해지할 경우 계약 종료 3개월 전까지 서면으로 통보한다.<br/>
+						(3) 약정 의무 계약기간 이내에 해지 시 남은 약정기간 운영비의 50%가 위약금으로 발생 된다.<br/>
+						단. 귀책사유가 "계약상대자"에게 있는 경우에는 위약금 지불 없이 해지가 가능하다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제6조 (대금지급)</h3>
+						<p>
+						(1) 홈페이지 구축 계약 후 구축비용을 "계약상대자"에게 신청 조건에 따라 지급한다.<br/>
+						• 섬김형 홈페이지(디자인선택형) : 계약 후 구축금액의 100% 선금 지급<br/>
+						• 고급형 홈페이지(디자인선택형) : 계약 후 구축금액의 100% 선금 지급<br/>
+						• 고급적응형 홈페이지(디자인선택형) : 계약 후 구축금액의 100% 선금 지급<br/>
+						• 맞춤형 홈페이지(주문제작형) : 착수 전 구축금액의 50% 선금 지급, 구축완료 후 잔금 완납.<br/>
+						• 맞춤적응형 홈페이지(주문제작형) : 착수 전 구축금액의 50% 선금 지급, 구축완료 후 잔금 완납.<br/>
+						• 홈페이지 총 구축비용은 페이지 수 및 개발내용에 따라 가감될 수 있다. ( 가감 시 잔금 및 유지보수비용 입금 시 정산한다. )<br/>
+						(2) “계약상대자”의 입금계좌는 신한은행 140-006-089794 애니라인(주)으로 입금한다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제7조 (홈페이지 제작)</h3>
+						<p>
+						“발주처”가 의뢰한 홈페이지의 구축은 다음과 같은 절차로 진행한다.<br/>
+						(1) 신청 및 입금<br/>
+						"발주처"는 "계약상대자"와 홈페이지 구축에 관하여 교회사랑넷 인터넷 사이트를 이용하여 온라인 신청서를 작성하고 제6조 1항에 의거 구축비용을 입금한다.<br/>
+						• 온라인 신청 시 약관에 동의한 후에 신청이 가능하며, 약관은 계약서와 동일한 효력을 갖는다.<br/>
+						(2) 착수<br/>
+						“발주처”는 홈페이지의 제작에 사용될 콘텐츠(사진 및 내용)를 “계약상대자”에게 제공하고, 자료준비가 완료되면 제작 일정에 대해 상호간에 협의 후 작업을 진행 한다.<br/>
+						(3) 디자인 제작 및 셋팅<br/>
+						• 고급형 홈페이지(디자인선택형) :자료준비 완료 후 상호 협의된 일정에 따라 “계약상대자”는 “발주처”가 선택한 메인디자인 샘플을 이용하여 홈페이지  디자인을 셋팅한다.<br/>
+						• 고급반응형 홈페이지(디자인선택형) :자료준비 완료 후 상호 협의된 일정에 따라 “계약상대자”는 “발주처”가 선택한 메인디자인 샘플을 이용하여 홈페이지  디자인을 셋팅한다.<br/>
+						• 주문제작맞춤형 홈페이지(주문제작형) : 자료준비 완료 후 상호 협의된 일정에 따라 “계약상대자”는 메인디자인 시안을 제작하고, 제작된 메인 시안을 인터넷을 활용하여 “발주처”에게 전달한다.<br/>
+						"발주처"는 "계약상대자"로부터 메인페이지 시안을 받고 1일 이내에 수정 보완 사항을 통보하고, "계약상대자"는 수정 보완 사항을 통보받은 후 1일 이내에 수정 작업을 진행한다. 수정 보완에 대한 완료 확인을 받은 후 서브페이지 디자인을 진행한다.<br/>
+						(4) 프로그램 셋팅<br/>
+						디자인제작 완료 후 교회사랑넷 프로그램을 셋팅한다.<br/>
+						(5) 인도 및 검수<br/>
+						프로그램 셋팅이 완료되면 인도 및 검수절차를 시행한다.<br/>
+						• “계약상대자”는 제작된 홈페이지를 임시 인터넷URL에 셋팅하여 인수인계 한다.<br/>
+						• “발주처”는 제작된 홈페이지를 인수인계일로부터 1주 이내에 검수하여 그 결과를 “계약상대자”의 관리요청 프로그램을 통해 수정 요청 한다. 검수 방법은 다음 제8조에 따른다.<br/>
+						(6) 제작완료<br/>
+						"발주처"의 검수내용을 "계약상대자"는 1주 이내에 처리 완료하고, 검수내용이 모두 완료되었음을 "발주처"에게 통보하고 "발주처"가 확인하면 제작이 완료 된 것으로 한다.<br/>
+						홈페이지 제작완료 통보 후 "발주처"가 1주 이내에 홈페이지의 검수 결과를 통보하지 않는 경우, 홈페이지 제작이 완료된 것으로 간주한다.(추후 수정사항은 유지보수 계약을 통해 실시한다.)<br/>
+						(7) 오픈<br/>
+						검수/수정기간 종료 후 "발주처"는 제6조 1항에 의거 잔금 및 유지보수비용을 1주 이내에 "계약상대자"에게 지급한다.<br/>
+						“계약상대자”는 제작이 완료된 홈페이지를 “계약상대자”의 서버에 탑재하고 "발주처"가 소유한 도메인에 연결 하여 홈페이지를 오픈 한 후 운영관리 계약에 따라 홈페이지 서비스를 실시한다.<br/>
+						“발주처”는 홈페이지를 오픈한 후 운영관리 계약사항에 따라 “계약상대자”에게 홈페이지 수정을 요청 할 수 있다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제8조 (검수 방법 및 하자 보수)</h3>
+						<p>
+						(1) “계약상대자”가 홈페이지 구축을 완료하면 이를 “발주처”에게 즉시 통보한다.<br/>
+						(2) 제작 완료된 홈페이지의 검수는 “발주처”가 진행하고, “발주처”는 홈페이지의 검수 결과를 “계약상대자”에게 통보하며 하자가 있을 경우 “계약상   대자”가 즉시 보수하고 그 결과를 “발주처”에 통보하여야 한다.<br/>
+						(3) 보수 기간은 “발주처”와 “계약상대자”가 협의하여 정하되, 다만, 제7조 6항에 영향을 줄 수 없다.<br/>
+						(4) 검수 및 하자보수 완료 후 운영관리 계약사항에 따라 시행 한다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제9조 (저작권)</h3>
+						<p>
+						(1) "발주처"가 제공한 이미지, 폰트를 이용하여 제작된 결과물에 대해서는 저작권과 권리, 법적 책임은 "발주처"에게 있다.<br/>
+						(2) 제작되는 홈페이지는 "계약상대자"가 개발하여 서비스하고 있는 교회사랑넷 솔루션을 사용하는 것으로 "계약상대자"가 홈페이지 제작에 사용한 폰트,  솔루션, 프로그램의 저작권은 "계약상대자"에게 있다.<br/>
+						(3) “발주처”에서 제공하지 않은 이미지 즉 “계약대상자”가 “발주처”의 홈페이지를 셋팅하기 위해 사용한 이미지 및 플래쉬의 저작권은 이미지 및 플래쉬의 원천 제공 업체에 있으며, “계약상대자”가 정식 사용권을 취득하여 제작을 진행한 것으로 저작권 분쟁 발생 시 이에 대한 책임은 “계약상대자”가 분쟁에 대한 책임을 진다.<br/>
+						(4) “계약상대자”는 홈페이지 제작 시 타인의 저작물을 허락 없이 사용하여 저작권 분쟁이 발생할 경우, 이에 대한 책임은 '계약상대자'에게 있다.(단. “발주처”가 자체적으로 사용한 이미지, 폰트, 플래쉬 및 "발주처"가 제공하여 “계약상대자”가 작업한 이미지, 폰트로 인해 분쟁이 발생할 경우 이에 대한 모든 책임은 "발주처"가 진다.)
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제10조 (계약해지)</h3>
+						<p>
+						계약 당사자의 주요 재산이 압류, 가압류되거나 파산, 강제 회사 정리 절차가 개시되거나 폐업, 휴업한 경우, 본 계약을 즉시 해지할 수 있다.<br/>
+						(1) “계약상대자”의 귀책사유로 인해 제작 이전에 계약이 해지된 경우 “계약상대자”는 “발주처”가 결재한 대금을 전액 환불한다.<br/>
+						(2) “발주처”가 계약 당일 해지 시 “계약상대자”는 선금의 전액을 환불하고, 자료수집 진행단계에서 계약 해지 시 “계약상대자”는 사전작업(웹하드 개설, 자료수집사이트 셋팅, 자료수집 담당자 안내 및 진행, 자료검토 정리) 등의 사전 작업비용이 소요되었기 때문에 선금의 30%를 제한 후 환불하며, 홈페이지 디자인 작업이 진행중인 경우의 계약 해지 시 사전작업비용 30%와 디자인작업 진행 일자를 일할 계산하는 것을 원칙으로 하되, 개척소형교회 홈페이지(디자인선택형)의 경우 실제 제작 기간이 5일 이내에 완료 되므로 30% + 5분의 1로 일할 계산하여  선금에서 제한 후 환불한다.<br/>
+						(3) 홈페이지 디자인 작업이 완료 된 후 “발주처”의 변심, 또는 기타사유로 인해 계약을 해지하는 경우, “발주처”는 기 지급한 금액을 환불요청 할 수 없으며 “계약상대자”는 “발주처”로부터 제공받은 홈페이지 구축에 제공된 사진, 파일을 “발주처”에게 반환한다. 홈페이지의 모든 작업이 완료된 상태인 경우는 “발주처”에서 제공한 사진 및 내용자료를 이용하여 홈페이지 디자인 및 프로그램셋팅 작업이 완료되어 “계약상대자”의 홈페이지 구축에 대한 인건비가 모두 소요 되었으므로 "발주처"는 용역 작업 시 추가로 발생한  잔금까지 “계약상대자”에게 지급하여야 한다.<br/>
+						(4) 계약 해지시 "계약상대자"는 "발주처"의 홈페이지 구축을 즉시 중단하고 “발주처”가 제공한 사진 및 내용자료를 "발주처"의 요청에 따라 반출한다.<br/>
+						“발주처”에서 제공한 자료 이외에 “계약상대자”가 홈페이지 구축에 사용한 이미지, 폰트, 플래시, 프로그램은 제 9조에 의거 “발주처”에 제공되지 않는다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제11조 (계약변경)</h3>
+						<p>
+						본 계약의 내용 변경은 “발주처”와 “계약상대자”가 합의하고 서명 날인하여 수정 또는 변경될 수 있다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제12조 (비밀유지)</h3>
+						<p>
+						“계약상대자”는 본 계약의 체결 및 이행과 관련하여 알게 된 “발주처”의 업무상 비밀 및 데이터와 콘텐츠를 “발주처”의 사전 동의 없이 제 3자에게 누설하여서는 안되며, 데이터의 기밀 유지 및 보안을 위하여 "계약상대자"는 필요한 보안조치를 취하여야 한다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제13조 (계약의 양도 및 변경)</h3>
+						<p>
+						(1) “발주처”와 “계약상대자”는 상대방의 사전 동의 없이 본 계약상의 권리 또는 의무를 제3자에게 임의로 양도, 대여, 담보제공 등의 처분행위를 할 수 없다.<br/>
+						(2) 본 계약조건의 변경은 “발주처”와 “계약상대자”가 기명날인한 서면 합의에 의해서만 변경될 수 있다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제14조 (계약이외의 사항)</h3>
+						<p>
+						이 계약에 규정되지 아니한 사항은 당사자 간에 합의에 의해 결정하며 합의에 달하지 못할 때는 일반 관례 및 법률에 따른다.
+						 </p>
+				</div>
+				<div class="section">
+					<h3>제15조 (분쟁해결)</h3>
+						<p>
+						본 계약과 관련하여 분쟁이 발행하는 경우, “발주처”의 소재지를 관할하는 법원을 관할법원으로 한다.
+						 </p>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	
+	<!-- 구축상담 신청 팝업 시작 -->
+	<div id="clbc-build-consult-layer" style="display:none;">
+		<section class="clbc-panel" role="dialog" aria-modal="true" aria-labelledby="clbc-title">
+			<div class="clbc-topline"></div>
+			<button class="clbc-close" style="cursor:pointer;" type="button" aria-label="닫기" onclick="closeModal(false);">×</button>
+			<div class="clbc-content">
+				<div class="clbc-clock" aria-hidden="true">◷</div>
+														<!-- 17:00 ~ 24:00 문구  --><h2 class="clbc-title" id="clbc-title">금일 홈페이지 구축상담 업무가<br>종료되었습니다.</h2>
+													<p class="clbc-message">연락처를 남겨주시면 연락드리겠습니다.</p>
+				<div class="clbc-hours"><span class="clbc-hours-label">구축 상담 시간</span><strong class="clbc-hours-value">평일 09:30 – 17:00</strong></div>
+			</div>
+			<form class="clbc-form" name="consultForm" method="post" action="consultProcess.php" target="consultFrame" onsubmit="consultRes(); return false;">
+				<label class="clbc-field"><span class="clbc-field-label">연락처</span><input class="clbc-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="연락 가능한 번호를 입력해 주세요" name="phone" oninput="formatPhoneInput(this);"></label>
+				<button class="clbc-submit" type="button" onclick="consultRes();">구축상담 신청</button>
+			</form>
+			<div class="clbc-note"><span class="clbc-note-mark" aria-hidden="true">!</span><span>입력하신 정보는 상담 회신 목적으로만 사용됩니다.</span></div>
+			<div class="clbc-footer"><label class="clbc-day-check"><input type="checkbox" onclick="closeModal(this.checked);">오늘 하루 보지 않기</label></div>
+		</section>
+	</div>
+	<iframe id="consultFrame" name="consultFrame" src="" style="display:none;"></iframe>
+	<script>
+		(function () {
+			if (localStorage.getItem(CONSULT_STORAGE_KEY) === getTodayString()) {
+				var layer = document.getElementById("clbc-build-consult-layer");
+				if (layer) {
+					layer.style.display = "none";
+				}
+			}
+		})();
+	</script>
+	<!-- 구축상담 신청 팝업 끝 -->
+
+	<!-- JSON-LD Structured Data -->
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@graph": [{
+					"@type": "Organization",
+					"@id": "https://www.church-love.net/#organization",
+					"name": "교회사랑넷",
+					"legalName": "애니라인 주식회사",
+					"url": "https://www.church-love.net",
+					"logo": "https://www.church-love.net/images/main/logo.png",
+					"foundingDate": "2000",
+					"description": "26년간 1만여 개 교회 홈페이지를 구축한 국내외 1위 교회 홈페이지 전문 제작기업",
+					"telephone": "1661-9106",
+					"email": "coo@church-love.net",
+					"sameAs": [
+						"https://blog.naver.com/churchlovenet",
+						"https://www.facebook.com/churchlovenet",
+						"https://www.instagram.com/churchlovenet/",
+						"http://pf.kakao.com/_TUkyxj"
+					],
+					"address": {
+						"@type": "PostalAddress",
+						"streetAddress": "2순환로 1270 라인빌딩",
+						"addressLocality": "청주시 흥덕구",
+						"addressRegion": "충청북도",
+						"postalCode": "28378",
+						"addressCountry": "KR"
+					},
+					"contactPoint": [{
+							"@type": "ContactPoint",
+							"telephone": "+82-1661-9106",
+							"contactType": "customer service",
+							"availableLanguage": "Korean",
+							"hoursAvailable": {
+								"@type": "OpeningHoursSpecification",
+								"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+								"opens": "09:30",
+								"closes": "17:00"
+							}
+						},
+						{
+							"@type": "ContactPoint",
+							"telephone": "+82-70-7525-7285",
+							"contactType": "sales",
+							"availableLanguage": "Korean"
+						},
+						{
+							"@type": "ContactPoint",
+							"telephone": "+82-43-272-0903",
+							"contactType": "customer service",
+							"availableLanguage": ["Korean", "English"],
+							"areaServed": "Worldwide"
+						}
+					]
+				},
+				{
+					"@type": "WebSite",
+					"@id": "https://www.church-love.net/#website",
+					"url": "https://www.church-love.net",
+					"name": "교회사랑넷",
+					"publisher": {
+						"@id": "https://www.church-love.net/#organization"
+					}
+				},
+				{
+					"@type": "LocalBusiness",
+					"@id": "https://www.church-love.net/#localbusiness",
+					"name": "교회사랑넷 (애니라인 주식회사)",
+					"image": "https://www.church-love.net/images/main/logo.png",
+					"url": "https://www.church-love.net",
+					"telephone": "1661-9106",
+					"priceRange": "0원~",
+					"address": {
+						"@type": "PostalAddress",
+						"streetAddress": "2순환로 1270 라인빌딩 (가경동 1753번지)",
+						"addressLocality": "청주시 흥덕구",
+						"addressRegion": "충청북도",
+						"postalCode": "28378",
+						"addressCountry": "KR"
+					},
+					"openingHoursSpecification": {
+						"@type": "OpeningHoursSpecification",
+						"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+						"opens": "09:30",
+						"closes": "17:00"
+					}
+				}
+			]
+		}
+	</script>
+	<!-- FAQPage JSON-LD for AIO -->
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "FAQPage",
+			"mainEntity": [{
+					"@type": "Question",
+					"name": "교회 홈페이지 제작 비용은 얼마인가요?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "교회사랑넷은 4가지 타입의 교회 홈페이지를 제공합니다. AI하이브리드제작 0원, 디자인선택형 198,000원, 디자인편집형 1,100,000원, 주문제작형은 별도 협의입니다. 모든 타입은 PC+태블릿+모바일 반응형으로 제작됩니다."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "교회사랑넷은 어떤 회사인가요?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "교회사랑넷(애니라인 주식회사)은 2000년에 설립되어 26년간 국내외 1만여 개 교회 홈페이지를 구축한 대한민국 1위 교회 홈페이지 전문 제작기업입니다. GS인증, ISO9001, 벤처기업 인증을 보유하고 있습니다."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "교회 홈페이지 제작 기간은 얼마나 걸리나요?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "구축 유형에 따라 다릅니다. AI하이브리드제작은 셋팅 후 교회에서 직접 관리하며, 디자인선택형은 신청 후 약 1~2주, 디자인편집형과 주문제작형은 협의에 따라 진행됩니다. 자세한 일정은 1661-9106으로 문의해 주세요."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "해외 교회도 홈페이지 제작이 가능한가요?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "네, 교회사랑넷은 해외 551개 이상의 한인교회 홈페이지를 구축한 경험이 있습니다. 해외 문의는 +82-43-272-0903 또는 해외홈페이지신청 페이지를 이용해 주세요."
+					}
+				},
+				{
+					"@type": "Question",
+					"name": "교회 홈페이지 유지보수는 어떻게 하나요?",
+					"acceptedAnswer": {
+						"@type": "Answer",
+						"text": "교회사랑넷의 CCS(Church Care System) 유지보수 서비스를 통해 홈페이지 관리를 받을 수 있습니다. 월 이용료에 웹서버, 보안관리, 백업관리, 기술지원이 포함됩니다. 상세 비용은 타입별로 상이하므로 1661-9106으로 문의해 주세요."
+					}
+				}
+			]
+		}
+	</script>
+</body>
+
+</html>
