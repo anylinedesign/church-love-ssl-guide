@@ -360,12 +360,25 @@
         <div class="clssl-copy clssl-copy--c clssl-anim">
           <p>SSL이 적용되면 성도님이 링크를 눌러도 경고 없이 홈페이지가 바로 열리고, 게시물도 안심하고 작성할 수 있습니다.</p>
         </div>
-        <div class="clssl-addr clssl-addr--ok clssl-anim" role="img" aria-label="예시 화면. 브라우저 주소창 목업. 자물쇠 아이콘과 https://lovelight-church.kr">
+        <div class="clssl-ba clssl-anim" role="img" aria-label="예시 화면. SSL 적용 전과 후의 브라우저 주소창 비교. 적용 전에는 경고 아이콘과 '안전하지 않음', 적용 후에는 자물쇠 아이콘과 https://lovelight-church.kr이 표시됩니다.">
           <span class="clssl-mock-tag">예시 화면</span>
-          <span class="clssl-addr-bar">
-            <span class="clssl-addr-lock"><svg aria-hidden="true"><use href="#clssl-i-lock"/></svg></span>
-            <span class="clssl-addr-url"><span class="clssl-addr-scheme">https://</span>lovelight-church.kr</span>
-          </span>
+          <div class="clssl-ba-item clssl-ba-item--before">
+            <span class="clssl-ba-k">Before<em>SSL 적용 전</em></span>
+            <span class="clssl-addr-bar">
+              <span class="clssl-addr-warn"><svg aria-hidden="true"><use href="#clssl-i-warn"/></svg><b>안전하지 않음</b></span>
+              <span class="clssl-addr-url">lovelight-church.kr</span>
+            </span>
+            <span class="clssl-ba-note">접속할 때 경고 화면이 먼저 뜰 수 있습니다</span>
+          </div>
+          <span class="clssl-ba-arrow" aria-hidden="true"><svg><use href="#clssl-i-down"/></svg></span>
+          <div class="clssl-ba-item clssl-ba-item--after">
+            <span class="clssl-ba-k">After<em>SSL 적용 후</em></span>
+            <span class="clssl-addr-bar">
+              <span class="clssl-addr-lock"><svg aria-hidden="true"><use href="#clssl-i-lock"/></svg></span>
+              <span class="clssl-addr-url"><span class="clssl-addr-scheme">https://</span>lovelight-church.kr</span>
+            </span>
+            <span class="clssl-ba-note">경고 없이 홈페이지가 바로 열립니다</span>
+          </div>
         </div>
         <ul class="clssl-checks">
           <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span>성도님 화면의 '안전하지 않음' 경고가 사라집니다</li>
