@@ -1,0 +1,472 @@
+/* ==========================================================================
+   교회사랑넷 SSL 보안인증서 안내 모달 (1페이지 세로 스크롤판 · v3 크림 톤)
+   - 디자인 기준: docs/reference-lapyu.jpg, docs/reference-analysis.md, 토큰은 docs/07-v3-design-notes.md
+   - 모든 선택자는 #clssl-modal 또는 .clssl- 접두사로 범위 제한
+   - 폰트: Pretendard(국문) / Cormorant Garamond(영문 eyebrow·번호) / Nanum Pen Script(손글씨 한 줄)
+   ========================================================================== */
+
+#clssl-modal {
+  /* 색: 크림·아이보리·베이지·그레이지 한 계열, 명도만 교차 */
+  --c-mist: #eeefea;
+  --c-ivory: #f8f7f3;
+  --c-paper: #fcfbf8;
+  --c-beige: #e9e2d8;
+  --c-greige: #eae8dc;
+  --c-gray: #f4f4f4;
+  --c-sand: #d9d3bd;
+  --c-taupe: #ddd6ca;
+  --c-pill: #77716a;
+  --c-ink: #1a1814;
+  --c-ink2: #3d3934;
+  --c-body: #57524b;
+  --c-muted: #736d64;
+  --c-line: rgba(26, 24, 20, .16);
+  --c-line-soft: rgba(26, 24, 20, .09);
+  --c-bar0: #c9bfb1;
+  --c-bar1: #a89886;
+  --c-bar2: #85735f;
+  --c-bar3: #5a4b3e;
+  --c-alert: #a8261d;
+  /* 서체 */
+  --f-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --f-serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --f-hand: 'Nanum Pen Script', 'Pretendard', cursive;
+  /* 간격 */
+  --pad: 56px;
+  --gap-sec: 96px;
+  --r: 4px;
+  --dur: .25s;
+  /* 섹션 테마 기본값 */
+  --bg: var(--c-ivory);
+  --focus: #1a1814;
+
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(30, 27, 23, .58);
+  font-family: var(--f-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  color: var(--c-body);
+  -webkit-text-size-adjust: 100%;
+  opacity: 0;
+  transition: opacity var(--dur) linear;
+}
+#clssl-modal[hidden] { display: none; }
+#clssl-modal.is-open { opacity: 1; }
+
+#clssl-modal *, #clssl-modal *::before, #clssl-modal *::after { box-sizing: border-box; }
+#clssl-modal h2, #clssl-modal h3, #clssl-modal h4, #clssl-modal p, #clssl-modal ul, #clssl-modal ol,
+#clssl-modal figure, #clssl-modal li { margin: 0; padding: 0; list-style: none; font-family: inherit; }
+#clssl-modal img { display: block; max-width: 100%; height: auto; border: 0; }
+#clssl-modal button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#clssl-modal svg { width: 1em; height: 1em; flex: none; fill: currentColor; }
+#clssl-modal .clssl-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+#clssl-modal .clssl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#clssl-modal :focus { outline: none; }
+#clssl-modal :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+#clssl-modal .clssl-dialog:focus-visible { outline: none; }
+#clssl-modal .clssl-stage:focus-visible, #clssl-modal .clssl-title:focus, #clssl-modal .clssl-title:focus-visible { outline: none; }
+#clssl-modal b, #clssl-modal strong { font-weight: 700; color: var(--c-ink); }
+html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
+
+/* ---------- 다이얼로그 ---------- */
+#clssl-modal .clssl-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(800px, 100%);
+  height: min(94vh, 980px);
+  height: min(94dvh, 980px);
+  background: var(--c-ivory);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(30, 27, 23, .28);
+  transform: translateY(14px);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+#clssl-modal.is-open .clssl-dialog { transform: none; }
+
+/* ---------- 상단 바 (아이보리) ---------- */
+#clssl-modal .clssl-top { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 8px 12px 8px 28px; background: var(--c-ivory); border-bottom: 1px solid var(--c-line-soft); z-index: 2; }
+#clssl-modal .clssl-top-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; font-size: 16px; font-weight: 600; letter-spacing: -.03em; color: var(--c-ink); line-height: 1.3; white-space: nowrap; }
+#clssl-modal .clssl-top-mark { font-family: var(--f-serif); font-size: 16px; font-weight: 500; font-style: italic; letter-spacing: .01em; color: var(--c-muted); }
+#clssl-modal .clssl-tools { display: flex; align-items: center; gap: 4px; flex: none; }
+#clssl-modal .clssl-cost-link { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 14px 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--c-ink); border: 1px solid var(--c-line); transition: background-color var(--dur) linear, border-color var(--dur) linear; white-space: nowrap; }
+#clssl-modal .clssl-cost-link svg { width: 16px; height: 16px; }
+#clssl-modal .clssl-cost-link:hover { background: var(--c-greige); border-color: rgba(26, 24, 20, .3); }
+#clssl-modal .clssl-close { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; color: var(--c-ink); transition: background-color var(--dur) linear; }
+#clssl-modal .clssl-close:hover { background: var(--c-greige); }
+#clssl-modal .clssl-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
+#clssl-modal .clssl-bar i { display: block; height: 100%; width: 0; background: var(--c-ink); transition: width .1s linear; }
+
+/* ---------- 스크롤 영역 ---------- */
+#clssl-modal .clssl-stage { flex: 1 1 auto; min-height: 0; touch-action: pan-y pinch-zoom; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; position: relative; scrollbar-width: thin; scrollbar-color: rgba(26, 24, 20, .25) transparent; }
+#clssl-modal .clssl-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none; background: linear-gradient(to bottom, rgba(248, 247, 243, 0), var(--fadebg, var(--c-ivory)) 92%); opacity: 0; transition: opacity .2s linear; }
+#clssl-modal .clssl-fade.is-on { opacity: 1; }
+
+/* ---------- 섹션 + 테마 (배경 명도만 교차) ---------- */
+#clssl-modal .clssl-sec { position: relative; padding: 72px var(--pad) var(--gap-sec); background: var(--bg); color: var(--c-body); }
+#clssl-modal .clssl-sec[data-theme="ivory"]  { --bg: var(--c-ivory); }
+#clssl-modal .clssl-sec[data-theme="mist"]   { --bg: var(--c-mist); }
+#clssl-modal .clssl-sec[data-theme="greige"] { --bg: var(--c-greige); }
+#clssl-modal .clssl-sec[data-theme="gray"]   { --bg: var(--c-gray); }
+#clssl-modal .clssl-sec[data-theme="taupe"]  { --bg: var(--c-taupe); --c-line: rgba(26, 24, 20, .2); --c-body: #4c4741; --c-muted: #625c54; }
+#clssl-modal .clssl-sec[data-sec="what"] { padding-top: 0; }
+
+/* 원형 "+" 구분자 */
+#clssl-modal .clssl-plus { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin: 0 auto 44px; border: 1px solid rgba(26, 24, 20, .28); border-radius: 50%; color: var(--c-ink2); font-size: 26px; }
+
+/* eyebrow: 영문 세리프 + 번호 */
+#clssl-modal .clssl-eyebrow { font-family: var(--f-serif); font-size: 17px; font-weight: 500; letter-spacing: .01em; line-height: 1.2; color: var(--c-muted); margin-bottom: 14px; }
+#clssl-modal .clssl-eyebrow--c { text-align: center; }
+#clssl-modal .clssl-eyebrow--sm { font-size: 15px; margin-bottom: 6px; font-style: italic; }
+#clssl-modal .clssl-num { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* 2줄 헤드라인: 앞줄 얇게 / 핵심어 굵게 */
+#clssl-modal .clssl-title { margin-bottom: 40px; font-size: 30px; line-height: 1.38; letter-spacing: -.045em; color: var(--c-ink); }
+#clssl-modal .clssl-t-light { display: block; font-weight: 300; color: var(--c-ink2); }
+#clssl-modal .clssl-t-bold { display: block; font-weight: 700; }
+#clssl-modal .clssl-title--c { text-align: center; }
+#clssl-modal .clssl-sec[data-sec="cost"] .clssl-t-light { font-size: 24px; line-height: 1.45; }
+
+/* ---------- 본문 ---------- */
+#clssl-modal .clssl-copy p { margin-bottom: .85em; font-size: 17px; line-height: 1.78; }
+#clssl-modal .clssl-copy p:last-child { margin-bottom: 0; }
+#clssl-modal .clssl-copy--c { text-align: center; max-width: 560px; margin-left: auto; margin-right: auto; }
+#clssl-modal .clssl-alert { color: var(--c-alert); }
+#clssl-modal .clssl-note-s { margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--c-muted); }
+#clssl-modal .clssl-source { margin-top: 16px; font-size: 13.5px; line-height: 1.6; color: var(--c-muted); }
+#clssl-modal .clssl-ref-link { font-size: inherit; color: var(--c-ink2); text-decoration: underline; text-decoration-color: rgba(26, 24, 20, .35); text-underline-offset: 4px; padding: 4px 2px; }
+#clssl-modal .clssl-ref-link:hover { color: var(--c-ink); text-decoration-color: var(--c-ink); }
+#clssl-modal .clssl-quoteline { margin-top: 22px; padding-left: 16px; border-left: 1px solid rgba(26, 24, 20, .35); font-size: 14.5px; color: var(--c-muted); line-height: 1.65; }
+#clssl-modal .clssl-quoteline q { color: var(--c-ink); font-weight: 500; }
+
+/* 해시태그 칩 */
+#clssl-modal .clssl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px !important; }
+#clssl-modal .clssl-tags span { display: inline-block; padding: 3px 10px 4px; border-radius: 3px; background: #5f5a53; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+
+/* ---------- 이미지 + 좌우 번갈아 블리드 ---------- */
+#clssl-modal .clssl-media { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; margin-top: 8px; }
+#clssl-modal .clssl-media + .clssl-list, #clssl-modal .clssl-media + .clssl-timeline, #clssl-modal .clssl-media + .clssl-tablewrap { margin-top: 56px; }
+#clssl-modal .clssl-media--imgl { grid-template-columns: 1.08fr 1fr; }
+#clssl-modal .clssl-media--imgr { grid-template-columns: 1fr 1.08fr; }
+#clssl-modal .clssl-split + .clssl-quoteline + .clssl-media { margin-top: 64px; }
+#clssl-modal .clssl-photo { position: relative; overflow: hidden; background: var(--c-sand); }
+#clssl-modal .clssl-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+#clssl-modal .clssl-media--tall .clssl-photo img { aspect-ratio: 4 / 5; }
+#clssl-modal .clssl-bleed-l { margin-left: calc(-1 * var(--pad)); }
+#clssl-modal .clssl-bleed-r { margin-right: calc(-1 * var(--pad)); }
+#clssl-modal .clssl-chip { position: absolute; bottom: 14px; padding: 4px 12px 5px; border-radius: 999px; background: rgba(248, 247, 243, .9); color: var(--c-ink); font-size: 13px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+#clssl-modal .clssl-chip--left { left: calc(var(--pad) + 4px); }
+#clssl-modal .clssl-chip--right { right: 14px; background: var(--c-ink); color: #fff; }
+
+/* 예시 화면 태그 */
+#clssl-modal .clssl-mock-tag { position: absolute; top: -11px; right: 16px; z-index: 1; padding: 1px 10px 2px; border-radius: 999px; background: var(--c-paper); border: 1px solid var(--c-line); color: var(--c-muted); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
+
+/* ======================= 1. 히어로 ======================= */
+#clssl-modal .clssl-hero { margin: 0 calc(-1 * var(--pad)); padding: 64px var(--pad) 0; background: var(--c-mist); text-align: center; }
+#clssl-modal .clssl-hero-brand { font-size: 15px; font-weight: 600; letter-spacing: .42em; padding-left: .42em; color: var(--c-ink); line-height: 1.2; }
+#clssl-modal .clssl-hero-hook { margin-top: 26px; font-size: 19px; font-weight: 300; color: var(--c-ink2); letter-spacing: -.03em; line-height: 1.4; }
+#clssl-modal .clssl-hero-hook b { font-weight: 700; }
+#clssl-modal .clssl-hero-t { margin-top: 6px; font-size: 46px; font-weight: 800; letter-spacing: -.055em; line-height: 1.2; color: var(--c-ink); }
+#clssl-modal .clssl-hero-en { margin-top: 10px; font-family: var(--f-serif); font-size: 16px; font-weight: 500; letter-spacing: .03em; color: var(--c-muted); line-height: 1.3; }
+#clssl-modal .clssl-hero-stage { position: relative; margin: 44px calc(-1 * var(--pad)) 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; }
+#clssl-modal .clssl-hero-fig { grid-column: 1 / -1; grid-row: 1; overflow: hidden; background: var(--c-sand); }
+#clssl-modal .clssl-hero-fig img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: 60% 58%; }
+#clssl-modal .clssl-badges { grid-column: 1; grid-row: 1; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-left: 28px; }
+
+/* 원형 인증 배지 + 텍스트 링 */
+#clssl-modal .clssl-badge { position: relative; width: 142px; height: 142px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; border-radius: 50%; background: rgba(248, 247, 243, .82); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#clssl-modal .clssl-badge-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; color: var(--c-ink2); }
+#clssl-modal .clssl-badge-o { fill: none; stroke: rgba(26, 24, 20, .32); stroke-width: .8; }
+#clssl-modal .clssl-badge-i { fill: none; stroke: rgba(26, 24, 20, .22); stroke-width: .6; }
+#clssl-modal .clssl-badge-ring text { fill: var(--c-muted); font-family: var(--f-serif); font-size: 8.4px; font-weight: 600; letter-spacing: .5px; }
+#clssl-modal .clssl-badge b { position: relative; font-size: 15px; font-weight: 700; letter-spacing: -.04em; line-height: 1.25; max-width: 78px; }
+#clssl-modal .clssl-badge span { position: relative; font-size: 12px; color: var(--c-muted); line-height: 1.3; }
+#clssl-modal .clssl-sec.is-in .clssl-badge-ring { animation: clssl-spin 60s linear infinite; }
+@keyframes clssl-spin { to { transform: rotate(360deg); } }
+
+/* 자주 듣는 말: 알약 태그 지그재그 */
+#clssl-modal .clssl-worry { margin: 0 calc(-1 * var(--pad)); padding: 72px var(--pad) 84px; background: var(--c-beige); text-align: center; }
+#clssl-modal .clssl-worry .clssl-eyebrow { margin-bottom: 6px; }
+#clssl-modal .clssl-worry-k { font-size: 15px; color: var(--c-muted); margin-bottom: 34px; }
+#clssl-modal .clssl-pills { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
+#clssl-modal .clssl-pills li { display: inline-block; max-width: 100%; padding: 8px 20px 9px; border-radius: 999px; background: var(--c-pill); color: #fff; font-size: 15.5px; font-weight: 400; line-height: 1.45; letter-spacing: -.03em; text-align: center; }
+#clssl-modal .clssl-pills li b { color: #fff; font-weight: 700; }
+#clssl-modal .clssl-pills li:nth-child(odd) { align-self: flex-start; }
+#clssl-modal .clssl-pills li:nth-child(even) { align-self: flex-end; }
+#clssl-modal .clssl-pills li:nth-child(3) { margin-left: 6%; }
+#clssl-modal .clssl-pills li:nth-child(4) { margin-right: 10%; }
+#clssl-modal .clssl-pills li:nth-child(5) { margin-left: 14%; }
+#clssl-modal .clssl-dots { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 40px 0 34px; }
+#clssl-modal .clssl-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(26, 24, 20, .4); }
+#clssl-modal .clssl-decl { font-size: 30px; line-height: 1.38; letter-spacing: -.045em; color: var(--c-ink); }
+#clssl-modal .clssl-decl span { display: block; font-weight: 300; color: var(--c-ink2); }
+#clssl-modal .clssl-decl b { display: block; font-weight: 700; }
+
+#clssl-modal .clssl-note { padding-top: 64px; }
+
+/* ======================= 2. 경고 ======================= */
+#clssl-modal .clssl-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+#clssl-modal .clssl-stat { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+#clssl-modal .clssl-stat-k { font-size: 14px; color: var(--c-muted); }
+#clssl-modal .clssl-stat-v { font-size: 15px; font-weight: 600; color: var(--c-ink); line-height: 1; }
+#clssl-modal .clssl-stat-v .clssl-n { font-size: 32px; }
+#clssl-modal .clssl-meter { display: flex; gap: 2px; flex: 1 1 100%; margin-top: 6px; }
+#clssl-modal .clssl-meter i { display: block; flex: 1 1 0; min-width: 0; height: 14px; border-radius: 1px; background: var(--c-bar2); }
+#clssl-modal .clssl-meter i.is-q { background: transparent; border: 1px dashed var(--c-alert); }
+
+#clssl-modal .clssl-browser { position: relative; background: var(--c-paper); border-radius: 8px; padding: 10px 10px 12px; color: var(--c-ink); box-shadow: 0 1px 0 rgba(26, 24, 20, .06), 0 12px 30px rgba(60, 50, 40, .1); }
+#clssl-modal .clssl-browser-chrome { display: flex; gap: 5px; padding: 2px 4px 8px; }
+#clssl-modal .clssl-browser-chrome i { width: 8px; height: 8px; border-radius: 50%; background: #d6d0c6; }
+#clssl-modal .clssl-addr-bar { display: flex; align-items: center; gap: 10px; min-width: 0; background: #efede7; border-radius: 999px; padding: 7px 14px; font-size: 14px; line-height: 1.3; }
+#clssl-modal .clssl-addr-warn { display: inline-flex; align-items: center; gap: 5px; color: var(--c-alert); flex: none; }
+#clssl-modal .clssl-addr-warn svg { width: 17px; height: 17px; }
+#clssl-modal .clssl-addr-warn b { font-weight: 700; font-size: 14px; color: var(--c-alert); letter-spacing: -.02em; }
+#clssl-modal .clssl-addr-url { color: var(--c-muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#clssl-modal .clssl-browser-body { margin-top: 10px; background: #f3f1ec; border-radius: 6px; padding: 24px 18px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+#clssl-modal .clssl-browser-icon { width: 40px; height: 40px; color: var(--c-alert); --clssl-warn-mark: #f3f1ec; }
+#clssl-modal .clssl-browser-h { font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.04em; color: var(--c-ink); }
+#clssl-modal .clssl-browser-p { font-size: 13px; line-height: 1.55; color: var(--c-muted); }
+#clssl-modal .clssl-browser-btns { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+#clssl-modal .clssl-browser-btn { padding: 6px 22px 7px; border-radius: 999px; background: var(--c-ink); color: #fff; font-weight: 600; font-size: 14px; }
+#clssl-modal .clssl-browser-link { font-size: 13px; text-decoration: underline; color: var(--c-muted); }
+
+/* 효능형 목록: 굵은 제목 + 회색 설명 + 원형 "+" + 1px 선 */
+#clssl-modal .clssl-list { border-top: 1px solid var(--c-line); }
+#clssl-modal .clssl-row { display: grid; grid-template-columns: 1fr 30px; gap: 20px; align-items: start; padding: 24px 0 26px; border-bottom: 1px solid var(--c-line); }
+#clssl-modal .clssl-row-t { font-size: 18px; font-weight: 700; color: var(--c-ink); letter-spacing: -.04em; line-height: 1.35; }
+#clssl-modal .clssl-row-ref { margin-top: 3px; font-size: 13.5px; color: var(--c-muted); line-height: 1.45; }
+#clssl-modal .clssl-row-big { margin-top: 10px; font-size: 26px; font-weight: 700; color: var(--c-ink); letter-spacing: -.045em; line-height: 1.2; }
+#clssl-modal .clssl-row-d { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--c-body); }
+#clssl-modal .clssl-plus-s { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 1px; border: 1px solid rgba(26, 24, 20, .3); border-radius: 50%; color: var(--c-ink2); font-size: 17px; }
+#clssl-modal .clssl-list + .clssl-note-s { margin-top: 20px; }
+
+/* ======================= 3. 유효기간 ======================= */
+#clssl-modal .clssl-timeline { display: flex; flex-direction: column; gap: 18px; padding: 30px 32px 28px; background: var(--c-paper); border-radius: var(--r); }
+#clssl-modal .clssl-tl-cap { font-size: 15px; font-weight: 600; color: var(--c-ink); margin-bottom: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--c-line-soft); }
+#clssl-modal .clssl-tl-cap .clssl-eyebrow { display: block; margin-bottom: 2px; }
+#clssl-modal .clssl-tl-row { display: grid; grid-template-columns: 104px 1fr 128px; align-items: center; gap: 16px; }
+#clssl-modal .clssl-tl-date { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--c-ink2); }
+#clssl-modal .clssl-now { display: inline-block; font-style: normal; font-size: 11.5px; font-weight: 600; padding: 0 8px 1px; margin-top: 3px; border-radius: 999px; background: var(--c-ink); color: #fff; }
+#clssl-modal .clssl-tl-track { display: block; height: 8px; border-radius: 999px; background: rgba(26, 24, 20, .06); overflow: hidden; }
+#clssl-modal .clssl-tl-track i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: var(--c-bar1); transform-origin: left center; }
+#clssl-modal .clssl-tl-row--2 .clssl-tl-track i { background: var(--c-bar2); }
+#clssl-modal .clssl-tl-row--3 .clssl-tl-track i { background: var(--c-bar3); }
+#clssl-modal .clssl-tl-row--old .clssl-tl-track { background: transparent; overflow: visible; }
+#clssl-modal .clssl-tl-row--old .clssl-tl-track i { background: transparent; border: 1px dashed var(--c-bar0); }
+#clssl-modal .clssl-tl-row--old .clssl-tl-date, #clssl-modal .clssl-tl-row--old .clssl-tl-val { color: var(--c-muted); }
+#clssl-modal .clssl-tl-val { font-size: 15px; font-weight: 600; color: var(--c-ink); line-height: 1.1; }
+#clssl-modal .clssl-n { font-family: var(--f-serif); font-size: 32px; font-weight: 600; letter-spacing: 0; margin-right: 1px; font-feature-settings: "lnum" 1; }
+#clssl-modal .clssl-tl-val small { display: block; font-size: 12.5px; font-weight: 400; color: var(--c-muted); margin-top: 4px; }
+#clssl-modal .clssl-sec.is-in .clssl-tl-track i { animation: clssl-grow .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+@keyframes clssl-grow { from { transform: scaleX(0); } to { transform: none; } }
+
+#clssl-modal .clssl-key { position: relative; margin-top: 56px; padding: 48px 48px 44px; border-radius: var(--r); background: var(--c-greige); text-align: center; }
+#clssl-modal .clssl-key-ring { width: 96px; height: 96px; margin: 0 auto 22px; display: block; fill: none; }
+#clssl-modal .clssl-key-ring text { fill: var(--c-muted); font-family: var(--f-serif); font-size: 8.4px; font-weight: 600; letter-spacing: .5px; }
+#clssl-modal .clssl-key-ring .clssl-key-ring-n { fill: var(--c-ink); font-family: var(--f-sans); font-size: 30px; font-weight: 300; letter-spacing: 0; }
+#clssl-modal .clssl-key-ring .clssl-key-ring-s { font-size: 9px; letter-spacing: 2px; }
+#clssl-modal .clssl-key-h { font-size: 25px; line-height: 1.42; letter-spacing: -.045em; color: var(--c-ink); margin-bottom: 18px; }
+#clssl-modal .clssl-key-h span { display: block; font-weight: 300; color: var(--c-ink2); }
+#clssl-modal .clssl-key-h b { display: block; font-weight: 700; }
+#clssl-modal .clssl-key p { max-width: 540px; margin: 0 auto .7em; font-size: 15.5px; line-height: 1.78; color: var(--c-body); }
+#clssl-modal .clssl-key p:last-child { margin-bottom: 0; }
+
+/* ======================= 표 공통 (가는 선, 아이보리) ======================= */
+#clssl-modal .clssl-tablewrap { margin-top: 48px; }
+#clssl-modal .clssl-table { width: 100%; border-collapse: collapse; background: transparent; color: var(--c-ink2); font-size: 15px; line-height: 1.5; letter-spacing: -.02em; border-top: 1px solid var(--c-ink); }
+#clssl-modal .clssl-table th, #clssl-modal .clssl-table td { padding: 14px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--c-line); }
+#clssl-modal .clssl-table thead th { font-weight: 600; font-size: 13px; color: var(--c-muted); padding-top: 12px; padding-bottom: 12px; }
+#clssl-modal .clssl-table thead th small { font-size: 12px; font-weight: 400; }
+#clssl-modal .clssl-table tbody th { font-weight: 600; color: var(--c-ink); }
+#clssl-modal .clssl-table td small { font-size: 12.5px; color: var(--c-muted); font-weight: 400; }
+/* 무료 SSL 비교표 */
+#clssl-modal .clssl-table--free tbody th { width: 24%; }
+#clssl-modal .clssl-table--free td { width: 38%; }
+#clssl-modal .clssl-table--free thead th.clssl-th-us { color: var(--c-ink); }
+#clssl-modal .clssl-table td.clssl-td-us { background: rgba(252, 251, 248, .75); color: var(--c-ink); font-weight: 600; }
+#clssl-modal .clssl-table--free thead th.clssl-th-us { background: rgba(252, 251, 248, .75); }
+#clssl-modal .clssl-table td.clssl-td-us b { font-size: 17px; font-weight: 800; }
+#clssl-modal .clssl-table tr.is-same td { text-align: center; }
+#clssl-modal .clssl-same { display: inline-block; padding: 1px 14px 2px; border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-ink2); font-weight: 600; font-size: 13px; }
+/* 업체 비교표 */
+#clssl-modal .clssl-tbl-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px; font-size: 16px; font-weight: 700; color: var(--c-ink); }
+#clssl-modal .clssl-tbl-cap .clssl-eyebrow { flex: 1 1 100%; margin-bottom: 0; }
+#clssl-modal .clssl-tbl-cap small { font-size: 12.5px; font-weight: 400; color: var(--c-muted); }
+#clssl-modal .clssl-table--cmp { font-size: 14.5px; }
+#clssl-modal .clssl-table--cmp tbody th { width: 15%; white-space: nowrap; }
+#clssl-modal .clssl-table--cmp td:nth-child(2) { width: 25%; }
+#clssl-modal .clssl-table--cmp td:nth-child(3) { width: 21%; }
+#clssl-modal .clssl-table--cmp td:nth-child(3) small { white-space: nowrap; }
+#clssl-modal .clssl-table--cmp td:nth-child(4) { width: 22%; }
+#clssl-modal .clssl-table--cmp tr.is-us th, #clssl-modal .clssl-table--cmp tr.is-us td { background: var(--c-paper); color: var(--c-ink); font-weight: 600; }
+#clssl-modal .clssl-table--cmp tr.is-us td:nth-child(3) b { font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+
+/* ======================= 5. 청구서 ======================= */
+#clssl-modal .clssl-bill { position: relative; background: var(--c-paper); border-radius: var(--r); padding: 26px 30px 24px; margin-bottom: 44px; box-shadow: 0 1px 0 rgba(26, 24, 20, .05), 0 14px 34px rgba(60, 50, 40, .08); }
+#clssl-modal .clssl-bill-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--c-ink); font-size: 13px; color: var(--c-muted); }
+#clssl-modal .clssl-bill-logo { font-family: var(--f-serif); font-size: 22px; font-weight: 600; font-style: italic; color: var(--c-ink); line-height: 1; }
+#clssl-modal .clssl-bill-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
+#clssl-modal .clssl-bill-item, #clssl-modal .clssl-bill-ssl { display: flex; flex-direction: column; gap: 4px; font-size: 18px; font-weight: 700; letter-spacing: -.04em; line-height: 1.4; color: var(--c-ink); }
+#clssl-modal .clssl-bill-ssl { text-align: right; align-items: flex-end; }
+#clssl-modal .clssl-bill-ssl > span { display: inline-flex; align-items: center; gap: 6px; }
+#clssl-modal .clssl-bill-ssl svg { width: 18px; height: 18px; color: var(--c-bar2); }
+#clssl-modal .clssl-bill small { display: block; font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: var(--c-muted); }
+#clssl-modal .clssl-bill-eq { font-family: var(--f-serif); font-size: 40px; font-weight: 500; color: var(--c-ink2); line-height: 1; }
+#clssl-modal .clssl-bill-amt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--c-line); }
+#clssl-modal .clssl-bill-amt b { font-size: 32px; font-weight: 800; letter-spacing: -.05em; color: var(--c-ink); line-height: 1.1; }
+#clssl-modal .clssl-bill-amt span { font-size: 14px; color: var(--c-muted); }
+
+/* ======================= 6. 마무리 (브랜드 스토리처럼 가운데) ======================= */
+#clssl-modal .clssl-sec[data-sec="done"] { text-align: center; padding-bottom: 72px; }
+#clssl-modal .clssl-sec[data-sec="done"] .clssl-title { margin-bottom: 26px; }
+#clssl-modal .clssl-hand { font-family: var(--f-hand); font-size: 30px; line-height: 1.3; color: var(--c-ink2); margin-bottom: 22px; letter-spacing: 0; }
+#clssl-modal .clssl-addr { position: relative; max-width: 440px; margin: 36px auto 0; padding: 12px; background: var(--c-paper); border-radius: 8px; box-shadow: 0 12px 30px rgba(60, 50, 40, .08); text-align: left; }
+#clssl-modal .clssl-addr .clssl-addr-bar { display: flex; }
+#clssl-modal .clssl-addr-lock { display: inline-flex; color: var(--c-ink2); }
+#clssl-modal .clssl-addr-lock svg { width: 16px; height: 16px; }
+#clssl-modal .clssl-addr-scheme { color: var(--c-muted); }
+#clssl-modal .clssl-addr--ok .clssl-addr-url { color: var(--c-ink); }
+#clssl-modal .clssl-checks { max-width: 520px; margin: 44px auto 0; border-top: 1px solid var(--c-line); text-align: left; }
+#clssl-modal .clssl-checks li { display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid var(--c-line); font-size: 16px; font-weight: 600; color: var(--c-ink); line-height: 1.5; letter-spacing: -.03em; }
+#clssl-modal .clssl-check-i { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid rgba(26, 24, 20, .3); border-radius: 50%; font-size: 18px; color: var(--c-ink); }
+#clssl-modal .clssl-sec.is-in .clssl-checks li { animation: clssl-rise .5s ease both; }
+#clssl-modal .clssl-sec.is-in .clssl-checks li:nth-child(2) { animation-delay: .15s; }
+#clssl-modal .clssl-sec.is-in .clssl-checks li:nth-child(3) { animation-delay: .3s; }
+#clssl-modal .clssl-final { margin-top: 64px; }
+#clssl-modal .clssl-final-mark { font-family: var(--f-serif); font-size: 34px; font-weight: 600; letter-spacing: .06em; color: var(--c-ink); line-height: 1.1; margin-bottom: 14px; }
+#clssl-modal .clssl-priceline { font-size: 15px; color: var(--c-muted); margin-bottom: 26px; }
+#clssl-modal .clssl-priceline b { font-weight: 700; }
+#clssl-modal .clssl-cta { display: flex; align-items: center; justify-content: center; }
+#clssl-modal .clssl-btn { min-height: 56px; min-width: 220px; padding: 0 40px; border-radius: 999px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; display: inline-flex; align-items: center; justify-content: center; transition: background-color var(--dur) linear, transform var(--dur) ease; }
+#clssl-modal .clssl-btn--primary { background: var(--c-ink); color: #fff; }
+#clssl-modal .clssl-btn--primary:hover { background: #3d3934; transform: translateY(-1px); }
+#clssl-modal .clssl-refs { max-width: 600px; margin: 48px auto 0; font-size: 13px; color: var(--c-muted); text-align: left; border-top: 1px solid var(--c-line); padding-top: 8px; }
+#clssl-modal .clssl-refs summary { cursor: pointer; display: inline-block; padding: 8px 0; font-size: 13.5px; font-weight: 600; color: var(--c-ink2); }
+#clssl-modal .clssl-refs-date { margin: 4px 0 8px; }
+#clssl-modal .clssl-refs ol { padding-left: 20px; list-style: decimal; }
+#clssl-modal .clssl-refs li { list-style: decimal; margin-bottom: 5px; line-height: 1.6; word-break: break-all; }
+#clssl-modal .clssl-refs a { color: var(--c-ink2); text-underline-offset: 3px; }
+
+/* ---------- 등장 애니메이션 ---------- */
+#clssl-modal .clssl-sec.is-in .clssl-anim { animation: clssl-rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+#clssl-modal .clssl-sec.is-in .clssl-anim:nth-child(2) { animation-delay: .08s; }
+#clssl-modal .clssl-sec.is-in .clssl-anim:nth-child(3) { animation-delay: .16s; }
+#clssl-modal .clssl-sec.is-in .clssl-anim:nth-child(4) { animation-delay: .24s; }
+#clssl-modal.clssl-anim-on .clssl-sec:not(.is-in) .clssl-anim { opacity: 0; }
+@keyframes clssl-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 760px) {
+  #clssl-modal { --pad: 32px; }
+  #clssl-modal .clssl-media, #clssl-modal .clssl-media--imgl, #clssl-modal .clssl-media--imgr, #clssl-modal .clssl-split { grid-template-columns: 1fr; gap: 28px; }
+  #clssl-modal .clssl-bleed-l, #clssl-modal .clssl-bleed-r { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
+  #clssl-modal .clssl-media--imgr .clssl-photo { order: -1; }
+  #clssl-modal .clssl-media--tall .clssl-photo img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
+}
+
+/* ---------- 모바일: 전체화면 시트 ---------- */
+@media (max-width: 600px) {
+  #clssl-modal { --pad: 22px; --gap-sec: 72px; padding: 0; align-items: stretch; font-size: 16px; }
+  #clssl-modal .clssl-dialog { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; transform: translateY(24px); box-shadow: none; }
+  #clssl-modal .clssl-top { min-height: 52px; padding: 6px 4px 6px 18px; }
+  #clssl-modal .clssl-top-mark { display: none; }
+  #clssl-modal .clssl-top-title { font-size: 15.5px; }
+  #clssl-modal .clssl-cost-link { min-height: 34px; padding: 0 10px 0 12px; font-size: 13.5px; }
+  #clssl-modal .clssl-cost-more { display: none; }
+  #clssl-modal .clssl-sec { padding-top: 56px; }
+  #clssl-modal .clssl-plus { width: 40px; height: 40px; font-size: 22px; margin-bottom: 34px; }
+  #clssl-modal .clssl-title, #clssl-modal .clssl-decl { font-size: 24px; margin-bottom: 30px; }
+  #clssl-modal .clssl-decl { margin-bottom: 0; }
+  #clssl-modal .clssl-sec[data-sec="cost"] .clssl-t-light { font-size: 19px; }
+  #clssl-modal .clssl-eyebrow { font-size: 16px; }
+  #clssl-modal .clssl-copy p { font-size: 16px; line-height: 1.75; }
+  /* 히어로: 이미지 전체폭 + 배지 가로 한 줄 */
+  #clssl-modal .clssl-hero { padding-top: 48px; }
+  #clssl-modal .clssl-hero-hook { margin-top: 20px; font-size: 16.5px; }
+  #clssl-modal .clssl-hero-t { font-size: 36px; }
+  #clssl-modal .clssl-hero-en { font-size: 14.5px; }
+  #clssl-modal .clssl-hero-stage { display: block; margin-top: 32px; }
+  #clssl-modal .clssl-hero-fig img { aspect-ratio: 1 / 1; object-position: 55% 60%; }
+  #clssl-modal .clssl-badges { flex-direction: row; justify-content: center; gap: 6px; padding: 0 10px; margin-top: -56px; position: relative; }
+  #clssl-modal .clssl-badge { width: min(31vw, 116px); height: min(31vw, 116px); background: rgba(238, 239, 234, .94); }
+  #clssl-modal .clssl-badge b { font-size: 13px; max-width: 64px; }
+  #clssl-modal .clssl-badge span { font-size: 11px; }
+  #clssl-modal .clssl-hero { padding-bottom: 36px; }
+  #clssl-modal .clssl-worry { padding: 56px var(--pad) 64px; }
+  #clssl-modal .clssl-pills li { font-size: 14.5px; padding: 7px 16px 8px; }
+  #clssl-modal .clssl-pills li:nth-child(n) { margin-left: 0; margin-right: 0; }
+  #clssl-modal .clssl-pills li:nth-child(4n+3) { margin-left: 5%; }
+  #clssl-modal .clssl-pills li:nth-child(4n) { margin-right: 5%; }
+  #clssl-modal .clssl-note { padding-top: 64px; }
+  #clssl-modal .clssl-chip--left { left: 12px; }
+  #clssl-modal .clssl-row { grid-template-columns: 1fr 26px; gap: 12px; padding: 20px 0 22px; }
+  #clssl-modal .clssl-row-big { font-size: 23px; }
+  #clssl-modal .clssl-plus-s { width: 26px; height: 26px; }
+  #clssl-modal .clssl-timeline { padding: 22px 16px 20px; gap: 16px; }
+  #clssl-modal .clssl-tl-row { grid-template-columns: 70px 1fr 96px; gap: 10px; }
+  #clssl-modal .clssl-tl-date { font-size: 12.5px; }
+  #clssl-modal .clssl-n { font-size: 26px; }
+  #clssl-modal .clssl-tl-val { font-size: 13px; }
+  #clssl-modal .clssl-tl-val small { font-size: 11.5px; line-height: 1.3; }
+  #clssl-modal .clssl-key { padding: 36px 20px 32px; margin-top: 44px; }
+  #clssl-modal .clssl-key-h { font-size: 20px; }
+  #clssl-modal .clssl-key p { font-size: 15px; }
+  #clssl-modal .clssl-bill { padding: 22px 16px 18px; }
+  #clssl-modal .clssl-bill-row { grid-template-columns: 1fr; gap: 8px; text-align: center; }
+  #clssl-modal .clssl-bill-item, #clssl-modal .clssl-bill-ssl { align-items: center; text-align: center; font-size: 16.5px; }
+  #clssl-modal .clssl-bill-eq { font-size: 30px; }
+  #clssl-modal .clssl-bill-amt { flex-direction: column-reverse; align-items: center; gap: 2px; }
+  #clssl-modal .clssl-bill-amt b { font-size: 28px; }
+  /* 무료 비교표: 3열 유지(축약) */
+  #clssl-modal .clssl-table--free { font-size: 14px; }
+  #clssl-modal .clssl-table--free th, #clssl-modal .clssl-table--free td { padding: 11px 7px; }
+  #clssl-modal .clssl-table--free tbody th { width: 25%; }
+  #clssl-modal .clssl-table--free td.clssl-td-us b { font-size: 15px; }
+  /* 업체 비교표: 카드형 */
+  #clssl-modal .clssl-table--cmp { border-top: 0; }
+  #clssl-modal .clssl-table--cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #clssl-modal .clssl-table--cmp, #clssl-modal .clssl-table--cmp tbody, #clssl-modal .clssl-table--cmp tr, #clssl-modal .clssl-table--cmp th, #clssl-modal .clssl-table--cmp td { display: block; width: 100% !important; }
+  #clssl-modal .clssl-table--cmp tr { background: rgba(252, 251, 248, .55); border-top: 1px solid var(--c-ink); margin-bottom: 12px; }
+  #clssl-modal .clssl-table--cmp tbody th { white-space: normal; padding: 12px 14px 10px; font-size: 16px; font-weight: 700; }
+  #clssl-modal .clssl-table--cmp td { position: relative; padding: 9px 14px 9px 84px; min-height: 40px; font-size: 14px; border-bottom: 1px solid var(--c-line-soft); }
+  #clssl-modal .clssl-table--cmp td::before { content: attr(data-label); position: absolute; left: 14px; top: 10px; font-size: 12.5px; font-weight: 400; color: var(--c-muted); }
+  #clssl-modal .clssl-table--cmp td:empty { display: none; }
+  #clssl-modal .clssl-table--cmp tr.is-us { background: var(--c-paper); }
+  #clssl-modal .clssl-hand { font-size: 26px; }
+  #clssl-modal .clssl-final-mark { font-size: 28px; }
+  #clssl-modal .clssl-btn { width: 100%; }
+  #clssl-modal .clssl-checks li { font-size: 15px; }
+}
+
+/* 아주 좁은 화면(≤380px) */
+@media (max-width: 380px) {
+  #clssl-modal { --pad: 18px; }
+  #clssl-modal .clssl-chip-x { display: none; }
+  #clssl-modal .clssl-title, #clssl-modal .clssl-decl { font-size: 22px; }
+  #clssl-modal .clssl-hero-t { font-size: 32px; }
+  #clssl-modal .clssl-hero-brand { letter-spacing: .3em; }
+  #clssl-modal .clssl-badge b { font-size: 12px; max-width: 56px; }
+  #clssl-modal .clssl-badge span { font-size: 10.5px; }
+  #clssl-modal .clssl-badge-ring text { font-size: 9px; }
+  #clssl-modal .clssl-tl-row { grid-template-columns: 62px 1fr 88px; gap: 8px; }
+  #clssl-modal .clssl-n { font-size: 23px; }
+  #clssl-modal .clssl-table--free { font-size: 13px; }
+  #clssl-modal .clssl-table--cmp td { padding-left: 76px; }
+}
+
+/* ---------- 모션 최소화 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #clssl-modal, #clssl-modal *, #clssl-modal *::before, #clssl-modal *::after { animation: none !important; transition: none !important; }
+  #clssl-modal .clssl-dialog { transform: none; }
+  #clssl-modal.clssl-anim-on .clssl-sec:not(.is-in) .clssl-anim { opacity: 1; }
+}
