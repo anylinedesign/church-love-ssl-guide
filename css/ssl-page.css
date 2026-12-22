@@ -1,0 +1,45 @@
+/* ==========================================================================
+   SSL 보안인증서 안내 - 페이지 삽입판 (#clssl-page)
+   - css/ssl-modal.css 다음에 읽는다. 공용 스타일은 그대로 쓰고, 모달 전용 속성(고정 위치·딤·여백)만 되돌린다.
+   - 넣는 자리: 교회사랑넷 서브 본문(.sub-container) - PC 최대 1100px, 태블릿 약 750~1000px, 모바일 약 360px
+   - 넓이는 화면이 아니라 본문 칸 넓이로 맞춘다(container query). 지원하지 않는 브라우저는 기본(모달과 같은 배치)으로 보인다.
+   ========================================================================== */
+
+#clssl-page {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  padding: 0;
+  background: none;
+  opacity: 1;
+  transition: none;
+  max-width: 1100px;
+  margin: 0 auto;
+  container: clsslp / inline-size;
+}
+#clssl-page .clssl-pbody { position: relative; background: var(--c-white); overflow: hidden; }
+
+#clssl-page .clssl-foot { border-radius: 0; }
+
+/* ---------- 넓은 본문 칸(900px 이상): 여백과 글자를 키우고, 글 덩어리는 읽기 좋은 폭으로 ---------- */
+@container clsslp (min-width: 900px) {
+  #clssl-page .clssl-sec { --pad: 84px; padding-top: 88px; padding-bottom: 112px; }
+  #clssl-page .clssl-sec[data-sec="what"] { padding-top: 0; }
+  /* 히어로 사진은 칸이 넓어지면 너무 길어지므로 납작하게 */
+  #clssl-page .clssl-hero-t { font-size: 56px; }
+  #clssl-page .clssl-hero-stage { grid-template-columns: 260px 1fr; }
+  #clssl-page .clssl-hero-fig img { aspect-ratio: 16 / 8; }
+  #clssl-page .clssl-title { font-size: 34px; margin-bottom: 48px; }
+  #clssl-page .clssl-sec[data-sec="cost"] .clssl-t-light { font-size: 26px; }
+  #clssl-page .clssl-copy--c { max-width: 760px; margin-left: auto; margin-right: auto; }
+  #clssl-page .clssl-media { gap: 56px; }
+  #clssl-page .clssl-bill, #clssl-page .clssl-ba, #clssl-page .clssl-key, #clssl-page .clssl-checks { max-width: 820px; margin-left: auto; margin-right: auto; }
+}
+
+/* ---------- 좁은 본문 칸(600px 미만): 화면이 넓어도 본문 칸이 좁으면 모바일 배치 일부를 따른다 ---------- */
+@container clsslp (max-width: 599px) {
+  #clssl-page .clssl-sec { --pad: 22px; --gap-sec: 72px; padding-top: 56px; }
+  #clssl-page .clssl-sec[data-sec="what"] { padding-top: 0; }
+  #clssl-page .clssl-title { font-size: 25px; }
+}

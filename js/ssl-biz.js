@@ -7,13 +7,20 @@
  *   data-biz-logo="logo|logo-ink|mark" : 로고 이미지 바꿈
  *   data-biz-img="v5-..." : 사진을 사업군 색 버전(images/biz/)으로 바꿈
  *   alt·aria-label 안의 교회 예시 주소·"교회 홈페이지"도 함께 바꿈
+ *   페이지판을 실제 사이트에 넣을 때는 <div id="clssl-page" data-biz-start="medi"> 처럼 사업군을 고정한다
  * 사용: 버튼 [data-biz-pick="hakwon"], 주소 ?biz=hakwon, 또는 CLSSLBiz.apply('hakwon')
  */
 (function () {
   'use strict';
 
-  var root = document.getElementById('clssl-modal');
-  if (!root) { return; }
+  /* 모달(#clssl-modal)과 페이지 삽입판(#clssl-page) 둘 다, 있는 것만 바꾼다 */
+  var modal = document.getElementById('clssl-modal');
+  var pageRoot = document.getElementById('clssl-page');
+  var roots = [modal, pageRoot].filter(Boolean);
+  if (!roots.length) { return; }
+  function all(sel) {
+    return roots.reduce(function (acc, r) { return acc.concat(Array.prototype.slice.call(r.querySelectorAll(sel))); }, []);
+  }
 
   var STORE_KEY = 'clssl-biz';
   var DEFAULT = 'church';
@@ -82,10 +89,10 @@
   function toArr(list) { return Array.prototype.slice.call(list); }
 
   /* 교회 원문 기억: 교회로 돌아올 때 원래 노드(링크 포함)를 복제해 되돌린다 */
-  var texts = toArr(root.querySelectorAll('[data-biz]'));
-  var logos = toArr(root.querySelectorAll('[data-biz-logo]'));
-  var photos = toArr(root.querySelectorAll('[data-biz-img]'));
-  var attrEls = toArr(root.querySelectorAll('[alt],[aria-label]'));
+  var texts = all('[data-biz]');
+  var logos = all('[data-biz-logo]');
+  var photos = all('[data-biz-img]');
+  var attrEls = all('[alt],[aria-label]');
   texts.forEach(function (el) { el._bizOrig = toArr(el.childNodes).map(function (n) { return n.cloneNode(true); }); });
   logos.forEach(function (el) { el._bizOrig = { src: el.getAttribute('src'), alt: el.getAttribute('alt') }; });
   photos.forEach(function (el) { el._bizOrig = el.getAttribute('src'); });
@@ -106,7 +113,7 @@
     if (!BIZ[id]) { id = DEFAULT; }
     var b = BIZ[id];
     var isChurch = id === DEFAULT;
-    root.setAttribute('data-biz', id);   // 색: CSS 변수
+    roots.forEach(function (r) { r.setAttribute('data-biz', id); });   // 색: CSS 변수
 
     texts.forEach(function (el) {
       var key = el.getAttribute('data-biz');
@@ -133,21 +140,25 @@
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-biz-pick') === id));
     });
     try { window.localStorage.setItem(STORE_KEY, id); } catch (e) { /* 저장 불가(사생활 보호 모드 등)면 기억만 안 함 */ }
+    document.dispatchEvent(new CustomEvent('clssl:biz', { detail: { id: id } }));   // 인덱스(ssl-hub.js)가 페이지 미리보기를 맞춘다
     return id;
   }
 
-  /* 사업군 버튼: 바꾸고, 모달이 닫혀 있으면 열어서 바로 보여 준다 */
+  /* 사업군 버튼: 바꾸고, 모달 보기 상태에서 모달이 닫혀 있으면 열어서 바로 보여 준다 */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-biz-pick]') : null;
     if (!btn) { return; }
     apply(btn.getAttribute('data-biz-pick'));
-    if (root.hidden && window.CLSSLModal) { window.CLSSLModal.open(); }
+    var pageMode = document.documentElement.getAttribute('data-hub-mode') === 'page';
+    if (modal && modal.hidden && !pageMode && window.CLSSLModal) { window.CLSSLModal.open(); }
   });
 
-  /* 처음 값: 주소 ?biz= > 지난번 선택 > 교회 */
+  /* 처음 값: 주소 ?biz= > 실제 사이트에 넣은 페이지판의 고정값(data-biz-start) > 지난번 선택 > 교회 */
   var start = DEFAULT;
   var q = window.location.search.match(/[?&]biz=([a-z]+)/);
+  var fixed = pageRoot && pageRoot.getAttribute('data-biz-start');
   if (q && BIZ[q[1]]) { start = q[1]; }
+  else if (fixed && BIZ[fixed]) { start = fixed; }
   else {
     try { var saved = window.localStorage.getItem(STORE_KEY); if (saved && BIZ[saved]) { start = saved; } } catch (e) { /* 무시: 기본값 사용 */ }
   }

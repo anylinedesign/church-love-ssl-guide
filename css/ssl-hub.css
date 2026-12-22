@@ -1,0 +1,52 @@
+/* ==========================================================================
+   SSL 안내 미리보기 인덱스(index.html) 전용
+   - 상단 바(.clssl-bizbar)의 기본 모양은 ssl-modal.css. 여기서는 보기 형태 버튼과 본문만 꾸민다.
+   ========================================================================== */
+html, body { margin: 0; }
+body.ssl-hub { background: #f5f5f3; color: #333; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -.4px; word-break: keep-all; }
+.ssl-hub *, .ssl-hub *::before, .ssl-hub *::after { box-sizing: border-box; }
+
+/* 보기 형태(모달/페이지) 토글 */
+.ssl-hub-modes { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: #f0f0f0; }
+.ssl-hub-modes button { height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #555; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ssl-hub-modes button[aria-pressed="true"] { background: #252525; color: #fff; }
+.ssl-hub-modes button:focus-visible { outline: 2px solid #252525; outline-offset: 2px; }
+.ssl-hub-sep { flex: none; width: 1px; height: 22px; background: #e1e1e1; }
+
+/* 본문 */
+.ssl-hub-main { max-width: 1240px; margin: 0 auto; padding: 48px 20px 80px; }
+.ssl-hub-head { margin-bottom: 32px; }
+.ssl-hub-eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #19976c; }
+.ssl-hub-head h1 { margin: 0 0 10px; font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #252525; }
+.ssl-hub-head p { margin: 0; font-size: 16px; line-height: 1.7; color: #555; }
+.ssl-hub-head b { color: #252525; }
+
+.ssl-hub-panel { padding: 28px; border: 1px solid #e1e1e1; border-radius: 20px; background: #fff; }
+.ssl-hub-panel[hidden] { display: none; }
+.ssl-hub-panel h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: #252525; }
+.ssl-hub-panel p { margin: 0; font-size: 15px; line-height: 1.7; color: #666; }
+.ssl-hub-panel-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+
+.ssl-hub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+.ssl-hub-btn { height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #19976c; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.ssl-hub-btn:hover { background: #14805b; }
+.ssl-hub-btn:focus-visible { outline: 2px solid #14805b; outline-offset: 3px; }
+.ssl-hub-link { font-size: 14px; font-weight: 600; color: #14805b; text-underline-offset: 3px; }
+
+/* 본문 칸 넓이 버튼 */
+.ssl-hub-widths { display: inline-flex; gap: 6px; }
+.ssl-hub-widths button { height: 34px; padding: 0 14px; border: 1px solid #dcdcdc; border-radius: 999px; background: #fff; color: #333; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ssl-hub-widths button[aria-pressed="true"] { border-color: #252525; background: #252525; color: #fff; }
+
+/* 미리보기 틀: 실제 서브 본문 칸 넓이로 줄였다 늘린다 */
+.ssl-hub-frame { width: calc(var(--frame-w, 1100px) + 2px); max-width: 100%; margin: 0 auto; border: 1px dashed #c4c4c4; background: #fff; transition: width .25s ease; }
+.ssl-hub-frame iframe { display: block; width: 100%; height: 1200px; border: 0; }
+.ssl-hub-note { margin-top: 14px !important; text-align: center; }
+
+@media (max-width: 600px) {
+  .ssl-hub-main { padding: 28px 12px 56px; }
+  .ssl-hub-head h1 { font-size: 26px; }
+  .ssl-hub-panel { padding: 20px 14px; border-radius: 14px; }
+  .ssl-hub-modes button { padding: 0 12px; font-size: 13px; }
+  .ssl-hub-sep { display: none; }
+}
