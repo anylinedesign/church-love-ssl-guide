@@ -196,8 +196,8 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
 #clssl-modal .clssl-photo { position: relative; overflow: hidden; background: var(--c-gray2); }
 #clssl-modal .clssl-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 #clssl-modal .clssl-media--tall .clssl-photo img { aspect-ratio: 4 / 5; }
-#clssl-modal .clssl-bleed-l { margin-left: calc(-1 * var(--pad)); border-radius: 0 var(--r) var(--r) 0; }
-#clssl-modal .clssl-bleed-r { margin-right: calc(-1 * var(--pad)); border-radius: var(--r) 0 0 var(--r); }
+/* 사진도 본문과 같은 양쪽 여백 안에 둠 (가장자리 붙임 해제) */
+#clssl-modal .clssl-bleed-l, #clssl-modal .clssl-bleed-r { margin-left: 0; margin-right: 0; border-radius: var(--r); }
 #clssl-modal .clssl-chip { position: absolute; bottom: 14px; padding: 5px 14px 6px; border-radius: 90px; background: rgba(255, 255, 255, .94); color: var(--c-ink); font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -.3px; box-shadow: 0 0 12px rgba(0, 0, 0, .08); }
 #clssl-modal .clssl-chip--left { left: calc(var(--pad) + 4px); }
 #clssl-modal .clssl-chip--right { right: 14px; background: var(--c-green-ink); color: #fff; }
@@ -438,7 +438,6 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
 @media (max-width: 760px) {
   #clssl-modal { --pad: 32px; }
   #clssl-modal .clssl-media, #clssl-modal .clssl-media--imgl, #clssl-modal .clssl-media--imgr, #clssl-modal .clssl-split { grid-template-columns: 1fr; gap: 28px; }
-  #clssl-modal .clssl-bleed-l, #clssl-modal .clssl-bleed-r { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); border-radius: 0; }
   #clssl-modal .clssl-media--imgr .clssl-photo { order: -1; }
   #clssl-modal .clssl-media--tall .clssl-photo img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
 }
