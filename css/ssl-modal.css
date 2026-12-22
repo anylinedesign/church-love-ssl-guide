@@ -57,7 +57,7 @@
 
   position: fixed;
   inset: 0;
-  z-index: 99990;
+  z-index: 100000; /* 호스트 사이트 상단·하단 고정 영역(z 99999)보다 위 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -548,4 +548,47 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
   #clssl-modal, #clssl-modal *, #clssl-modal *::before, #clssl-modal *::after { animation: none !important; transition: none !important; }
   #clssl-modal .clssl-dialog { transform: none; }
   #clssl-modal.clssl-anim-on .clssl-sec:not(.is-in) .clssl-anim { opacity: 1; }
+}
+
+/* ============================================================
+   사업군 전환 (js/ssl-biz.js)
+   - 색: 사업군별로 그린 계열 변수만 바꾼다(각 사이트 CSS의 대표색 기준, 흰 바탕 대비를 교회와 비슷하게 맞춤)
+   - 로고: 다른 사업군 로고는 PNG라 너비 대신 높이로 맞춘다
+   ============================================================ */
+#clssl-modal[data-biz="neuti"] { --c-green: #b67808; --c-green-ink: #9e6807; --c-green-text: #8a5b06; --c-mint: #c88409; --c-green-tint: #f8f1e4; --c-green-on-dark: #ffd07a; --c-dark: #4a3817; }
+#clssl-modal[data-biz="medi"] { --c-green: #c74532; --c-green-ink: #b33e2d; --c-green-text: #a23829; --c-mint: #d05543; --c-green-tint: #f8e7e5; --c-green-on-dark: #f29588; --c-dark: #4a1e17; }
+#clssl-modal[data-biz="bizwing"] { --c-green: #0056ae; --c-green-ink: #004994; --c-green-text: #003f80; --c-mint: #0063c8; --c-green-tint: #e4eef8; --c-green-on-dark: #7abcff; --c-dark: #17304a; }
+#clssl-modal[data-biz="kidpark"] { --c-green: #7239c4; --c-green-ink: #6633b0; --c-green-text: #5d2fa1; --c-mint: #804ccb; --c-green-tint: #ede5f8; --c-green-on-dark: #b48bee; --c-dark: #2c174a; }
+#clssl-modal[data-biz="pension"] { --c-green: #d06813; --c-green-ink: #b65a11; --c-green-text: #a04f0f; --c-mint: #e57215; --c-green-tint: #f8ede4; --c-green-on-dark: #ffb67a; --c-dark: #4a2e17; }
+#clssl-modal[data-biz="hakwon"] { --c-green: #0092a9; --c-green-ink: #007c90; --c-green-text: #006a7b; --c-mint: #00a1ba; --c-green-tint: #e4f6f8; --c-green-on-dark: #7aedff; --c-dark: #17434a; }
+#clssl-modal[data-biz] .clssl-table--cmp tr.is-us td { border-bottom-color: color-mix(in srgb, var(--c-green) 18%, transparent); }
+#clssl-modal img.is-biz-raster { width: auto; max-width: 100%; }
+#clssl-modal .clssl-top-logo.is-biz-raster { height: 30px; }
+#clssl-modal .clssl-hero-brand img.is-biz-raster { height: 52px; }
+#clssl-modal .clssl-bill-brand img.is-biz-raster { height: 32px; }
+#clssl-modal .clssl-final-logo img.is-biz-raster { height: 64px; }
+#clssl-modal .clssl-foot img.is-biz-raster { height: 28px; }
+#clssl-modal .clssl-plus--mark img[src$="-mark.svg"] { width: 20px; }
+
+/* ---------- 사업군 선택 바 (index.html 상단 고정, 모달보다 위) ---------- */
+html.clssl-has-bizbar { --bizbar-h: 52px; }
+html.clssl-has-bizbar body { padding-top: var(--bizbar-h); }
+.clssl-bizbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100001; display: flex; align-items: center; gap: 14px; height: var(--bizbar-h, 52px); padding: 0 16px; background: #fff; border-bottom: 1px solid #e1e1e1; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -.3px; }
+.clssl-bizbar-k { flex: none; font-size: 13px; font-weight: 700; color: #666; }
+.clssl-bizbar-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.clssl-bizbar-list::-webkit-scrollbar { display: none; }
+.clssl-bizbar button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 1px solid #dcdcdc; border-radius: 999px; background: #fff; color: #333; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.clssl-bizbar button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.clssl-bizbar button:hover { border-color: var(--c); }
+.clssl-bizbar button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.clssl-bizbar button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.clssl-bizbar button[aria-pressed="true"] i { background: #fff; }
+/* 모달이 열려도 바가 보이도록 모달을 바 아래로 내린다 */
+html.clssl-has-bizbar #clssl-modal { top: var(--bizbar-h); }
+html.clssl-has-bizbar #clssl-modal .clssl-dialog { height: min(calc(100vh - var(--bizbar-h) - 32px), 980px); height: min(calc(100dvh - var(--bizbar-h) - 32px), 980px); }
+@media (max-width: 600px) {
+  .clssl-bizbar { gap: 10px; padding: 0 10px; }
+  .clssl-bizbar-k { display: none; }
+  .clssl-bizbar button { height: 32px; padding: 0 12px; font-size: 13px; }
+  html.clssl-has-bizbar #clssl-modal .clssl-dialog { height: calc(100vh - var(--bizbar-h)); height: calc(100dvh - var(--bizbar-h)); }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko" class="clssl-has-bizbar"><head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<title>유지보수 | 교회사랑넷</title>
@@ -29,6 +29,18 @@
 </head>
 
 <body class="sub_page" onload="">
+<nav class="clssl-bizbar" aria-label="사업군 선택">
+	<span class="clssl-bizbar-k">사업군</span>
+	<div class="clssl-bizbar-list">
+		<button type="button" data-biz-pick="church" aria-pressed="true" style="--c:#19976c"><i></i>교회사랑넷</button>
+		<button type="button" data-biz-pick="neuti" aria-pressed="false" style="--c:#b67808"><i></i>느티나무넷</button>
+		<button type="button" data-biz-pick="medi" aria-pressed="false" style="--c:#c74532"><i></i>병원사랑넷</button>
+		<button type="button" data-biz-pick="bizwing" aria-pressed="false" style="--c:#0056ae"><i></i>비즈윙</button>
+		<button type="button" data-biz-pick="kidpark" aria-pressed="false" style="--c:#7239c4"><i></i>키드팍</button>
+		<button type="button" data-biz-pick="pension" aria-pressed="false" style="--c:#d06813"><i></i>펜션사랑넷</button>
+		<button type="button" data-biz-pick="hakwon" aria-pressed="false" style="--c:#0092a9"><i></i>학원사랑넷</button>
+	</div>
+</nav>
 	<div class="ch-love">
 		<div class="ch_topBanner animation ani_topBanner" style="transition: margin-top 0.2s;">
 			<div class="areaFix">
@@ -1236,7 +1248,7 @@
 
   <div class="clssl-dialog" role="dialog" aria-modal="true" aria-labelledby="clssl-dlg-title" tabindex="-1">
     <div class="clssl-top">
-      <h2 id="clssl-dlg-title" class="clssl-top-title"><img class="clssl-top-logo" src="images/logo/church-love-logo.svg" width="109" height="34" alt="교회사랑넷"><span class="clssl-top-t">SSL 보안인증서 안내</span></h2>
+      <h2 id="clssl-dlg-title" class="clssl-top-title"><img class="clssl-top-logo" data-biz-logo="logo" src="images/logo/church-love-logo.svg" width="109" height="34" alt="교회사랑넷"><span class="clssl-top-t">SSL 보안인증서 안내</span></h2>
       <div class="clssl-tools">
         <button type="button" class="clssl-cost-link" data-clssl-goto="cost">비용<span class="clssl-cost-more"> 바로 보기</span> <svg aria-hidden="true"><use href="#clssl-i-down"/></svg></button>
         <button type="button" class="clssl-close" data-clssl-close aria-label="안내 닫기"><svg aria-hidden="true"><use href="#clssl-i-close"/></svg></button>
@@ -1249,13 +1261,13 @@
       <section class="clssl-sec" data-sec="what" data-theme="ivory" aria-labelledby="clssl-h-what">
 
         <div class="clssl-hero">
-          <p class="clssl-hero-brand clssl-anim"><img src="images/logo/church-love-logo.svg" width="164" height="51" alt="교회사랑넷"></p>
-          <p class="clssl-hero-hook clssl-anim">성도님 정보를 담아 보내는 <b>'봉인된 봉투'</b></p>
+          <p class="clssl-hero-brand clssl-anim"><img data-biz-logo="logo" src="images/logo/church-love-logo.svg" width="164" height="51" alt="교회사랑넷"></p>
+          <p class="clssl-hero-hook clssl-anim"><span data-biz="person">성도님</span> 정보를 담아 보내는 <b>'봉인된 봉투'</b></p>
           <p class="clssl-hero-t clssl-anim">SSL 보안인증서</p>
           <p class="clssl-hero-en clssl-anim">Secure Sockets Layer &middot; Encrypted Connection</p>
           <div class="clssl-hero-stage">
             <figure class="clssl-hero-fig">
-              <img src="images/v5/v5-hero.webp" width="895" height="1120" alt="흰 원형 받침 위에 초록 왁스로 봉인한 흰 봉투와 초록 자물쇠, 초록 잎 가지가 놓인 정물. 봉인된 봉투처럼 보호받는 교회 홈페이지를 나타냅니다.">
+              <img data-biz-img="v5-hero" src="images/v5/v5-hero.webp" width="895" height="1120" alt="흰 원형 받침 위에 초록 왁스로 봉인한 흰 봉투와 초록 자물쇠, 초록 잎 가지가 놓인 정물. 봉인된 봉투처럼 보호받는 교회 홈페이지를 나타냅니다.">
             </figure>
             <ul class="clssl-badges" aria-label="SSL이 하는 세 가지 일">
               <li class="clssl-badge">
@@ -1291,8 +1303,8 @@
           <p class="clssl-worry-k clssl-anim">상담에서 자주 듣는 말</p>
           <ul class="clssl-pills clssl-anim">
             <li>우리 홈페이지 <b>잘 열리는데요?</b></li>
-            <li>우리 교회는 <b>털릴 게 없어요</b></li>
-            <li>돈 받는 곳도 아닌데 <b>개인정보까지요?</b></li>
+            <li><span data-biz="ourOrg">우리 교회는</span> <b>털릴 게 없어요</b></li>
+            <li><span data-biz="pillMoney">돈 받는 곳도 아닌데</span> <b>개인정보까지요?</b></li>
             <li>한 번 달면 <b>끝 아닌가요?</b></li>
             <li>왜 해마다 <b>돈이 들죠?</b></li>
             <li>회원가입이 없는데도 <b>필요한가요?</b></li>
@@ -1307,13 +1319,13 @@
           <h3 id="clssl-h-what" class="clssl-title"><span class="clssl-t-light">SSL이란,</span> <span class="clssl-t-bold">엽서와 <em class="clssl-g">봉투</em>의 차이</span></h3>
           <div class="clssl-media clssl-media--imgl">
             <figure class="clssl-photo clssl-bleed-l clssl-anim">
-              <img src="images/v5/v5-postcard.webp" width="1152" height="864" alt="흰 바탕 위 정물. 왼쪽은 돋보기를 올려 손글씨가 그대로 들여다보이는 엽서, 오른쪽은 초록 리본으로 묶고 초록 왁스로 봉인한 흰 봉투">
+              <img data-biz-img="v5-postcard" src="images/v5/v5-postcard.webp" width="1152" height="864" alt="흰 바탕 위 정물. 왼쪽은 돋보기를 올려 손글씨가 그대로 들여다보이는 엽서, 오른쪽은 초록 리본으로 묶고 초록 왁스로 봉인한 흰 봉투">
               <span class="clssl-chip clssl-chip--left">SSL 없음<span class="clssl-chip-x"> (http://)</span></span>
               <span class="clssl-chip clssl-chip--right">SSL 적용<span class="clssl-chip-x"> (https://)</span></span>
             </figure>
             <div class="clssl-copy clssl-anim">
               <p>SSL이 없는 홈페이지는 <strong>엽서</strong>와 같습니다. 전달되는 도중에 다른 사람이 내용을 엿볼 수 있습니다.</p>
-              <p>SSL은 이 엽서를 <strong>봉인된 봉투</strong>로 바꿉니다. 전송 중에 엿보거나 바꿔치기하기 어렵게 되고, 성도님 이름과 전화번호가 봉투 안에 담깁니다.</p>
+              <p>SSL은 이 엽서를 <strong>봉인된 봉투</strong>로 바꿉니다. 전송 중에 엿보거나 바꿔치기하기 어렵게 되고, <span data-biz="person">성도님</span> 이름과 전화번호가 봉투 안에 담깁니다.</p>
               <p class="clssl-tags"><span>#엿보기불가</span><span>#진짜주소확인</span><span>#바꿔치기불가</span></p>
             </div>
           </div>
@@ -1323,11 +1335,11 @@
       <section class="clssl-sec" data-sec="risk" data-theme="taupe" aria-labelledby="clssl-h-risk">
         <span class="clssl-plus" aria-hidden="true"><svg><use href="#clssl-i-plus"/></svg></span>
         <p class="clssl-eyebrow">Security Note <span class="clssl-num">02</span></p>
-        <h3 id="clssl-h-risk" class="clssl-title"><span class="clssl-t-light">없으면 생기는 일,</span> <span class="clssl-t-bold">성도님 화면에 이렇게 보입니다</span></h3>
+        <h3 id="clssl-h-risk" class="clssl-title"><span class="clssl-t-light">없으면 생기는 일,</span> <span class="clssl-t-bold"><span data-biz="person">성도님</span> 화면에 이렇게 보입니다</span></h3>
 
         <div class="clssl-split">
           <div class="clssl-copy clssl-anim">
-            <p>주소창에 <strong class="clssl-alert">'안전하지 않음'</strong>이 뜨고, 최신 크롬은 보안 연결이 없는 홈페이지에 들어갈 때 <strong>경고 화면을 먼저 띄울 수 있습니다.</strong> 성도님이 '계속'을 눌러야 교회 홈페이지가 열립니다.</p>
+            <p>주소창에 <strong class="clssl-alert">'안전하지 않음'</strong>이 뜨고, 최신 크롬은 보안 연결이 없는 홈페이지에 들어갈 때 <strong>경고 화면을 먼저 띄울 수 있습니다.</strong> <span data-biz="person">성도님</span>이 '계속'을 눌러야 <span data-biz="org">교회</span> 홈페이지가 열립니다.</p>
             <div class="clssl-stat">
               <span class="clssl-stat-k">크롬 방문 중 보안 연결</span>
               <span class="clssl-stat-v"><span class="clssl-n">98%</span> 이상</span>
@@ -1339,7 +1351,7 @@
             <div class="clssl-browser-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="clssl-addr-bar">
               <span class="clssl-addr-warn"><svg aria-hidden="true"><use href="#clssl-i-warn"/></svg><b>안전하지 않음</b></span>
-              <span class="clssl-addr-url">lovelight-church.kr</span>
+              <span class="clssl-addr-url"><span data-biz="domain">lovelight-church.kr</span></span>
             </div>
             <div class="clssl-browser-body">
               <svg class="clssl-browser-icon" aria-hidden="true"><use href="#clssl-i-warn"/></svg>
@@ -1357,7 +1369,7 @@
             <p>비밀번호 없는 카페 와이파이에서 게시물을 작성하면 <strong>엽서 내용을 엿보기 쉽습니다.</strong> 로그인 정보와 게시물에 적은 이름·연락처가 그대로 오갈 수 있습니다.</p>
           </div>
           <figure class="clssl-photo clssl-bleed-r clssl-anim">
-            <img src="images/v5/v5-wifi.webp" width="1152" height="864" alt="밝은 카페 테이블에서 휴대폰으로 게시물 작성 화면을 보는 손과 초록 커피잔. 뒤쪽에는 후드를 쓴 사람이 노트북을 쓰고 있습니다. 같은 공용 와이파이에서 게시물에 적은 정보가 오갈 수 있음을 나타냅니다.">
+            <img data-biz-img="v5-wifi" src="images/v5/v5-wifi.webp" width="1152" height="864" alt="밝은 카페 테이블에서 휴대폰으로 게시물 작성 화면을 보는 손과 초록 커피잔. 뒤쪽에는 후드를 쓴 사람이 노트북을 쓰고 있습니다. 같은 공용 와이파이에서 게시물에 적은 정보가 오갈 수 있음을 나타냅니다.">
           </figure>
         </div>
 
@@ -1381,24 +1393,24 @@
           </li>
           <li class="clssl-row">
             <div class="clssl-row-body">
-              <h4 class="clssl-row-t">종교단체의 경우</h4>
-              <p class="clssl-row-ref">개인정보 보호법 제58조</p>
-              <p class="clssl-row-d">종교단체의 경우도 수집한 개인정보를 안전하게 관리할 보호조치 의무가 있습니다(개인정보 보호법 제58조).</p>
+              <h4 class="clssl-row-t"><span data-biz="lawT">종교단체의 경우</span></h4>
+              <p class="clssl-row-ref"><span data-biz="lawRef">개인정보 보호법 제58조</span></p>
+              <p class="clssl-row-d"><span data-biz="lawD">종교단체의 경우도 수집한 개인정보를 안전하게 관리할 보호조치 의무가 있습니다(개인정보 보호법 제58조).</span></p>
             </div>
             <span class="clssl-plus-s" aria-hidden="true"><svg><use href="#clssl-i-plus"/></svg></span>
           </li>
         </ul>
-        <p class="clssl-note-s clssl-anim">교회도 성도 정보를 받으면 '개인정보처리자'에 해당할 수 있습니다.</p>
+        <p class="clssl-note-s clssl-anim"><span data-biz="orgDo">교회도 성도 정보를</span> 받으면 '개인정보처리자'에 해당할 수 있습니다.</p>
         <p class="clssl-source"><button type="button" class="clssl-ref-link" data-clssl-refs>근거 1 · 2 · 3 · 4</button></p>
       </section>
 
       <section class="clssl-sec" data-sec="why" data-theme="ivory" aria-labelledby="clssl-h-why">
-        <span class="clssl-plus clssl-plus--mark" aria-hidden="true"><img src="images/logo/church-love-mark.svg" width="34" height="23" alt=""></span>
+        <span class="clssl-plus clssl-plus--mark" aria-hidden="true"><img data-biz-logo="mark" src="images/logo/church-love-mark.svg" width="34" height="23" alt=""></span>
         <p class="clssl-eyebrow">Security Note <span class="clssl-num">03</span></p>
         <h3 id="clssl-h-why" class="clssl-title"><span class="clssl-t-light">왜 해마다 관리가 필요할까요,</span> <span class="clssl-t-bold">자물쇠에도 <em class="clssl-g">유효기간</em>이 있어요</span></h3>
         <div class="clssl-media clssl-media--imgl clssl-media--tall">
           <figure class="clssl-photo clssl-bleed-l clssl-anim">
-            <img src="images/v5/v5-hourglass.webp" width="895" height="1120" alt="초록 틀 모래시계에서 흰 모래가 흘러내리고, 옆에 빈 탁상달력과 열린 은색 자물쇠가 놓여 있습니다. 인증서에도 유효기간이 있음을 나타냅니다.">
+            <img data-biz-img="v5-hourglass" src="images/v5/v5-hourglass.webp" width="895" height="1120" alt="초록 틀 모래시계에서 흰 모래가 흘러내리고, 옆에 빈 탁상달력과 열린 은색 자물쇠가 놓여 있습니다. 인증서에도 유효기간이 있음을 나타냅니다.">
           </figure>
           <div class="clssl-copy clssl-anim">
             <p>SSL 인증서도 신분증처럼 <strong>유효기간</strong>이 있습니다. 2026년 3월부터 한 장의 최대 기간은 <strong>200일</strong>이고, 2027년엔 100일, 2029년엔 <strong>47일</strong>로 줄어듭니다.</p>
@@ -1439,7 +1451,7 @@
           </svg>
           <h4 class="clssl-key-h"><span>인증서는 여러 번 바뀌어도,</span> <b>이용료는 1년에 한 번입니다.</b></h4>
           <p>SSL 인증서에는 유효기간이 있어 만료되기 전에 새 인증서로 바꿔 달아야 합니다. 자동 갱신을 설정해도 제대로 적용됐는지 확인하는 관리가 필요합니다.</p>
-          <p>교회사랑넷은 이 과정을 1년 동안 챙깁니다. 그 비용이 청구서의 <b>'개인정보보호 암호화 프로그램 사용료' <span class="clssl-amt">연 22,000원</span></b>입니다.</p>
+          <p><span data-biz="brand">교회사랑넷</span>은 이 과정을 1년 동안 챙깁니다. 그 비용이 청구서의 <b>'개인정보보호 암호화 프로그램 사용료' <span class="clssl-amt">연 22,000원</span></b>입니다.</p>
         </div>
         <p class="clssl-source"><button type="button" class="clssl-ref-link" data-clssl-refs>근거 5 · 6</button></p>
       </section>
@@ -1451,7 +1463,7 @@
 
         <div class="clssl-bill clssl-anim" role="img" aria-label="예시 화면. 청구서의 개인정보보호 암호화 프로그램 사용료 항목은 SSL 보안인증서를 뜻하며 연 22,000원, 월 약 1,800원 꼴입니다.">
           <span class="clssl-mock-tag">예시 화면</span>
-          <p class="clssl-bill-head"><span class="clssl-bill-brand"><img src="images/logo/church-love-logo.svg" width="96" height="30" alt="교회사랑넷"></span><span class="clssl-bill-logo">Invoice</span></p>
+          <p class="clssl-bill-head"><span class="clssl-bill-brand"><img data-biz-logo="logo" src="images/logo/church-love-logo.svg" width="96" height="30" alt="교회사랑넷"></span><span class="clssl-bill-logo">Invoice</span></p>
           <div class="clssl-bill-row">
             <span class="clssl-bill-item"><small>청구서 항목</small>개인정보보호 암호화 프로그램 사용료</span>
             <span class="clssl-bill-eq" aria-hidden="true">=</span>
@@ -1463,18 +1475,18 @@
         </div>
 
         <div class="clssl-copy clssl-copy--c clssl-anim">
-          <p>청구서에 적힌 <strong>'개인정보보호 암호화 프로그램 사용료'</strong>가 바로 이 SSL입니다. 교회사랑넷이 교체와 관리를 챙깁니다.</p>
-          <p>인증서만 사면 1만원대부터 있지만 설치와 교체는 직접 하셔야 하고, 설치까지 맡기면 업계 보통 연 2만~7만원대입니다. 교회사랑넷 <strong class="clssl-amt">연 22,000원</strong>은 이 보통 범위의 낮은 쪽입니다.</p>
+          <p>청구서에 적힌 <strong>'개인정보보호 암호화 프로그램 사용료'</strong>가 바로 이 SSL입니다. <span data-biz="brand">교회사랑넷</span>이 교체와 관리를 챙깁니다.</p>
+          <p>인증서만 사면 1만원대부터 있지만 설치와 교체는 직접 하셔야 하고, 설치까지 맡기면 업계 보통 연 2만~7만원대입니다. <span data-biz="brand">교회사랑넷</span> <strong class="clssl-amt">연 22,000원</strong>은 이 보통 범위의 낮은 쪽입니다.</p>
         </div>
 
         <div class="clssl-tablewrap clssl-anim">
           <p class="clssl-tbl-cap"><span class="clssl-eyebrow clssl-eyebrow--sm">Price Comparison</span>SSL 연 비용 비교 <small>2026년 12월 21일 각 사 공개 페이지 기준</small></p>
           <table class="clssl-table clssl-table--cmp">
-            <caption class="clssl-sr">교회사랑넷과 주요 업체의 SSL 연 비용 비교표 (2026년 12월 21일 각 사 공개 페이지 기준)</caption>
+            <caption class="clssl-sr"><span data-biz="brand">교회사랑넷</span>과 주요 업체의 SSL 연 비용 비교표 (2026년 12월 21일 각 사 공개 페이지 기준)</caption>
             <thead><tr><th scope="col">업체</th><th scope="col">상품</th><th scope="col">연 비용</th><th scope="col">설치비</th><th scope="col">비고</th></tr></thead>
             <tbody>
               <tr class="is-us">
-                <th scope="row" data-label="업체"><span class="clssl-us-name"><img src="images/logo/church-love-mark.svg" width="22" height="15" alt="" aria-hidden="true">교회사랑넷</span></th>
+                <th scope="row" data-label="업체"><span class="clssl-us-name"><img data-biz-logo="mark" src="images/logo/church-love-mark.svg" width="22" height="15" alt="" aria-hidden="true"><span data-biz="brand">교회사랑넷</span></span></th>
                 <td data-label="상품">개인정보보호 암호화 프로그램 사용료(SSL)</td>
                 <td data-label="연 비용"><b class="clssl-amt">22,000원</b></td>
                 <td data-label="설치비">별도 없음</td>
@@ -1511,16 +1523,16 @@
             </tbody>
           </table>
         </div>
-        <p class="clssl-source clssl-source--wide">카페24 무료 SSL(SSL Basic)은 카페24 웹호스팅+카페24 도메인 조건에서 0원(설치비 11,000원 1회)입니다. 교회 전문 업체 중에는 SSL을 호스팅·관리비(연 15만원 이상)에 묶어 받는 곳도 있습니다. 가격은 2026년 12월 21일 각 사 공개 페이지 기준이며 VAT 표기·조건·할인에 따라 다를 수 있습니다. <button type="button" class="clssl-ref-link" data-clssl-refs>근거 7</button></p>
+        <p class="clssl-source clssl-source--wide">카페24 무료 SSL(SSL Basic)은 카페24 웹호스팅+카페24 도메인 조건에서 0원(설치비 11,000원 1회)입니다. <span data-biz="bundle">교회 전문 업체 중에는 SSL을 호스팅·관리비(연 15만원 이상)에 묶어 받는 곳도 있습니다.</span> 가격은 2026년 12월 21일 각 사 공개 페이지 기준이며 VAT 표기·조건·할인에 따라 다를 수 있습니다. <button type="button" class="clssl-ref-link" data-clssl-refs>근거 7</button></p>
       </section>
 
       <section class="clssl-sec" data-sec="done" data-theme="gray" aria-labelledby="clssl-h-done">
-        <span class="clssl-plus clssl-plus--mark" aria-hidden="true"><img src="images/logo/church-love-mark.svg" width="34" height="23" alt=""></span>
+        <span class="clssl-plus clssl-plus--mark" aria-hidden="true"><img data-biz-logo="mark" src="images/logo/church-love-mark.svg" width="34" height="23" alt=""></span>
         <p class="clssl-eyebrow clssl-eyebrow--c">Security Note <span class="clssl-num">05</span></p>
         <h3 id="clssl-h-done" class="clssl-title clssl-title--c"><span class="clssl-t-light">SSL이 적용되면,</span> <span class="clssl-t-bold">이제 <em class="clssl-g">안심</em>하셔도 됩니다</span></h3>
-        <p class="clssl-hand clssl-anim">"교회는 교회 일에만 마음 쓰시면 됩니다."</p>
+        <p class="clssl-hand clssl-anim"><span data-biz="hand">"교회는 교회 일에만 마음 쓰시면 됩니다."</span></p>
         <div class="clssl-copy clssl-copy--c clssl-anim">
-          <p>SSL이 적용되면 성도님이 링크를 눌러도 경고 없이 홈페이지가 바로 열리고, 게시물도 안심하고 작성할 수 있습니다.</p>
+          <p>SSL이 적용되면 <span data-biz="person">성도님</span>이 링크를 눌러도 경고 없이 홈페이지가 바로 열리고, 게시물도 안심하고 작성할 수 있습니다.</p>
         </div>
         <div class="clssl-ba clssl-anim" role="img" aria-label="예시 화면. SSL 적용 전과 후의 브라우저 주소창 비교. 적용 전에는 경고 아이콘과 '안전하지 않음', 적용 후에는 자물쇠 아이콘과 https://lovelight-church.kr이 표시됩니다.">
           <span class="clssl-mock-tag">예시 화면</span>
@@ -1528,7 +1540,7 @@
             <span class="clssl-ba-k">Before<em>SSL 적용 전</em></span>
             <span class="clssl-addr-bar">
               <span class="clssl-addr-warn"><svg aria-hidden="true"><use href="#clssl-i-warn"/></svg><b>안전하지 않음</b></span>
-              <span class="clssl-addr-url">lovelight-church.kr</span>
+              <span class="clssl-addr-url"><span data-biz="domain">lovelight-church.kr</span></span>
             </span>
             <span class="clssl-ba-note">접속할 때 경고 화면이 먼저 뜰 수 있습니다</span>
           </div>
@@ -1537,18 +1549,18 @@
             <span class="clssl-ba-k">After<em>SSL 적용 후</em></span>
             <span class="clssl-addr-bar">
               <span class="clssl-addr-lock"><svg aria-hidden="true"><use href="#clssl-i-lock"/></svg></span>
-              <span class="clssl-addr-url"><span class="clssl-addr-scheme">https://</span>lovelight-church.kr</span>
+              <span class="clssl-addr-url"><span class="clssl-addr-scheme">https://</span><span data-biz="domain">lovelight-church.kr</span></span>
             </span>
             <span class="clssl-ba-note">경고 없이 홈페이지가 바로 열립니다</span>
           </div>
         </div>
         <ul class="clssl-checks">
-          <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span>성도님 화면의 '안전하지 않음' 경고가 사라집니다</li>
+          <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span><span><span data-biz="person">성도님</span> 화면의 '안전하지 않음' 경고가 사라집니다</span></li>
           <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span>게시물에 적은 이름·연락처가 봉인된 봉투에 담겨 갑니다</li>
-          <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span>인증서 교체와 관리는 교회사랑넷이 챙깁니다</li>
+          <li><span class="clssl-check-i" aria-hidden="true"><svg><use href="#clssl-i-check"/></svg></span><span>인증서 교체와 관리는 <span data-biz="brand">교회사랑넷</span>이 챙깁니다</span></li>
         </ul>
         <div class="clssl-final clssl-anim">
-          <p class="clssl-final-logo"><img src="images/logo/church-love-logo.svg" width="260" height="81" alt="교회사랑넷"></p>
+          <p class="clssl-final-logo"><img data-biz-logo="logo" src="images/logo/church-love-logo.svg" width="260" height="81" alt="교회사랑넷"></p>
           <p class="clssl-final-mark" aria-hidden="true">Sealed &amp; Secure</p>
           <p class="clssl-priceline">개인정보보호 암호화 프로그램 사용료(SSL) <b class="clssl-amt">연 22,000원</b></p>
           <div class="clssl-cta">
@@ -1561,7 +1573,7 @@
           <ol>
             <li>크롬 '안전하지 않음' 표시·안내 문구: Google Chrome 고객센터 "보안 연결 확인"</li>
             <li>HTTP 접속 전 경고 기본화: Chrome 154 릴리스 노트(2026-09), Google 보안 블로그(2025-10-28). 크롬 방문 중 HTTPS 비율 98~99% 이상도 같은 글</li>
-            <li>개인정보 암호화 의무: 개인정보 보호법 제29조, 개인정보의 안전성 확보조치 기준 제7조. 과태료: 같은 법 제75조(3천만원 이하). 종교단체의 개인정보 보호조치 의무: 같은 법 제58조 <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030189265" target="_blank" rel="noopener">law.go.kr 제58조</a>. 법률 자문이 아닌 일반 안내입니다</li>
+            <li>개인정보 암호화 의무: 개인정보 보호법 제29조, 개인정보의 안전성 확보조치 기준 제7조. 과태료: 같은 법 제75조(3천만원 이하). <span data-biz="lawNote">종교단체의 개인정보 보호조치 의무: 같은 법 제58조 <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1030189265" target="_blank" rel="noopener">law.go.kr 제58조</a>. </span>법률 자문이 아닌 일반 안내입니다</li>
             <li>공원묘원 과징금 사례: 개인정보보호위원회 의결(2026-04-22), 언론 보도(2026-04-23)</li>
             <li>인증서 유효기간 단축: CA/Browser Forum 결의 SC-081v3(2025-04-11)</li>
             <li>만료 사고 사례: 2020년 협업 서비스, 2018년 통신망, 2023년 위성 인터넷 장애 관련 보도 (웹사이트가 아닌 서비스 내부 인증서 만료 사례)</li>
@@ -1571,7 +1583,7 @@
       </section>
 
       <footer class="clssl-foot">
-        <img src="images/logo/church-love-logo-ink.svg" width="90" height="28" alt="교회사랑넷">
+        <img data-biz-logo="logo-ink" src="images/logo/church-love-logo-ink.svg" width="90" height="28" alt="교회사랑넷">
         <span>SSL 보안인증서 안내 &middot; 기준일 2026년 12월</span>
       </footer>
 
@@ -1580,6 +1592,7 @@
 </div>
 <script src="site/js/main/main.js"></script>
 <script src="js/ssl-modal.js"></script>
+<script src="js/ssl-biz.js"></script>
 <script>
   /* 'SSL 보안 지원' 링크를 누르면 안내 모달을 엽니다 */
   document.addEventListener('click', function (e) {
