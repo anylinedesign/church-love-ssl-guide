@@ -1,6 +1,6 @@
 /* 교회사랑넷 SSL 보안인증서 안내 모달 (1페이지 세로 스크롤판 · v3 크림 톤)
  * 전역 노출: window.CLSSLModal = { open(section), close() }
- *   section: 섹션 번호(1~6) 또는 id("what","risk","why","free","cost","done"). 생략하면 맨 위.
+ *   section: 섹션 번호(1~5) 또는 id("what","risk","why","cost","done"). 생략하면 맨 위.
  * 의존성 없음. 마크업은 #clssl-modal (index.html 참고)
  * 쿼리(호스트 사이트 매개변수와 충돌하지 않도록 접두사 사용):
  *   ?clssl_open=1  /  ?clssl_section=cost  /  ?clssl_step=3   (section 또는 step이 있으면 자동으로 열림)
