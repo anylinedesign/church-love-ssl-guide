@@ -176,6 +176,7 @@ html.clssl-lock-x, html.clssl-lock-x body { overscroll-behavior-x: none; }
 :is(#clssl-modal, #clssl-page) .clssl-alert { color: var(--c-alert); }
 :is(#clssl-modal, #clssl-page) .clssl-sec[data-theme="taupe"] .clssl-copy .clssl-alert { color: #fff; background: var(--c-alert); padding: 1px 6px 2px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 :is(#clssl-modal, #clssl-page) .clssl-note-s { margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--c-muted); }
+:is(#clssl-modal, #clssl-page) .clssl-note-s + .clssl-note-s { margin-top: 6px; }
 :is(#clssl-modal, #clssl-page) .clssl-source { margin-top: 16px; font-size: 13.5px; line-height: 1.6; color: var(--c-muted); }
 :is(#clssl-modal, #clssl-page) .clssl-ref-link { font-size: inherit; font-weight: 600; color: var(--c-ink2); text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 4px; padding: 4px 2px; }
 :is(#clssl-modal, #clssl-page) .clssl-ref-link:hover { color: var(--accent); text-decoration-color: currentColor; }
