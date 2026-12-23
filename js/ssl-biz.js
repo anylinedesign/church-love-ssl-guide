@@ -2,6 +2,7 @@
  * 왜 JS인가: 하나의 마크업에서 사업군별 명칭·문구·로고·이미지를 버튼 하나로 바꿔 보여야 해서,
  *   바뀌는 자리만 data-biz* 로 표시해 두고 여기서 글자·주소만 갈아 끼운다. 색은 CSS(#clssl-modal[data-biz])가 맡는다.
  * 사업군 목록: anyline-brain 업무 기록의 리뉴얼 7개 자매 사이트(교회·느티나무넷·병원·비즈윙·키드팍·펜션·학원)
+ *   + 비즈라이즈(이름·로고만 다르고 문구·색·사진은 비즈윙과 같다)
  * 표시 규칙
  *   data-biz="키"        : 글자 바꿈 (교회 값은 마크업 원문 그대로)
  *   data-biz-logo="logo|logo-ink|mark" : 로고 이미지 바꿈
@@ -60,6 +61,16 @@
       bundle: '기업 홈페이지 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
       hand: '"회사는 회사 일에만 마음 쓰시면 됩니다."'
     },
+    bizrise: {
+      name: '비즈라이즈', domain: 'hanbit-corp.co.kr', org: '회사',
+      ourOrg: '우리 회사는', pillMoney: '문의만 받는데',
+      lawT: '기업·단체의 경우', lawRef: '개인정보 보호법 제29조',
+      lawD: '기업·기관·단체도 수집한 개인정보를 안전하게 관리할 보호조치 의무가 있습니다(개인정보 보호법 제29조).',
+      orgOf: '회사의',
+      applyWord: '견적 요청', lawNote: '',
+      bundle: '기업 홈페이지 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
+      hand: '"회사는 회사 일에만 마음 쓰시면 됩니다."'
+    },
     kidpark: {
       name: '키드팍', domain: 'saessak-kids.kr', org: '유치원',
       ourOrg: '우리 원은', pillMoney: '공지만 올리는데',
@@ -92,6 +103,10 @@
     }
   };
 
+  /* 이름 끝 받침에 맞춘 조사: brandEun=은/는, brandI=이/가, brandGwa=과/와 (비즈라이즈처럼 받침 없는 이름용) */
+  var JOSA = { brandEun: ['은', '는'], brandI: ['이', '가'], brandGwa: ['과', '와'] };
+  function withJosa(name, pair) { return name + pair[(name.charCodeAt(name.length - 1) - 0xAC00) % 28 ? 0 : 1]; }
+
   function toArr(list) { return Array.prototype.slice.call(list); }
 
   /* 교회 원문 기억: 교회로 돌아올 때 원래 노드(링크 포함)를 복제해 되돌린다 */
@@ -123,7 +138,7 @@
 
     texts.forEach(function (el) {
       var key = el.getAttribute('data-biz');
-      var val = key === 'brand' ? b.name : key === 'domain' ? b.domain : key === 'org' ? b.org : b[key];
+      var val = JOSA[key] ? withJosa(b.name, JOSA[key]) : key === 'brand' ? b.name : key === 'domain' ? b.domain : key === 'org' ? b.org : b[key];
       if (isChurch || val === undefined) { restore(el); } else { el.textContent = val; }
     });
     logos.forEach(function (el) {
