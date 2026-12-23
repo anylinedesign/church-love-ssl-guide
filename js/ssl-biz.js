@@ -38,7 +38,7 @@
       orgOf: '기관의',
       applyWord: '이용 상담', lawNote: '',
       bundle: '복지기관 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"기관은 돌봄에만 마음 쓰시면 됩니다."'
+      hand: '"기관은 기관 일에만 마음 쓰시면 됩니다."'
     },
     medi: {
       name: '병원사랑넷', domain: 'maeum-clinic.kr', org: '병원',
@@ -48,7 +48,7 @@
       orgOf: '병원의',
       applyWord: '진료 예약', lawNote: '건강정보 등 민감정보의 처리 제한: 같은 법 제23조. ',
       bundle: '병원 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"병원은 진료에만 마음 쓰시면 됩니다."'
+      hand: '"병원은 병원 일에만 마음 쓰시면 됩니다."'
     },
     bizwing: {
       name: '비즈윙', domain: 'hanbit-corp.co.kr', org: '회사',
@@ -58,7 +58,7 @@
       orgOf: '회사의',
       applyWord: '견적 요청', lawNote: '',
       bundle: '기업 홈페이지 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"회사는 본업에만 마음 쓰시면 됩니다."'
+      hand: '"회사는 회사 일에만 마음 쓰시면 됩니다."'
     },
     kidpark: {
       name: '키드팍', domain: 'saessak-kids.kr', org: '유치원',
@@ -68,7 +68,7 @@
       orgOf: '원의',
       applyWord: '입학 상담', lawNote: '',
       bundle: '유치원·어린이집 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"원은 아이들에게만 마음 쓰시면 됩니다."'
+      hand: '"유치원은 유치원 일에만 마음 쓰시면 됩니다."'
     },
     pension: {
       name: '펜션사랑넷', domain: 'soop-pension.kr', org: '펜션',
@@ -78,7 +78,7 @@
       orgOf: '펜션의',
       applyWord: '예약', lawNote: '',
       bundle: '펜션 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"펜션은 펜션 운영에만 마음 쓰시면 됩니다."'
+      hand: '"펜션은 펜션 일에만 마음 쓰시면 됩니다."'
     },
     hakwon: {
       name: '학원사랑넷', domain: 'bit-academy.kr', org: '학원',
@@ -88,7 +88,7 @@
       orgOf: '학원의',
       applyWord: '수강 신청', lawNote: '',
       bundle: '학원 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"학원은 수업에만 마음 쓰시면 됩니다."'
+      hand: '"학원은 학원 일에만 마음 쓰시면 됩니다."'
     }
   };
 
