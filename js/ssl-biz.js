@@ -78,7 +78,7 @@
       orgOf: '펜션의',
       applyWord: '예약', lawNote: '',
       bundle: '펜션 전문 업체 중에는 SSL을 호스팅·관리비에 묶어 받는 곳도 있습니다.',
-      hand: '"펜션은 손님 맞이에만 마음 쓰시면 됩니다."'
+      hand: '"펜션은 펜션 운영에만 마음 쓰시면 됩니다."'
     },
     hakwon: {
       name: '학원사랑넷', domain: 'bit-academy.kr', org: '학원',
